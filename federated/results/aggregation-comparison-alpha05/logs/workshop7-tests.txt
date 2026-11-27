@@ -1,0 +1,21 @@
+test_region_gateway_combines_member_farms (test_workshop7.AggregationTests.test_region_gateway_combines_member_farms) ... ok
+test_sample_weighted_average (test_workshop7.AggregationTests.test_sample_weighted_average) ... ok
+test_schema_free_service_rejects_malformed_types (test_workshop7.AggregationTests.test_schema_free_service_rejects_malformed_types) ... ok
+test_schema_rejects_missing_required_field (test_workshop7.AggregationTests.test_schema_rejects_missing_required_field) ... ok
+test_schema_rejects_undeclared_fields (test_workshop7.AggregationTests.test_schema_rejects_undeclared_fields) ... ok
+test_duplicate_updates_are_rejected (test_workshop7.HttpServiceTests.test_duplicate_updates_are_rejected) ... [coordinator] "POST /api/v1/farm-update HTTP/1.1" 200 -
+[coordinator] "POST /api/v1/farm-update HTTP/1.1" 400 -
+C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_schema_based_request_response_and_measurements (test_workshop7.HttpServiceTests.test_schema_based_request_response_and_measurements) ... [coordinator] "POST /api/v1/farm-update HTTP/1.1" 200 -
+ok
+test_schema_free_http_endpoint_rejects_invalid_request (test_workshop7.HttpServiceTests.test_schema_free_http_endpoint_rejects_invalid_request) ... [coordinator] "POST /api/v2/region-update HTTP/1.1" 400 -
+ok
+test_schema_free_region_service (test_workshop7.HttpServiceTests.test_schema_free_region_service) ... [coordinator] "POST /api/v2/region-update HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.580s
+
+OK

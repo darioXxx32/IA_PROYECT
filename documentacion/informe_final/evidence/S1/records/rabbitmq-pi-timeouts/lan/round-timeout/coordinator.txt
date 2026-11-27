@@ -1,0 +1,11 @@
+/home/dario/farmfl-final/federated/rabbitmq_coordinator.py:122: DeprecationWarning: BlockingConnection is deprecated and will be removed in Pika 2.0. Use Connection instead, which runs its own IOLoop on a background thread and provides a thread-safe blocking API that does not stall heartbeats on slow message processing. See https://pika.github.io/pika/latest/modules/adapters/thread_safe/
+  connection = pika.BlockingConnection(params)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/dario/farmfl-final/federated/rabbitmq_coordinator.py", line 258, in <module>
+    main()
+    ~~~~^^
+  File "/home/dario/farmfl-final/federated/rabbitmq_coordinator.py", line 201, in main
+    raise TimeoutError(f"round {round_number}: quorum {args.quorum} not met; received {len(received)}")
+TimeoutError: round 1: quorum 3 not met; received 2

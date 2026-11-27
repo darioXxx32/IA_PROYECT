@@ -1,0 +1,13 @@
+Results: C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\servidor\results\experiment-catalog\plantdoc-2026-11-26_182056-91409
+Evaluating the existing checkpoints on PlantDoc
+[
+  {
+    "model": "centralized-2026-11-26_175119-efc14",
+    "samples": 236,
+    "mapped_classes": 27,
+    "accuracy_top1": 0.00847457627118644,
+    "macro_f1_27_classes": 0.003527336860670194,
+    "macro_recall_27_classes": 0.007407407407407408,
+    "ece_top1_15_bins": 0.15556406351279908
+  }
+]

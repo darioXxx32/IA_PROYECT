@@ -1,0 +1,58 @@
+Results: C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\servidor\results\experiment-catalog\rabbitmq-2026-11-26_180501-44fea
+Creating isolated RabbitMQ vhost
+Adding vhost "rabbitmq-2026-11-26_180501-44fea" ...
+Configuring local farm connections
+Setting permissions for user "guest" in vhost "rabbitmq-2026-11-26_180501-44fea" ...
+RabbitMQ full quorum · 3 farms
+Starting fedavg-2026-11-26-pasada-01-dirichlet_alpha_0.5-bab61b5a408f
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\servidor\__main__.py", line 8, in <module>
+    main([
+    ~~~~^^
+        "--config", "servidor/operacion/config-rabbitmq.json",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        *sys.argv[1:],
+        ^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\communication\rabbitmq\rabbitmq_coordinator.py", line 156, in main
+    connection = pika.BlockingConnection(params)
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\venv\Lib\site-packages\pika\adapters\blocking_connection.py", line 381, in __init__
+    self._impl = self._create_connection(parameters, _impl_class)
+                 ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\venv\Lib\site-packages\pika\adapters\blocking_connection.py", line 478, in _create_connection
+    raise self._reap_last_connection_workflow_error(error)
+pika.adapters.utils.connection_workflow.AMQPConnectorStackTimeout: Timeout during AMQP handshake'127.0.0.1'/(<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_STREAM: 1>, 6, '', ('127.0.0.1', 5673)); ssl=False
+Deleting vhost "rabbitmq-2026-11-26_180501-44fea" ...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\experiments\run_catalog.py", line 287, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\experiments\run_catalog.py", line 273, in main
+    execute(run)
+    ~~~~~~~^^^^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\experiments\run_catalog.py", line 216, in execute
+    run_rabbitmq(run)
+    ~~~~~~~~~~~~^^^^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\experiments\run_catalog.py", line 132, in run_rabbitmq
+    run.module(f"RabbitMQ {case} quorum · {quorum} farms", "servidor", "--quorum", quorum,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               "--rounds", run.args.rounds, "--local-epochs", run.args.local_epochs,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               "--status-dir", live, "--output-dir", output, "--worker-wait-timeout", 60, *options, env=env)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\experiments\run_catalog.py", line 40, in module
+    self.command(stage, sys.executable, "-u", "-m", module, *map(str, options), env=env)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\experiments\run_catalog.py", line 37, in command
+    subprocess.run(command, cwd=ROOT, env=env, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '('C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\venv\\Scripts\\python.exe', '-u', '-m', 'servidor', '--quorum', '3', '--rounds', '2', '--local-epochs', '10', '--status-dir', 'C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\rabbitmq-2026-11-26_180501-44fea\\full\\live', '--output-dir', 'C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\rabbitmq-2026-11-26_180501-44fea\\full', '--worker-wait-timeout', '60')' returned non-zero exit status 1.

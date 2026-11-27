@@ -1,0 +1,14 @@
+{
+  "updated_at": "2026-11-26T23:03:17+00:00",
+  "event_at": "2026-11-26T23:02:33+00:00",
+  "pid": 10740,
+  "role": "farm",
+  "farm_id": "farm-2",
+  "status": "ready",
+  "phase": "waiting_for_round",
+  "partition": "dirichlet_alpha_0.5",
+  "architecture": "leaf_cnn",
+  "samples": 172,
+  "local_epochs_override": 10,
+  "event": "Connected to broker; waiting for round command"
+}

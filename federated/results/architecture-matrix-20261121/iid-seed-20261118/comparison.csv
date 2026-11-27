@@ -1,0 +1,2 @@
+architecture,partition,algorithm,aggregation_rule,rounds,test_samples,fixed_accuracy,rotating_accuracy,accuracy_delta_rotating_minus_fixed,fixed_macro_f1,rotating_macro_f1,macro_f1_delta_rotating_minus_fixed,fixed_http_entity_body_bytes,rotating_peer_http_entity_body_bytes,fixed_elapsed_seconds,rotating_elapsed_seconds,final_model_max_abs_difference,final_model_exact_match
+leaf_cnn,iid,fedavg,sample_weighted,4,312,0.02564102564102564,0.02564102564102564,0.0,0.0012982797792924377,0.0012982797792924377,0.0,1898235,1520049,23.9243654999882,26.64593420003075,0.0,True

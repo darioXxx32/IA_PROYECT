@@ -1,0 +1,25 @@
+{
+  "browser_version": "158.0.8127.88",
+  "http_status": 200,
+  "input_sha256": "eb1520f70fb4f623a71e65b1431ed20a9123d1e406f49e8d372526f483e2f903",
+  "result": {
+    "model_version": "leaf-cnn-central-seed-20261108",
+    "prediction": "Tomato___Target_Spot",
+    "confidence": 0.11753810197114944,
+    "top_predictions": [
+      {
+        "class_name": "Tomato___Target_Spot",
+        "probability": 0.11753810197114944
+      },
+      {
+        "class_name": "Tomato___Leaf_Mold",
+        "probability": 0.117216095328331
+      },
+      {
+        "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "probability": 0.07934960722923279
+      }
+    ],
+    "disclaimer": "Research demonstration only. Predictions are not validated for diagnosis or treatment."
+  }
+}

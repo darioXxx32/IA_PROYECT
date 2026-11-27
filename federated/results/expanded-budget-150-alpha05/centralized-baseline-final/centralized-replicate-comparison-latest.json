@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "experiment_type": "centralized_replicate_comparison",
+  "status": "complete",
+  "generated_at": "2026-11-21T21:55:00.800093+00:00",
+  "protocol": {
+    "base_config": "federated\\results\\expanded-budget-150-alpha05\\base-config.json",
+    "fixed_split_seed": 20261107,
+    "seeds": [
+      20261108,
+      20261109,
+      20261110
+    ],
+    "partitions": [
+      "dirichlet_alpha_0.5"
+    ],
+    "methods": [
+      "fedavg",
+      "fedprox"
+    ],
+    "fedprox_mu": 0.01,
+    "rounds": 20,
+    "replicate_count": 3,
+    "paired_model_runs": 6,
+    "note": "The train/validation/test split seed is fixed; training and farm partition seeds vary. Across-seed spread is conditional on this held-out split.",
+    "test_samples": 780,
+    "architecture": "leaf_cnn",
+    "local_epochs": 1,
+    "pooled_epochs": 20,
+    "max_train_per_class": 150,
+    "max_validation_per_class": 20,
+    "max_test_per_class": 20
+  },
+  "rows": [
+    {
+      "seed": 20261108,
+      "partition": "dirichlet_alpha_0.5",
+      "test_samples": 780,
+      "central_accuracy": 0.5423076923076923,
+      "central_macro_f1": 0.5237021199993392,
+      "fedavg_accuracy": 0.19487179487179487,
+      "fedavg_macro_f1": 0.13468082538762685,
+      "fedprox_accuracy": 0.2153846153846154,
+      "fedprox_macro_f1": 0.16000957295556115,
+      "central_minus_fedavg_accuracy": 0.3474358974358974,
+      "central_minus_fedprox_accuracy": 0.32692307692307687,
+      "fedprox_minus_fedavg_accuracy": 0.020512820512820523,
+      "central_minus_fedavg_macro_f1": 0.3890212946117124,
+      "central_minus_fedprox_macro_f1": 0.36369254704377807,
+      "fedprox_minus_fedavg_macro_f1": 0.025328747567934295
+    },
+    {
+      "seed": 20261109,
+      "partition": "dirichlet_alpha_0.5",
+      "test_samples": 780,
+      "central_accuracy": 0.5153846153846153,
+      "central_macro_f1": 0.5013077042466053,
+      "fedavg_accuracy": 0.12692307692307692,
+      "fedavg_macro_f1": 0.06929763484088751,
+      "fedprox_accuracy": 0.12179487179487179,
+      "fedprox_macro_f1": 0.06532035858893082,
+      "central_minus_fedavg_accuracy": 0.3884615384615384,
+      "central_minus_fedprox_accuracy": 0.3935897435897435,
+      "fedprox_minus_fedavg_accuracy": -0.005128205128205124,
+      "central_minus_fedavg_macro_f1": 0.4320100694057178,
+      "central_minus_fedprox_macro_f1": 0.4359873456576745,
+      "fedprox_minus_fedavg_macro_f1": -0.003977276251956693
+    },
+    {
+      "seed": 20261110,
+      "partition": "dirichlet_alpha_0.5",
+      "test_samples": 780,
+      "central_accuracy": 0.48846153846153845,
+      "central_macro_f1": 0.4616380938190508,
+      "fedavg_accuracy": 0.12564102564102564,
+      "fedavg_macro_f1": 0.06962995541900492,
+      "fedprox_accuracy": 0.13846153846153847,
+      "fedprox_macro_f1": 0.08083920541093671,
+      "central_minus_fedavg_accuracy": 0.3628205128205128,
+      "central_minus_fedprox_accuracy": 0.35,
+      "fedprox_minus_fedavg_accuracy": 0.01282051282051283,
+      "central_minus_fedavg_macro_f1": 0.3920081384000459,
+      "central_minus_fedprox_macro_f1": 0.3807988884081141,
+      "fedprox_minus_fedavg_macro_f1": 0.011209249991931791
+    }
+  ],
+  "summary": {
+    "dirichlet_alpha_0.5": {
+      "central_accuracy": {
+        "n": 3,
+        "mean": 0.5153846153846153,
+        "population_sd": 0.02198260025574646,
+        "min": 0.48846153846153845,
+        "max": 0.5423076923076923
+      },
+      "central_macro_f1": {
+        "n": 3,
+        "mean": 0.49554930602166514,
+        "population_sd": 0.02566262131342819,
+        "min": 0.4616380938190508,
+        "max": 0.5237021199993392
+      },
+      "fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.14914529914529914,
+        "population_sd": 0.03233775113229507,
+        "min": 0.12564102564102564,
+        "max": 0.19487179487179487
+      },
+      "fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.09120280521583976,
+        "population_sd": 0.030743902244026688,
+        "min": 0.06929763484088751,
+        "max": 0.13468082538762685
+      },
+      "fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.15854700854700854,
+        "population_sd": 0.040762152443283496,
+        "min": 0.12179487179487179,
+        "max": 0.2153846153846154
+      },
+      "fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.10205637898514289,
+        "population_sd": 0.041465955274183765,
+        "min": 0.06532035858893082,
+        "max": 0.16000957295556115
+      },
+      "central_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.3662393162393162,
+        "population_sd": 0.01692221356685753,
+        "min": 0.3474358974358974,
+        "max": 0.3884615384615384
+      },
+      "central_minus_fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.3568376068376068,
+        "population_sd": 0.027642669450933716,
+        "min": 0.32692307692307687,
+        "max": 0.3935897435897435
+      },
+      "fedprox_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.00940170940170941,
+        "population_sd": 0.010743423153826101,
+        "min": -0.005128205128205124,
+        "max": 0.020512820512820523
+      },
+      "central_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.40434650080582535,
+        "population_sd": 0.01959906595928646,
+        "min": 0.3890212946117124,
+        "max": 0.4320100694057178
+      },
+      "central_minus_fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.3934929270365222,
+        "population_sd": 0.030848970152238992,
+        "min": 0.36369254704377807,
+        "max": 0.4359873456576745
+      },
+      "fedprox_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.010853573769303132,
+        "population_sd": 0.011966777266374103,
+        "min": -0.003977276251956693,
+        "max": 0.025328747567934295
+      }
+    }
+  },
+  "result_directory": "federated\\results\\expanded-budget-150-alpha05\\centralized-baseline-final"
+}

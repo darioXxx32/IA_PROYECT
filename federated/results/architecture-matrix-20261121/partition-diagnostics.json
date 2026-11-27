@@ -1,0 +1,164 @@
+[
+  {
+    "seed": 20261118,
+    "partition": "iid",
+    "sample_counts": [
+      351,
+      312,
+      312
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.0,
+    "mean_normalized_client_entropy": 0.9999999999999998,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261118
+  },
+  {
+    "seed": 20261119,
+    "partition": "iid",
+    "sample_counts": [
+      351,
+      312,
+      312
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.0,
+    "mean_normalized_client_entropy": 0.9999999999999998,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261119
+  },
+  {
+    "seed": 20261120,
+    "partition": "iid",
+    "sample_counts": [
+      351,
+      312,
+      312
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.0,
+    "mean_normalized_client_entropy": 0.9999999999999998,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261120
+  },
+  {
+    "seed": 20261118,
+    "partition": "dirichlet_alpha_1.0",
+    "sample_counts": [
+      311,
+      294,
+      370
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.23750789087153792,
+    "mean_normalized_client_entropy": 0.9388877282761928,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261118
+  },
+  {
+    "seed": 20261119,
+    "partition": "dirichlet_alpha_1.0",
+    "sample_counts": [
+      374,
+      272,
+      329
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.2637852022793667,
+    "mean_normalized_client_entropy": 0.9304484042794148,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261119
+  },
+  {
+    "seed": 20261120,
+    "partition": "dirichlet_alpha_1.0",
+    "sample_counts": [
+      261,
+      328,
+      386
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.26056878186251736,
+    "mean_normalized_client_entropy": 0.9339387599862916,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261120
+  },
+  {
+    "seed": 20261118,
+    "partition": "dirichlet_alpha_0.5",
+    "sample_counts": [
+      284,
+      239,
+      452
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.44734338753146297,
+    "mean_normalized_client_entropy": 0.8760414310025304,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261118
+  },
+  {
+    "seed": 20261119,
+    "partition": "dirichlet_alpha_0.5",
+    "sample_counts": [
+      357,
+      324,
+      294
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.40450026030834935,
+    "mean_normalized_client_entropy": 0.8938716726770147,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261119
+  },
+  {
+    "seed": 20261120,
+    "partition": "dirichlet_alpha_0.5",
+    "sample_counts": [
+      290,
+      323,
+      362
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.5195377699568665,
+    "mean_normalized_client_entropy": 0.8598372983565671,
+    "split_counts": {
+      "train": 975,
+      "validation": 312,
+      "test": 312
+    },
+    "split_seed": 20261107,
+    "partition_seed": 20261120
+  }
+]

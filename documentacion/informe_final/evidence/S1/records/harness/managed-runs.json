@@ -1,0 +1,90 @@
+{
+  "http-topology": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\topology-2026-11-26_180102-80542",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "topology",
+      "--rounds",
+      "3",
+      "--local-epochs",
+      "10"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 141.73946239999896
+  },
+  "http-dropout": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\dropout-2026-11-26_180324-75341",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "dropout",
+      "--rounds",
+      "3",
+      "--local-epochs",
+      "10"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 96.22328659999948
+  },
+  "rabbitmq-windows": {
+    "folder": null,
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "rabbitmq",
+      "--rounds",
+      "2",
+      "--local-epochs",
+      "10"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 874.5491361999993
+  },
+  "simulation": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\simulation-2026-11-26_181935-4c5fb",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "simulation",
+      "--rounds",
+      "4",
+      "--local-epochs",
+      "10"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 81.15501699999913
+  },
+  "plantdoc-fresh": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\plantdoc-2026-11-26_182056-91409",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "plantdoc",
+      "--plantdoc-models",
+      "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\centralized-2026-11-26_175119-efc14"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 11.759139899999354
+  },
+  "plantdoc-archived": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\plantdoc-2026-11-26_182107-66ee4",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "plantdoc"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 20.529685499999687
+  },
+  "leaflab-windows": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\leaflab-2026-11-26_182128-da231",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "leaflab"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 3.557807299999695
+  }
+}

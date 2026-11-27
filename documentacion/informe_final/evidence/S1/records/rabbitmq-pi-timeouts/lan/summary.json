@@ -1,0 +1,61 @@
+{
+  "experiment": "Raspberry Pi fixed coordinator via Wi-Fi LAN",
+  "recorded_utc": "pi-lan-20261126T232148Z",
+  "windows": "Windows-11-10.0.26200-SP0",
+  "windows_ip": "192.168.1.14",
+  "pi_ip": "192.168.1.25",
+  "pi": [
+    "Raspberry Pi 4 Model B Rev 1.2",
+    "Linux 6.18.50+rpt-rpi-v8 aarch64",
+    "wlan0            UP             192.168.1.25/24"
+  ],
+  "broker_port": 5673,
+  "manifest_sha256": {
+    "servidor/operacion/results/rabbitmq/data/train.json": "436e8d2468edcf2191a2e2749a71bb2d5dc0e4451cae475d67d688c3da207fed",
+    "servidor/operacion/results/rabbitmq/data/test.json": "e362da7828256cf90b330f43cb82a8bf32ab3779c3513175b34adb13befd02d1",
+    "servidor/operacion/results/rabbitmq/data/partition-dirichlet_alpha_0.5.json": "190adc0210d978dd18ea2afd38cd2bb5a53d91258884db62ff029591d6a1e6d7"
+  },
+  "configuration_sha256": {
+    "windows": "664e7bbf7ed79e31761e20e6f7ac350d99abed0144003603a94f6eaaae9746d9",
+    "raspberry_pi": "7225866d884c93c8992556f32fe8e1749cf19f403229eb48823ccd3088517570"
+  },
+  "raspberry_pi_config": "/home/dario/farmfl-final/verification/rabbitmq-2026-11-26_182147-0b57a/config-used.json",
+  "trial_configuration_sha256": "dc36339e0bef8a5139d4ce5688c1587e30494836f6f27be331b6be01e18469db",
+  "local_epochs_per_round": 10,
+  "trials": [
+    {
+      "case": "startup-timeout",
+      "expected": "startup_timeout",
+      "workers_started": [
+        "farm-1",
+        "farm-2"
+      ],
+      "quorum": 3,
+      "run_id": "2c3576f3a5ae",
+      "code": 1,
+      "round": 0,
+      "event": "Startup timeout: 2/3 compatible farms ready",
+      "worker_wait_timeout_seconds": 20,
+      "round_timeout_seconds": 45,
+      "result": null,
+      "final_models_sha256": {}
+    },
+    {
+      "case": "round-timeout",
+      "expected": "round_timeout",
+      "workers_started": [
+        "farm-1",
+        "farm-2"
+      ],
+      "quorum": 3,
+      "run_id": "5bd6f81758e4",
+      "code": 1,
+      "round": 1,
+      "event": "round 1: quorum 3 not met; received 2",
+      "worker_wait_timeout_seconds": null,
+      "round_timeout_seconds": 30,
+      "result": null,
+      "final_models_sha256": {}
+    }
+  ]
+}

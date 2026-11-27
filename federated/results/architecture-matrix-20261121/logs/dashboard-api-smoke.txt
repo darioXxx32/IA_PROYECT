@@ -1,0 +1,10 @@
+{
+  "api_data_runs": 86,
+  "architecture_summaries": 3,
+  "selected_partition": "iid",
+  "farm_diagnostics": 3,
+  "class_recall_rows": 39,
+  "fixed_stability": 0.010602638586650009,
+  "live_coordinator_active": false,
+  "status": "passed"
+}

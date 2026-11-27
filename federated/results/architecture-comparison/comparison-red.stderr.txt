@@ -1,0 +1,18 @@
+test_architecture_comparison (unittest.loader._FailedTest.test_architecture_comparison) ... ERROR
+
+======================================================================
+ERROR: test_architecture_comparison (unittest.loader._FailedTest.test_architecture_comparison)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_architecture_comparison
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\tests\test_architecture_comparison.py", line 5, in <module>
+    from federated.architecture_comparison import compare_architecture_results
+ModuleNotFoundError: No module named 'federated.architecture_comparison'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)

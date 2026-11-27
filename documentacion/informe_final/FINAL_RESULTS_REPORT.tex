@@ -1,0 +1,673 @@
+% Compile from this directory with the MDPI template in Definitions/.
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[applsci,article,submit,oneauthor,pdftex]{Definitions/mdpi}
+% This is a course manuscript. Replace the template's provisional publication metadata.
+\renewcommand{\contentleftcolumn}{\leftcolFont\raggedright Final course project.\par}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Course manuscript, Yachay Tech University}
+\fancyhead[R]{\footnotesize \thepage\ of \pageref{LastPage}}
+\setlength{\headheight}{15pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[L]{\footnotesize Final project, Yachay Tech University}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.misc}
+\renewcommand{\arraystretch}{1.12}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{pale}{HTML}{EAF2F8}
+\definecolor{green}{HTML}{E2F0D9}
+
+\Title{Federated Crop Disease Classification under Data Heterogeneity: A Comparison of Fixed and Rotating Aggregation}
+\TitleCitation{Federated Crop Disease Classification under Data Heterogeneity}
+\hreflink{Course manuscript}
+\Author{Dario Pomasqui $^{1}$}
+\AuthorNames{Dario Pomasqui}
+\AuthorCitation{Pomasqui, D.}
+\address{$^{1}$ School of Mathematical and Computational Sciences, Yachay Tech University, Urcuqu\'i, Ecuador}
+\corres{Correspondence: Dario Pomasqui}
+\firstpage{1}
+\pubvolume{0}
+\issuenum{0}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{}
+\daterevised{}
+\dateaccepted{}
+\datepublished{}
+\abstract{Farms see different crop diseases, and each may have few labeled examples of conditions common elsewhere. A shared classifier must learn from those uneven collections, while the system must decide when to save an update if a farm fails to respond. The contribution is a reproducible set of paired experiments that separates classification performance from the effect of coordinator design and worker failure. Three simulated farms trained locally and exchanged model updates. Across three matched seeds, test accuracy averaged 51.54\% for the pooled CNN, 14.91\% for FedAvg, and 15.85\% for FedProx. Fixed and rotating coordinators produced identical model weights in nine matched pairs and retained the previous model after a worker failure. A Raspberry Pi coordinated eight rounds over Wi-Fi, and both timeout cases ended without a new model. The pooled models averaged 4.10\% accuracy on 236 external PlantDoc images. Reliable classification on new image collections remains the main challenge.}
+\keyword{federated learning; crop disease classification; non-IID data; round-robin aggregation; RabbitMQ; reproducibility}
+
+\input{evidence/ten-epoch-results.tex}
+\begin{document}
+
+\section{Introduction}
+
+Leaf-image classification can support crop disease research when labeled examples cover the conditions in which a model will be used \cite{hughes2015,mohanty2016}. In a collaborative setting, one farm may observe mostly healthy leaves while another sees a particular disease more often. Pooling the training images provides a direct way to learn from all labels, but it requires a central copy of the images. Federated learning keeps training images with the workers and combines their model updates \cite{mcmahan2017}. This makes participation possible with local storage, while introducing two decisions. The system must choose how to combine updates learned from different label distributions and when to commit a model if some workers are unavailable. A third concern is whether the resulting classifier remains accurate on images drawn from a different collection.
+
+\subsection{Research questions}
+
+\begin{enumerate}
+  \item \textbf{Learning (RQ1).} How does label skew affect FedAvg and FedProx relative to a pooled CNN, and does giving each farm equal influence change test performance?
+  \item \textbf{Coordination (RQ2).} Does rotating the HTTP aggregator preserve the result of fixed coordination under matched inputs, and which round outcomes follow when a worker is absent under different commit policies?
+  \item \textbf{Transfer and inference (RQ3).} How well do frozen models transfer to the existing PlantDoc test set, and what inference latency does the packaged predictor achieve on the Raspberry Pi?
+\end{enumerate}
+
+\subsection{Related work and contribution}
+
+FedAvg provides an established baseline for combining model updates after local training. FedProx adds a penalty that discourages large departures from the downloaded model when local objectives differ \cite{mcmahan2017,li2020}. Studies comparing gossip and server-coordinated learning also show why the topology and the learning rule should be described separately \cite{hegedus2021}. PlantVillage-style imagery is useful for controlled benchmarking, while PlantDoc supplies an external test with more varied image backgrounds \cite{mohanty2016,singh2020plantdoc,plantdocrepo}.
+
+This study contributes a paired experimental design and its implementation. One pair changes the local objective while holding aggregation fixed. A second pair changes how updates are weighted. A third pair moves aggregation between processes while preserving the learning rule. Fault injection and the Raspberry Pi deployment then test whether the implementation saves or retains the appropriate model version. This separation lets a reader interpret a learning result, a protocol result, and an external benchmark without attributing all three to the optimizer.
+
+\section{Materials and Methods}
+
+\subsection{Dataset, controls, and farm partitions}
+
+The local audit found 61,486 readable images across 39 PlantVillage-style labels, including a background class. SHA-256 identified 190 groups of byte-identical files (402 images). I kept each group within one split, capped the training subsets for repeated CPU runs, and assigned only training images to the three simulated farms. Validation and test images were fixed within each matrix so that the methods shared the same evaluation examples. Table~\ref{tab:partitions} describes the balanced control and three skewed partitions. In the class-dominant condition, each label is concentrated at a designated farm even when the total farm sizes are similar.
+
+\begin{table}[H]
+\caption{Client regimes used in the complete 60- and 100-image matrices. The 150-image comparison covers only Dirichlet $\alpha=0.5$.}
+\label{tab:partitions}
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Regime & Partition definition & Purpose\\
+\midrule
+IID & Similar label proportions across three clients & Balanced control\\
+Dirichlet $\alpha=1.0$ & Moderate simulated label skew & Heterogeneity comparison\\
+Dirichlet $\alpha=0.5$ & Stronger simulated label skew & Focused three-seed matrix\\
+Class-dominant split & For each class, one designated farm receives 85\% and the other two receive 7.5\% each before rounding. The designated farm rotates across classes. & Structured label skew\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+The 60- and 100-image matrices use all four regimes and three seeds. The 150-image comparison focuses on Dirichlet $\alpha=0.5$, a skewed condition shared with both earlier matrices. It uses 5,850 training images. All three budgets share the same 780-image validation split and 780-image test split. The three training and partition seeds quantify variation on those fixed examples. At the 150-image budget, the other partition regimes lacked complete pairs and were excluded.
+
+\subsection{Learning and weighting choices}
+
+The pooled baseline and both federated methods use LeafCNN with three $3\times3$ convolutions of 16, 32, and 48 channels, ReLU, two max-pooling stages, global average pooling, and a 39-output linear layer. Inputs are bilinearly resized to $48\times48$ RGB and scaled to $[0,1]$. All methods use Adam with initial learning rate $10^{-3}$ and batch size~64. The repeated-seed federated runs use twenty rounds of one local epoch, and the pooled comparison uses twenty epochs on the union of the selected training images. This matches nominal exposure per image. Minibatch order and the number of optimizer steps can differ.
+
+Let $F_k(w)$ denote empirical cross-entropy on farm $k$'s training partition $\mathcal{D}_k$. At the start of round $t\geq1$, each participating farm loads version $w^{(t-1)}$. FedAvg trains on $F_k$ alone. Under label skew, farms may follow different local gradient directions and move away from the starting model in different ways, a phenomenon known as \emph{client drift}. FedProx uses the local objective \cite{li2020}
+\[
+ F_k(w)+\frac{\mu}{2}\left\lVert w-w^{(t-1)}\right\rVert_2^2.
+\]
+The penalty discourages large departures from the starting weights. I used $\mu=0.01$ for FedProx and held the partitions, seeds, training budgets, and sample weighting fixed across each paired comparison. Figure~\ref{fig:exec-learning} shows the sequential federated and pooled execution paths.
+
+\tikzset{
+  exp box/.style={draw=navy!70, fill=pale, rounded corners=2pt,
+    align=center, font=\scriptsize, minimum height=8mm, text width=17mm,
+    inner xsep=2pt, inner ysep=2pt},
+  exp farm/.style={exp box, draw=green!50!black, fill=green!75},
+  exp data/.style={exp box, draw=black!38, fill=black!4},
+  exp action/.style={exp box, draw=orange!62!black, fill=orange!12},
+  exp failure/.style={exp box, draw=red!65!black, fill=red!8},
+  exp arrow/.style={-Latex, semithick, draw=navy},
+  exp exchange/.style={Latex-Latex, semithick, draw=navy},
+  exp boundary/.style={draw=black!55, dashed, rounded corners=3pt, inner sep=4pt},
+  exp label/.style={font=\scriptsize, text=navy, align=center}
+}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(a) FedAvg and FedProx matrices}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp data] (start) at (0,0) {Initial round\\weights};
+  \node[exp farm,text width=22mm] (local) at (2.32,0) {Train locally\\Farm 1, then 2, then 3};
+  \node[exp action] (reduce) at (4.64,0) {Weighted\\average};
+  \node[exp box] (next) at (6.75,0) {Next global\\model};
+  \draw[exp arrow] (start) -- (local);
+  \draw[exp arrow] (local) -- (reduce);
+  \draw[exp arrow] (reduce) -- (next);
+  \draw[exp arrow] (next.south) |- (3.4,-.78) node[below,exp label] {next round} -| (start.south);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize One process visits the three farm partitions in sequence. FedProx adds the penalty inside local training.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(b) Pooled CNN baseline}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp data,text width=18mm] (data) at (0,.54) {Pooled train\\split};
+  \node[exp data,text width=18mm] (test) at (0,-.54) {Shared test\\split};
+  \node[exp action,text width=20mm] (cnn) at (2.45,.54) {Train one CNN};
+  \node[exp box,text width=20mm] (eval) at (4.62,-.54) {Evaluate\\trained CNN};
+  \node[exp box] (out) at (6.78,-.54) {Test metrics};
+  \draw[exp arrow] (data) -- (cnn);
+  \draw[exp arrow] (cnn) -| (eval);
+  \draw[exp arrow] (test) -- (eval);
+  \draw[exp arrow] (eval) -- (out);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize The pooled reference uses the matched train and test splits for each baseline run.\par}
+\end{minipage}
+\end{adjustwidth}
+\caption{Execution paths for sequential federated training and the pooled CNN baseline.}
+\label{fig:exec-learning}
+\end{figure}
+
+The weighting comparison holds local training fixed and changes the aggregation weights (Figure~\ref{fig:exec-weighting}). Let $u_k^{(t)}$ be the trained state returned by farm $k$ in round $t$. With accepted worker set $S_t$, the update for floating-point parameters is
+\[
+ w^{(t)}=\sum_{k\in S_t}\omega_k u_k^{(t)},\qquad
+ \omega_k=\begin{cases}
+ n_k\big/\sum_{j\in S_t}n_j & \text{for sample weighting},\\
+ 1/|S_t| & \text{for equal-client weighting},
+ \end{cases}
+\]
+Here $n_k$ is the number of training examples at worker $k$. Sample weighting represents each farm's training volume. Equal weighting gives each accepted farm the same influence. The two rules coincide when the accepted farms have equal training counts, as in the balanced IID comparison.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\begin{minipage}[t]{.75\linewidth}
+\raggedright\small\textbf{(c) Sample weighting and equal weighting}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp data,text width=19mm] (split) at (0,0) {Matched split\\and settings};
+  \node[exp box,text width=27mm] (weighted) at (3.55,.6) {Existing FedAvg\\weights $n_k/\sum_j n_j$};
+  \node[exp action,text width=27mm] (equal) at (3.55,-.6) {New equal-client run\\weights $1/K$};
+  \node[exp box,text width=18mm] (cmp) at (6.65,0) {Pair test\\metrics};
+  \draw[exp arrow] (split.east) -- (weighted.west);
+  \draw[exp arrow] (split.east) -- (equal.west);
+  \draw[exp arrow] (weighted.east) -- (cmp.west);
+  \draw[exp arrow] (equal.east) -- (cmp.west);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize The matrix reuses the sample-weighted run and trains a matching equal-client run.\par}
+\end{minipage}
+\end{adjustwidth}
+\caption{Execution path for the aggregation weighting comparison.}
+\label{fig:exec-weighting}
+\end{figure}
+
+\subsection{Coordination, transport, and the commit decision}
+
+Figure~\ref{fig:topologies-overview} compares the coordination topologies. Fixed and rotating coordination ran as independent processes. The hierarchy and ring exercised their aggregation rules in one process.
+\begin{enumerate}
+  \item \textbf{Fixed coordinator.} The same process sends round instructions, validates replies, aggregates accepted updates, and saves the model. Both the direct HTTP and RabbitMQ implementations depend on this coordinator's state.
+  \item \textbf{Rotating coordinator.} In round $t\geq1$, the protocol selects farm $k_{\mathrm{agg}}(t)=1+((t-1)\bmod K)$ in roster order. The leader sends $w^{(t-1)}$ to its peers over HTTP, trains on its own partition, aggregates the updates, and hands the committed model $w^{(t)}$ to the next leader. The fixed--rotating comparison checks the final states at the last round $T$:
+  \[
+  D_T=\left\lVert w_{\mathrm{fixed}}^{(T)}-w_{\mathrm{rotating}}^{(T)}\right\rVert_\infty .
+  \]
+  This is an endpoint check on the tested schedules. Every round still depends on its designated leader and all invited farms.
+  \item \textbf{Hierarchical averaging.} The simulation groups Farms~1 and~2 in the North region and Farm~3 in the South. For region $r$, the regional update is $w_r^{(t)}=\sum_{k\in r}(n_k/n_r)u_k^{(t)}$, with $n_r=\sum_{k\in r}n_k$. The root then computes $w^{(t)}=\sum_r(n_r/\sum_s n_s)w_r^{(t)}$. This is equivalent in exact arithmetic to flat sample weighting for the same updates. The simulation tracks estimated tensor payload.
+  \item \textbf{Directed gossip ring.} The simulation uses the order $1\to2\to3\to1$. After local training, each farm mixes its own state and its predecessor's state, $w_k^{(t)}=(u_k^{(t)}+u_{k-1}^{(t)})/2$ for floating-point parameters, with wraparound indices. Each farm keeps its own model. The measured disagreement is the mean of edge RMS distances over the $P$ floating-point elements:
+  \[
+  \Delta_{\mathrm{RMS}}^{(t)}
+    =\frac{1}{K}\sum_{k=1}^{K}
+      \sqrt{\frac{1}{P}\sum_{i=1}^{P}
+        \bigl(w_{k,i}^{(t)}-w_{k-1,i}^{(t)}\bigr)^2}.
+  \]
+\end{enumerate}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(a) Fixed Coordinator (Centralized Star)}\par
+\vbox to 3.3cm{\vfil\hbox to \linewidth{\hfil%
+\begin{tikzpicture}[xscale=0.88,yscale=0.82]
+  \node[exp action,text width=21mm] (coord) at (0,0) {Fixed\\Coordinator};
+  \node[exp farm,text width=14mm] (f1) at (-2.2,1.25) {Farm 1};
+  \node[exp farm,text width=14mm] (f2) at (2.2,1.25) {Farm 2};
+  \node[exp farm,text width=14mm] (f3) at (0,-1.4) {Farm 3};
+  \draw[exp exchange] (coord) -- (f1);
+  \draw[exp exchange] (coord) -- (f2);
+  \draw[exp exchange] (coord) -- (f3);
+\end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize Permanent server collects, aggregates, and broadcasts weights each round.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(b) Rotating round coordinator}\par
+\vbox to 3.3cm{\vfil\hbox to \linewidth{\hfil%
+\begin{tikzpicture}[xscale=0.88,yscale=0.82]
+  \node[exp action,text width=19mm] (f1) at (0,1.35) {Farm 1\\(Leader $t{=}1$)};
+  \node[exp farm,text width=16mm] (f2) at (2.2,-0.85) {Farm 2\\(Leader $t{=}2$)};
+  \node[exp farm,text width=16mm] (f3) at (-2.2,-0.85) {Farm 3\\(Leader $t{=}3$)};
+  \draw[exp exchange] (f1) -- node[right,exp label]{\tiny HTTP} (f2);
+  \draw[exp exchange] (f1) -- node[left,exp label]{\tiny HTTP} (f3);
+  \draw[-Latex,dashed,thick,draw=orange!80!black] (0.9,1.15) to[bend left=30] node[right,font=\tiny\bfseries,text=orange!80!black]{Handoff} (2.1,-0.25);
+  \draw[-Latex,dashed,thick,draw=orange!80!black] (1.4,-1.15) to[bend left=20] ( -1.4,-1.15);
+  \draw[-Latex,dashed,thick,draw=orange!80!black] (-2.1,-0.25) to[bend left=30] (-0.9,1.15);
+\end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize Solid lines show round 1. Dashes show the order of model handoff.\par}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(c) Hierarchical Architecture (Multi-Tier Tree)}\par
+\vbox to 3.3cm{\vfil\hbox to \linewidth{\hfil%
+\begin{tikzpicture}[xscale=0.88,yscale=0.82]
+  \node[exp box,text width=23mm] (root) at (0,1.35) {Global Root\\Coordinator};
+  \node[exp action,text width=18mm] (regA) at (-1.8,0.1) {Region North\\Aggregator};
+  \node[exp action,text width=18mm] (regB) at (1.8,0.1) {Region South\\Aggregator};
+  \node[exp farm,text width=12mm] (f1) at (-2.6,-1.25) {Farm 1};
+  \node[exp farm,text width=12mm] (f2) at (-1.0,-1.25) {Farm 2};
+  \node[exp farm,text width=12mm] (f3) at (1.8,-1.25) {Farm 3};
+  \draw[exp exchange] (root) -- (regA);
+  \draw[exp exchange] (root) -- (regB);
+  \draw[exp exchange] (regA) -- (f1);
+  \draw[exp exchange] (regA) -- (f2);
+  \draw[exp exchange] (regB) -- (f3);
+\end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize In-memory simulation of regional and global weighting.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(d) Gossip Ring (Decentralized Peer-to-Peer)}\par
+\vbox to 3.3cm{\vfil\hbox to \linewidth{\hfil%
+\begin{tikzpicture}[xscale=0.88,yscale=0.82]
+  \node[exp farm,text width=18mm] (f1) at (0,1.35) {Farm 1\\$u_1^{(t)}$};
+  \node[exp farm,text width=18mm] (f2) at (2.2,-0.85) {Farm 2\\$u_2^{(t)}$};
+  \node[exp farm,text width=18mm] (f3) at (-2.2,-0.85) {Farm 3\\$u_3^{(t)}$};
+  \draw[exp arrow,thick] (f1.south east) to[bend left=18] (f2.north);
+  \draw[exp arrow,thick] (f2.west) -- (f3.east);
+  \draw[exp arrow,thick] (f3.north) to[bend left=18] (f1.south west);
+  \node[font=\scriptsize,text=navy,align=center] at (0,-0.04) {$w_k^{(t)}=\tfrac{1}{2}(u_k^{(t)}+u_{k-1}^{(t)})$};
+\end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize Each farm mixes its state with its predecessor's in memory.\par}
+\end{minipage}
+\end{adjustwidth}
+\caption{Coordination topologies. Panels (a) and (b) show the fixed star and a round of rotating coordination. Panels (c) and (d) show the simulated hierarchy and directed ring.}
+\label{fig:topologies-overview}
+\end{figure}
+
+RabbitMQ routes AMQP 0-9-1 messages through exchanges and queues (Figure~\ref{fig:architecture}) \cite{rabbitmqamqp}. Both HTTP implementations require every invited farm to respond. The injected HTTP 503 from Farm~3 caused round two to abort before committing a model, leaving version~1 in place. RabbitMQ uses a configured quorum $M$: a round commits after $M$ compatible replies arrive before the collection deadline. The startup check counts ready workers before dispatch. Figure~\ref{fig:exec-coordination} traces each execution path and shows where the worker failure is injected.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\resizebox{.88\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,>=Latex,
+ box/.style={draw,rounded corners,thick,align=center,minimum width=3.15cm,minimum height=1.05cm},
+ worker/.style={box,fill=green}, svc/.style={box,fill=pale}]
+\node[box,fill=orange!15] (coord) {Coordinator\\round state, validation, aggregation};
+\node[svc,right=1.25cm of coord] (broker) {RabbitMQ broker\\AMQP 0-9-1 routing and buffering};
+\node[worker,right=1.3cm of broker,yshift=1.5cm] (a) {Farm 1 worker\\private partition + local CNN};
+\node[worker,below=0.45cm of a] (b) {Farm 2 worker\\private partition + local CNN};
+\node[worker,below=0.45cm of b] (c) {Farm 3 worker\\private partition + local CNN};
+\draw[->,thick] ([yshift=3pt]coord.east)--node[above,font=\footnotesize]{FitIns}([yshift=3pt]broker.west);
+\draw[->,thick] ([yshift=-3pt]broker.west)--node[below,font=\footnotesize]{FitRes}([yshift=-3pt]coord.east);
+\draw[<->] (broker)--(a);
+\draw[<->] (broker)--(b);
+\draw[<->] (broker)--(c);
+\node[svc,below=1.0cm of coord,xshift=1.6cm] (dash) {Read-only dashboard\\history + live status};
+\draw[->,dashed] (coord)--(dash);
+\end{tikzpicture}%
+}
+\end{adjustwidth}
+\caption{Fixed-coordinator messaging with RabbitMQ. FitIns carries the round instructions and starting weights. FitRes carries the locally trained weights and metadata. The deployment placed the broker and coordinator on the Raspberry Pi and all three worker processes on Windows.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(d) Fixed and rotating HTTP coordination}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp action,text width=24mm] (fixed) at (0,.78) {Fixed coordinator};
+  \node[exp farm,text width=27mm] (workers) at (4.78,.78) {Farm workers 1--3};
+  \draw[exp exchange] (fixed) -- node[above,exp label]{HTTP} (workers);
+  \node[exp farm,text width=24mm] (leader) at (0,-.47) {Farm 1\\leader in round 1};
+  \node[exp farm,text width=27mm] (peers) at (4.78,-.47) {Farms 2 and 3\\train locally};
+  \draw[exp exchange] (leader) -- node[above,exp label]{Peer HTTP} (peers);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize Fixed above, rotating below. The leader trains and aggregates, then passes the model in the order $1\to2\to3\to1$.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(e) HTTP farm dropout}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp data,text width=22mm] (first) at (0,.6) {Round 1\\version 1 saved};
+  \node[exp failure,text width=22mm] (fail) at (0,-.6) {Round 2\\Farm 3 sends 503};
+  \node[exp action,text width=22mm] (barrier) at (3.12,-.6) {All-farm barrier\\round 2 aborts};
+  \node[exp box,text width=21mm] (keep) at (6.13,.6) {Version 1\\retained};
+  \draw[exp arrow] (first) -- (keep);
+  \draw[exp arrow] (fail) -- (barrier);
+  \draw[exp arrow] (barrier) -| (keep);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize The launcher injects the same failure in separate fixed and rotating runs.\par}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(f) RabbitMQ on one computer}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp action,text width=18mm] (coord) at (0,0) {Coordinator};
+  \node[exp box] (broker) at (2.93,0) {RabbitMQ\\broker};
+  \node[exp farm,text width=18mm] (farms) at (5.86,0) {Three farm\\processes};
+  \draw[exp exchange] (coord) -- (broker);
+  \draw[exp exchange] (broker) -- (farms);
+  \node[exp boundary,fit=(coord)(broker)(farms),label={[exp label]above:One computer}] {};
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize After data preparation and broker startup, separate processes exchange instructions and weights through AMQP.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(g) RabbitMQ on Pi and Windows}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp action] (coord) at (0,0) {Coordinator};
+  \node[exp box] (broker) at (2.17,0) {RabbitMQ\\broker};
+  \node[exp farm,text width=20mm] (farms) at (6.37,0) {Three farm\\processes};
+  \node[exp boundary,fit=(coord)(broker),label={[exp label]above:Raspberry Pi}] {};
+  \node[exp boundary,fit=(farms),label={[exp label]above:Windows}] {};
+  \draw[exp exchange] (coord) -- (broker);
+  \draw[exp exchange] (broker) -- node[above,exp label]{AMQP over Wi-Fi} (farms);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize The Pi coordinates and hosts the broker. Windows trains each farm on its assigned data.\par}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(h) Hierarchical averaging}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp farm] (northfarms) at (0,.61) {Farms 1 and 2};
+  \node[exp farm] (southfarm) at (0,-.61) {Farm 3};
+  \node[exp action,text width=18mm] (north) at (2.75,.61) {North\\regional model};
+  \node[exp action,text width=18mm] (south) at (2.75,-.61) {South\\regional model};
+  \node[exp box,text width=21mm] (global) at (5.95,0) {Sample-weighted\\global model};
+  \draw[exp arrow] (northfarms) -- (north);
+  \draw[exp arrow] (southfarm) -- (south);
+  \draw[exp arrow] (north.east) -- (global.west);
+  \draw[exp arrow] (south.east) -- (global.west);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize Two levels of sample weighting are simulated in memory. Each region passes its total sample count.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(i) Directed farm ring}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp farm,minimum height=6mm] (a) at (0,.48) {Farm 1};
+  \node[exp farm,minimum height=6mm] (b) at (4.85,.48) {Farm 2};
+  \node[exp farm,minimum height=6mm] (c) at (2.42,-.8) {Farm 3};
+  \draw[exp arrow] (a) -- node[above,exp label]{trained weights} (b);
+  \draw[exp arrow] (b) -- (c);
+  \draw[exp arrow] (c) -- (a);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize After local training, each farm mixes its own and its predecessor's weights equally. Exchange is simulated in memory.\par}
+\end{minipage}
+\end{adjustwidth}
+\caption{Execution paths for coordination, failure, and topology experiments. Green boxes are farm processes; orange boxes are aggregation or coordination steps; red boxes mark injected failures; dashed enclosures identify separate physical hosts.}
+\label{fig:exec-coordination}
+\end{figure}
+
+\subsection{Experimental design and outcome measures}
+
+Table~\ref{tab:design} links each comparison to its purpose. Test accuracy measures correct predictions across examples. Macro-F1 gives each class equal weight, and per-class recall exposes labels missed by the classifier. Stability measures the population standard deviation of adjacent changes in validation accuracy, $S_{\Delta a}=\mathrm{SD}_{\mathrm{pop}}(a_{t+1}-a_t)$, where $a_t$ is validation accuracy after the committed round $t$. The transport measurements report committed versions, participant counts, elapsed time, and application payload within each protocol's accounting boundary.
+
+\begin{table}[htbp]
+\caption{Controlled comparisons and the evidence each was designed to yield.}
+\label{tab:design}
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Question & What changes & Reference and endpoint \\
+\midrule
+RQ1: Label skew and learning & Training partitions, pooled or local training, and the proximal term in paired runs. & IID and pooled controls on a fixed holdout. Accuracy, macro-F1, class recall and validation stability. \\
+RQ1: Worker influence & Sample versus equal-client weighting with the same local objective. & Same partition and seed within each pair. Balanced farm counts check that the rules agree. \\
+RQ2: Aggregator identity & Fixed or rotating HTTP aggregator under a shared commit rule. & Nine matched pairs. Final tensor equality first, followed by elapsed time and payload. \\
+RQ2: Missing worker & Inject a failure in HTTP and vary quorum or deadline in RabbitMQ. & Completed rounds, the last committed version and whether a model was saved. \\
+RQ3: Transfer and inference & External images for frozen checkpoints. Windows and Raspberry Pi for a single packaged predictor. & Top-1 accuracy and macro-F1 on PlantDoc. Median and p95 latency for the same inference path on each device. \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+The separate ten-local-epoch validation asks whether the same paths still work when farms spend longer training between messages. It uses two federated rounds and twenty pooled epochs on 468 training images with common 195-image validation and test splits. The HTTP rerun uses three rounds and a separate 390-image training split with a 156-image holdout. For the RabbitMQ LAN trials, a Raspberry Pi 4 Model B hosted the broker and coordinator, and a Windows computer hosted the workers. Matching configuration and manifest hashes verified that both hosts used the same setup. The hierarchy and directed ring ran in memory for four rounds on a shared IID split. These simulation conditions let us verify the aggregation paths without mixing simulated payload estimates with network measurements.
+
+Figure~\ref{fig:exec-evaluation} shows the external evaluation and inference paths. For PlantDoc, I froze the three pooled 150-image-budget checkpoints and the pooled checkpoint from the ten-local-epoch comparison. I pinned the dataset commit and verified the downloaded files by hash \cite{plantdocrepo}. Each model saw the same 236 images with 4 to 12 examples per mapped class. I kept all 39 output labels, mapped the 27 test labels, and used the same RGB resizing without fitting on PlantDoc. LeafLab uses a separately packaged pooled checkpoint with temperature scaling fitted on validation data \cite{guo2017}. The two device runs used the same checkpoint SHA-256 and two CPU threads. Each timed 100 predictions on 39 controlled test images after warm-up. The timer covers decoding, resizing, inference, and scoring.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(j) PlantDoc external evaluation}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp data,text width=21mm] (images) at (0,.6) {PlantDoc images\\and label map};
+  \node[exp data,text width=21mm] (weights) at (0,-.6) {Frozen pooled\\checkpoints};
+  \node[exp action,text width=22mm] (eval) at (3.26,0) {Classify external\\images};
+  \node[exp box,text width=18mm] (out) at (6.13,0) {Accuracy,\\macro-F1, ECE};
+  \draw[exp arrow] (images.east) -- (eval.west);
+  \draw[exp arrow] (weights.east) -- (eval.west);
+  \draw[exp arrow] (eval) -- (out);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize The evaluation includes three archived pooled models and the additional pooled checkpoint.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+\raggedright\small\textbf{(k) LeafLab on the Raspberry Pi}\par
+\vbox to 2.18cm{\vfil\hbox to \linewidth{\hfil%
+  \begin{tikzpicture}
+  \node[exp data,text width=20mm] (package) at (0,.56) {Calibrated model\\package};
+  \node[exp data,text width=20mm] (image) at (0,-.56) {Local test\\image bytes};
+  \node[exp action,text width=24mm] (infer) at (3.32,0) {Pi CPU\\decode, resize, infer};
+  \node[exp box,text width=20mm] (timing) at (6.32,0) {Median and p95\\inference time};
+  \draw[exp arrow] (package.east) -- (infer.west);
+  \draw[exp arrow] (image.east) -- (infer.west);
+  \draw[exp arrow] (infer) -- (timing);
+  \end{tikzpicture}%
+\hfil}\vfil}%
+{\footnotesize The device verifies the package and times 100 predictions after warm-up.\par}
+\end{minipage}
+\end{adjustwidth}
+\caption{Execution paths for external evaluation of frozen checkpoints and local inference benchmarking.}
+\label{fig:exec-evaluation}
+\end{figure}
+
+\section{Results}
+
+\subsection{Learning under label skew (RQ1)}
+
+Table~\ref{tab:learning-matrix} shows that moving from IID to skewed training reduced the accuracy and macro-F1 of both federated methods within each budget. For example, at 100 images per class, FedAvg accuracy fell from 29.23\% under IID to 11.75\% at $\alpha=0.5$. The pooled CNN reached 47.52\% accuracy and 0.4525 macro-F1 at that budget. At 60 images per class it reached 37.48\% and 0.3452. The two capped tracks characterize their respective settings.
+
+\begin{table}[ht]
+\centering\small
+\caption{Mean federated test accuracy and macro-F1 across three seeds. Each cell shows accuracy / macro-F1.}
+\label{tab:learning-matrix}
+\begin{tabular}{lrrrr}
+\toprule
+Partition & 60 FedAvg & 60 FedProx & 100 FedAvg & 100 FedProx\\
+\midrule
+IID & 20.60\% / .1580 & 18.46\% / .1370 & 29.23\% / .2506 & 28.42\% / .2371\\
+Dirichlet $\alpha=1.0$ & 8.85\% / .0408 & 7.39\% / .0276 & 12.74\% / .0761 & 10.81\% / .0637\\
+Dirichlet $\alpha=0.5$ & 5.77\% / .0225 & 4.79\% / .0129 & 11.75\% / .0737 & 8.55\% / .0482\\
+Dominant farm & 5.00\% / .0217 & 3.76\% / .0111 & 8.89\% / .0493 & 9.66\% / .0517\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the focused three-seed comparison at 150 training images per class, the pooled reference led both federated models (Table~\ref{tab:150}). FedProx changed accuracy relative to FedAvg by $+2.05$, $-0.51$, and $+1.28$ percentage points across the paired seeds. Across all three seeds, 12 labels consistently had zero recall for FedAvg and 9 for FedProx. Both groups included apple scab. There were twenty test examples per label. Mean elapsed time was 193.5~s for one pooled run and 698.3~s for a run containing both federated methods, including evaluation and output.
+
+\begin{table}[H]
+\caption{Dirichlet $\alpha=0.5$ with 150 train, 20 validation and 20 test images per class. Values are means and population SDs across three seeds on a fixed 780-image holdout.}
+\label{tab:150}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Method & Accuracy (\%) & Macro-F1\\
+\midrule
+Pooled CNN & $51.54\pm2.20$ & $0.4955\pm0.0257$\\
+FedAvg & $14.91\pm3.23$ & $0.0912\pm0.0307$\\
+FedProx & $15.85\pm4.08$ & $0.1021\pm0.0415$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stability also depended on the setting. At 100 images per class and $\alpha=1.0$, mean $S_{\Delta a}$ was 1.46 percentage points for FedAvg and 1.68 for FedProx. At $\alpha=0.5$, it was 1.17 and 1.08, respectively. At 150 images per class and $\alpha=0.5$, the means were 1.26 and 1.24. Lower variation can accompany low accuracy when predictions change little, so I interpret these values alongside the endpoint classification metrics.
+
+In the 12 matched weighting pairs at 60 images per class, both rules achieved 20.60\% accuracy and 0.1580 macro-F1 for balanced IID. At $\alpha=1.0$, weighted and equal-client accuracy was 8.85\% and 8.42\%, respectively. At $\alpha=0.5$, it was 5.77\% and 6.54\%. Under class dominance, it was 5.00\% and 5.60\%. The two-round validation in Table~\ref{tab:epoch-learning} and Figure~\ref{fig:epoch-learning} checks that both methods run with ten local epochs. Their 2.56\% test accuracy in that short run is near the $1/39$ reference for uniform guessing.
+
+\TenEpochLearningEvidence
+
+Figure~\ref{fig:validation-round-learning} shows the validation loss recorded in the two-round checks. The pooled CNN has a single recorded final evaluation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0bp 331.8bp 0bp 0bp,clip]{evidence/dashboard-captures/validation-round-series.pdf}
+\caption{Validation loss in the two-round checks in Supplementary Data S1. Panel (a) compares FedAvg and FedProx, and panel (b) compares the two FedAvg weighting rules.}
+\label{fig:validation-round-learning}
+\end{figure}
+
+Separate 15-round runs illustrate how the system tracks learning within a run (Figure~\ref{fig:dashboard-training-curves}). With ten local epochs per round and $\alpha=0.5$, global validation accuracy rose from 2.56\% in round 1 to 13.85\% in round 15 for FedAvg, peaking at 14.87\% in round 12. FedProx reached 12.82\% in round 15 from the same first-round accuracy. Validation loss fell from 3.690 to 3.401 for FedAvg and from 3.697 to 3.447 for FedProx. The intermediate fluctuations are visible in the curves. Final test accuracies were 13.85\% and 10.77\%, respectively.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\includegraphics[width=.92\linewidth]{evidence/dashboard-captures/training-curves-15-rounds.pdf}
+\end{adjustwidth}
+\caption{Recorded validation and farm training metrics for FedAvg (run \texttt{536861323767}) and FedProx (run \texttt{bafd63f10c54}) at Dirichlet $\alpha=0.5$. Each accepted update records ten local epochs. Panels (c) and (d) use separate vertical ranges.}
+\label{fig:dashboard-training-curves}
+\end{figure}
+
+\subsection{Coordination and failure handling (RQ2)}
+
+The fixed and rotating HTTP implementations produced identical final tensors ($D_T=0$) in all nine matched pairs across IID and two Dirichlet partitions. Mean shared accuracy was 4.59\%, 3.63\%, and 3.31\% for IID, $\alpha=1.0$, and $\alpha=0.5$, respectively. Mean validation stability was 0.01060, 0.00700, and 0.00138 in accuracy units for those partitions, with matching values within each pair. The matched eight-epoch pooled reference reached 8.33\% mean accuracy and 0.0354 macro-F1 on the 312-image test split. These short runs were sized to compare execution paths.
+
+Mean fixed elapsed time ranged from 23.60 to 24.46~s across the three partition regimes, and mean rotating elapsed time ranged from 26.35 to 26.69~s. In one IID pair the fixed path counted 1,898,235 bytes of HTTP entity bodies and the rotating path counted 1,520,049 peer HTTP body bytes. These counters cover different message paths and exclude headers and TCP/IP framing. In the failure test both HTTP paths committed round one, aborted round two, and retained model version~1.
+
+Table~\ref{tab:pi-lan} reports the original Raspberry Pi trials. The full configuration accepted all three farms and the partial configuration invited two. The timeout cases retained the three-farm quorum with only two workers. Startup expiry prevented dispatch. A round deadline allowed dispatch and receipt of two updates, then withheld the commit. The respective two-round full and partial runs recorded 949,110 and 632,753 application bytes. Round times ranged from 0.67 to 4.45~s with full quorum and 0.51 to 2.68~s with partial quorum in this setup. After increasing local training to ten epochs, the Pi again committed eight rounds across successful trials. Table~\ref{tab:epoch-protocol} shows those outcomes alongside the Windows and HTTP checks.
+
+\begin{table}[H]
+\caption{Outcomes of the original Raspberry Pi trial with one local epoch per round.}
+\label{tab:pi-lan}
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lrrrX@{}}
+\toprule
+Case & Runs & Committed rounds & Samples/round & Outcome \\
+\midrule
+Full quorum & 2 & 4 & 468 & Three updates per round and a saved global model per run. \\
+Partial quorum & 2 & 4 & 316 & Two updates per round and a saved global model per run. \\
+Startup timeout & 1 & 0 & -- & Two farms were ready at 20 s. No round was sent. \\
+Round timeout & 1 & 0 & -- & Two updates arrived before the 12 s collection deadline. No model was committed. \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\TenEpochProtocolEvidence
+
+The hierarchy first combined updates within regions and then weighted the regional models by their represented sample counts. In exact arithmetic, this computes the flat sample-weighted result for the same updates and weights. The directed ring used an equal mixture of each farm's trained state with its predecessor's state, preserving a distinct model at every farm. In the original four-round ring run, 12 directed transfers accounted for an estimated 1,001,808 bytes of tensor state. Mean farm-model test accuracy was 3.42\%, mean macro-F1 was 0.0140, and final mean edge RMS parameter disagreement was 0.001663. At the ten-epoch budget, the ring again logged 12 transfers. The hierarchical accuracy describes a global model, and the ring accuracy averages the three farm models.
+
+Figure~\ref{fig:validation-round-systems} shows the recorded timing, model versions, and simulation trajectories.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\includegraphics[width=.86\linewidth,trim=0bp 0bp 0bp 165bp,clip]{evidence/dashboard-captures/validation-round-series.pdf}
+\end{adjustwidth}
+\caption{Coordination and simulation histories from Supplementary Data S1. Panel (c) shows the duration of each matched HTTP round. Panel (d) shows the last committed version in both HTTP modes. Panel (e) shows the mean and range of two Wi-Fi trials per quorum policy. Panel (f) shows global validation accuracy for the hierarchy and mean farm-model validation accuracy for the ring.}
+\label{fig:validation-round-systems}
+\end{figure}
+
+\subsection{External transfer and device inference (RQ3)}
+
+The three pooled 150-image-budget checkpoints averaged 4.10\% top-1 accuracy on PlantDoc (Table~\ref{tab:plantdoc}). Their predictions fell within the 27 mapped labels on 64.55\% of images on average. The newly trained twenty-epoch pooled model classified only 2 of 236 images correctly on that same external set. The four checkpoints were trained on different capped subsets across the two comparisons. Both results show that the selected models transferred poorly to the external collection.
+
+\begin{table}[H]
+\caption{PlantDoc external test metrics, mean $\pm$ population SD across three model seeds.}
+\label{tab:plantdoc}
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Metric & Mean $\pm$ SD\\
+\midrule
+Top-1 accuracy (\%) & $4.10\pm0.20$\\
+Macro-F1 (27 labels) & $0.0272\pm0.0005$\\
+Macro recall & $0.0368\pm0.0014$\\
+ECE (15 bins) & $0.5934\pm0.0091$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The checksum-verified LeafLab package scored 41.03\% accuracy and 0.3763 macro-F1 on its controlled 39-class holdout. In the latest device benchmark, the Raspberry Pi took 7.20\,ms median and 8.11\,ms at p95. Windows took 1.14\,ms median and 1.63\,ms at p95 (Table~\ref{tab:epoch-edge}). The earlier Pi test reported 7.26\,ms median and 8.01\,ms at p95, 15.91\,ms for package loading and verification, and 247.97\,MiB peak process memory. These measurements show that the inference path executes on the device. PlantDoc provides the separate evidence about external classification quality.
+
+\TenEpochEdgeEvidence
+
+Figure~\ref{fig:deployment-records} shows a saved RabbitMQ run on the Pi and the later LeafLab timing comparison.
+
+\begin{figure}[!htbp]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering\small
+\begin{minipage}[t]{.42\linewidth}
+  \textbf{(a) RabbitMQ on the Raspberry Pi}\par\smallskip
+  \includegraphics[width=\linewidth]{evidence/dashboard-captures/pi-full-quorum.png}
+\end{minipage}\hspace{.025\linewidth}%
+\begin{minipage}[t]{.42\linewidth}
+  \textbf{(b) LeafLab device benchmark}\par\smallskip
+  \includegraphics[width=\linewidth]{evidence/dashboard-captures/leaflab.png}
+\end{minipage}
+\end{adjustwidth}
+\caption{Saved dashboard evidence. Panel (a) shows run \texttt{2fe03f91747c} from the one-epoch Wi-Fi trials, with two rounds and a full quorum. Panel (b) shows 100 timed inference calls per device from the later validation.}
+\label{fig:deployment-records}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Implications for learning and deployment}
+
+When label proportions differ across farms, each private training subset shapes the local objective. The pooled reference is useful because it can update on the full collection of selected labels. The lower federated scores under skew show how much performance differed in the tested settings, while the paired FedProx results explain why a proximal penalty alone is insufficient evidence of consistent improvement. The weighting comparisons add a different insight. Giving every farm equal influence changes how updates are represented when sample counts differ, and the partition-specific rankings show why this choice must be evaluated on the intended split. The shared holdout and per-class recall make the missed labels visible even when the average metric improves.
+
+Holding transport and the learning rule constant made it possible to test the rotating aggregator directly. Tensor equality confirms that the implemented role transfer preserved the reduction for the tested schedules. The failure cases show why round policy matters separately. The HTTP barrier kept the prior version when an invited worker failed. With RabbitMQ, two workers produced a model only in the declared two-worker quorum condition. Saving no model in the deadline cases shows that the coordinator enforced its commit criterion. The Raspberry Pi run extends this evidence across two physical devices on one LAN. The measured times include local work and coordination under the observed workload.
+
+PlantDoc and the device benchmark answer different deployment questions. The Pi result supports the feasibility of local prediction on a resource-limited device. On PlantDoc, the model often selected labels outside the 27 used in the external evaluation, and few predictions matched the target label. These observations limit the current tool to research demonstration. Calibration describes how confidence relates to correctness, and validation on new images remains necessary to establish diagnostic reliability.
+
+\subsection{Scope and reproducibility}
+
+The training data come from a single local collection, with exact-hash duplicate controls and simulated label skew. Visually similar files can still cross splits. The 150-image study uses three seeds on one fixed holdout, and the ten-epoch comparison uses one seed. These settings bound the generality of model-quality and stability estimates. The completed FedProx matrices use $\mu=0.01$, and the planned four-value sweep remained incomplete. The main HTTP failure was injected in round two instead of the proposed round five. The study therefore evaluates preservation of the committed state at the tested round and under the declared barrier and quorum policies.
+
+The HTTP architecture tests were on localhost, and all three workers in the LAN test shared the Windows host. Coordinator state was unreplicated. Independent farm deployments, coordinator recovery, and WAN communication remain untested. PlantDoc is a small external benchmark with uneven support across classes, and the device measurements cover a fixed-image inference workload. These limits matter when carrying either result to production.
+
+Supplementary Data S1 preserves the configuration, split fingerprints, accepted epoch counts, round outcomes, worker logs, and device records for the longer validation. The 82 automated tests cover partition and aggregation invariants, serialization, protocol handling, and inference. The dashboard and web inference path were also checked in Chrome.
+
+\section{Conclusions}
+
+The experiments answer three practical questions about collaborative crop-leaf classification. First, label skew reduced federated performance on the controlled image sets. Pooled training provided the strongest reference, and the relative performance of FedAvg, FedProx, and the weighting rules depended on the partition and seed. Second, moving the HTTP aggregator preserved the final model in the matched experiments. Worker absence changed the outcome according to the commit policy, with the previous model preserved under the all-farm barrier and successful commits under the configured partial quorum. Third, the Raspberry Pi could run local inference with the packaged model, while the PlantDoc results exposed weak external transfer. Together, these results support a reproducible prototype for studying collaborative learning and round behavior. Reliable external classification remains the limiting result for use beyond the benchmark.
+
+\supplementary{Supplementary Data S1 contains the ten-local-epoch validation campaign. It contains a protocol description, a run ledger, per-round and per-device records, and verification hashes. The technical classroom instructions are available alongside the implementation in the project repository.}
+
+\funding{This research received no external funding.}
+\acknowledgments{This project was completed at Yachay Tech University for Machine Learning (ECMC-COM-1110), Distributed Systems (ECMC1019), and Artificial Intelligence (ECMC1010) in the second semester of 2026.}
+\institutionalreview{Not applicable.}
+\informedconsent{Not applicable.}
+\dataavailability{Source code, experiment entry points, split manifests, and Supplementary Data S1 accompany this article at \url{https://github.com/darioXxx32/IA_PROYECT}. The provenance, release version, and redistribution terms of the local PlantVillage-style image collection remain unverified. The PlantDoc records identify the source commit, label mapping, and file hashes.}
+\conflictsofinterest{The author declares no conflicts of interest.}
+
+\reftitle{References}
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{hughes2015} D. P. Hughes and M. Salath\'e, ``An open access repository of images on plant health to enable the development of mobile disease diagnostics,'' arXiv:1511.08060, 2015. Available: \url{https://arxiv.org/abs/1511.08060}.
+\bibitem{mohanty2016} S. P. Mohanty, D. P. Hughes, and M. Salath\'e, ``Using deep learning for image-based plant disease detection,'' \emph{Frontiers in Plant Science}, vol. 7, art. 1419, 2016, doi: 10.3389/fpls.2016.01419.
+\bibitem{singh2020plantdoc} D. Singh, N. Jain, P. Jain, P. Kayal, S. Kumawat, and N. Batra, ``PlantDoc: A Dataset for Visual Plant Disease Detection,'' in \emph{Proc. 7th ACM IKDD CoDS and 25th COMAD}, 2020, pp. 249--253, doi: 10.1145/3371158.3371196. Available: \url{https://arxiv.org/abs/1911.10317}.
+\bibitem{plantdocrepo} P. Kayal et al., ``PlantDoc-Dataset,'' official dataset repository, CC BY 4.0 as stated by the repository. Accessed Nov. 22, 2026, at commit \texttt{5467f6012d78d1c446145d5f582da6096f852ae8}. Available: \url{https://github.com/pratikkayal/PlantDoc-Dataset/tree/5467f6012d78d1c446145d5f582da6096f852ae8}.
+\bibitem{mcmahan2017} B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas, ``Communication-Efficient Learning of Deep Networks from Decentralized Data,'' in \emph{Proc. AISTATS}, 2017, pp. 1273--1282. Available: \url{https://proceedings.mlr.press/v54/mcmahan17a.html}.
+\bibitem{li2020} T. Li, A. K. Sahu, M. Zaheer, M. Sanjabi, A. Talwalkar, and V. Smith, ``Federated Optimization in Heterogeneous Networks,'' in \emph{Proc. MLSys}, vol. 2, 2020. Available: \url{https://proceedings.mlsys.org/paper_files/paper/2020/hash/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html}.
+\bibitem{hegedus2021} I. Heged\H{u}s, G. Danner, and M. Jelasity, ``Decentralized learning works: An empirical comparison of gossip learning and federated learning,'' \emph{Journal of Parallel and Distributed Computing}, vol. 148, pp. 109--124, 2021, doi: 10.1016/j.jpdc.2020.10.006.
+\bibitem{rabbitmqamqp} RabbitMQ, ``AMQP 0-9-1 Model Explained,'' RabbitMQ documentation. Available: \url{https://www.rabbitmq.com/tutorials/amqp-concepts}.
+\bibitem{rfc9110} R. Fielding, M. Nottingham, and J. Reschke, ``HTTP Semantics,'' IETF RFC 9110, Jun. 2022, doi: 10.17487/RFC9110. Available: \url{https://www.rfc-editor.org/rfc/rfc9110.html}.
+\bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On Calibration of Modern Neural Networks,'' in \emph{Proc. ICML}, PMLR, vol. 70, pp. 1321--1330, 2017. Available: \url{https://proceedings.mlr.press/v70/guo17a.html}.
+\end{thebibliography}
+\end{document}

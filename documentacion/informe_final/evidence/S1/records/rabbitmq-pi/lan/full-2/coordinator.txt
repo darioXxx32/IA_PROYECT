@@ -1,0 +1,14 @@
+/home/dario/farmfl-final/federated/rabbitmq_coordinator.py:122: DeprecationWarning: BlockingConnection is deprecated and will be removed in Pika 2.0. Use Connection instead, which runs its own IOLoop on a background thread and provides a thread-safe blocking API that does not stall heartbeats on slow message processing. See https://pika.github.io/pika/latest/modules/adapters/thread_safe/
+  connection = pika.BlockingConnection(params)
+Ready farms: 0/3. Waiting for: farm-1, farm-2, farm-3.
+Ready farms: 1/3. Waiting for: farm-2, farm-3.
+Ready farms: 2/3. Waiting for: farm-3.
+Ready farms: 3/3. Waiting for: none.
+{"round": 1, "participants": ["farm-1", "farm-2", "farm-3"], "sample_count": 468, "status": "complete", "round_seconds": 19.19187151699998, "accepted_client_losses": {"farm-3": 3.473819658630773, "farm-1": 3.442173234621684, "farm-2": 3.5242388570031453}}
+{"round": 2, "participants": ["farm-1", "farm-2", "farm-3"], "sample_count": 468, "status": "complete", "round_seconds": 7.219047705999856, "accepted_client_losses": {"farm-3": 3.3860263247238964, "farm-1": 3.3646133634779187, "farm-2": 3.4445985550104186}}
+{
+  "run_id": "f7d61e2eaa31",
+  "test_accuracy": 0.03076923076923077,
+  "test_macro_f1": 0.007130465231023891,
+  "communication_payload_bytes": 949690
+}

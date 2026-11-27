@@ -1,0 +1,18 @@
+test_rotating_node (unittest.loader._FailedTest.test_rotating_node) ... ERROR
+
+======================================================================
+ERROR: test_rotating_node (unittest.loader._FailedTest.test_rotating_node)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rotating_node
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\tests\test_rotating_node.py", line 9, in <module>
+    from federated.rotating_node import make_handler
+ModuleNotFoundError: No module named 'federated.rotating_node'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)

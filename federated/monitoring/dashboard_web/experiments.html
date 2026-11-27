@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FarmFL · Experiments</title>
+  <link rel="stylesheet" href="/styles.css?v=experiment-catalog">
+  <script defer src="/experiments.js"></script>
+</head>
+<body class="experiment-page">
+  <main class="experiment-shell">
+    <header class="experiment-header"><div><a href="/" class="experiment-back">← Live dashboard</a><h1>Experiments</h1></div><p id="catalog-health" role="status">Loading experiments…</p></header>
+    <div class="experiment-layout">
+      <nav id="experiment-list" aria-label="Experiments"></nav>
+      <section class="panel experiment-detail" id="experiment-detail" aria-labelledby="experiment-title">
+        <p class="section-kicker" id="experiment-mode"></p>
+        <h2 id="experiment-title"></h2>
+        <p class="subtle" id="experiment-subtitle"></p>
+        <div id="experiment-status" class="experiment-status" role="status"></div>
+        <div class="experiment-command"><code id="experiment-command"></code><button type="button" class="button-secondary" id="experiment-copy">Copy</button></div>
+        <div id="experiment-extra" class="experiment-extra"></div>
+        <div id="experiment-tables"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

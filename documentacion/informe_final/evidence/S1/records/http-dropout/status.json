@@ -1,0 +1,9 @@
+{
+  "updated_at": "2026-11-26T23:04:59+00:00",
+  "event_at": "2026-11-26T23:04:59+00:00",
+  "pid": 22576,
+  "status": "complete",
+  "phase": "Results saved",
+  "artifact": "experiment-catalog\\dropout-2026-11-26_180324-75341",
+  "parameters": "3 rounds · 10 epochs per round"
+}

@@ -1,0 +1,12 @@
+{"event": "run_started", "run_id": "7da2f6e59ea7"}
+{"round": 1, "participants": ["farm-1", "farm-2", "farm-3"], "payload_bytes": 474362, "round_seconds": 14.219131600000765, "validation_accuracy": 0.02564102564102564}
+{"round": 2, "participants": ["farm-1", "farm-2", "farm-3"], "payload_bytes": 474774, "round_seconds": 6.463682999999946, "validation_accuracy": 0.02564102564102564}
+{"round": 3, "participants": ["farm-1", "farm-2", "farm-3"], "payload_bytes": 474750, "round_seconds": 6.812145500000042, "validation_accuracy": 0.02564102564102564}
+{
+  "run_id": "7da2f6e59ea7",
+  "result": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\topology-2026-11-26_180102-80542\\fixed\\http-fedavg-dirichlet_alpha_0.5-7da2f6e59ea7.json",
+  "test_accuracy": 0.02564102564102564,
+  "test_macro_f1": 0.001282051282051282,
+  "http_entity_body_bytes": 1423886,
+  "elapsed_seconds": 29.12635820000105
+}

@@ -1,0 +1,535 @@
+[
+  {
+    "updated_at": "2026-11-26T23:02:35+00:00",
+    "event_at": "2026-11-26T23:02:35+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "waiting_for_workers",
+    "phase": "waiting_for_workers",
+    "run_id": "6efa142f4fc8",
+    "round": 0,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Ready farms: 0/2. Waiting for: farm-1, farm-2.",
+    "ready_farms": [],
+    "workers": {}
+  },
+  {
+    "updated_at": "2026-11-26T23:02:57+00:00",
+    "event_at": "2026-11-26T23:02:57+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "collecting_updates",
+    "phase": "collecting_updates",
+    "run_id": "6efa142f4fc8",
+    "round": 1,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Waiting for quorum 2; received 0/2",
+    "ready_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "workers": {
+      "farm-1": {
+        "updated_at": "2026-11-26T23:02:49+00:00",
+        "event_at": "2026-11-26T23:02:43+00:00",
+        "pid": 8840,
+        "role": "farm",
+        "farm_id": "farm-1",
+        "status": "ready",
+        "phase": "waiting_for_round",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 144,
+        "local_epochs_override": null,
+        "event": "Connected to broker; waiting for round command"
+      },
+      "farm-2": {
+        "updated_at": "2026-11-26T23:02:52+00:00",
+        "event_at": "2026-11-26T23:02:52+00:00",
+        "pid": 24648,
+        "role": "farm",
+        "farm_id": "farm-2",
+        "status": "ready",
+        "phase": "waiting_for_round",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 172,
+        "local_epochs_override": null,
+        "event": "Connected to broker; waiting for round command"
+      }
+    }
+  },
+  {
+    "updated_at": "2026-11-26T23:03:12+00:00",
+    "event_at": "2026-11-26T23:03:12+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "collecting_updates",
+    "phase": "collecting_updates",
+    "run_id": "6efa142f4fc8",
+    "round": 1,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [
+      "farm-1"
+    ],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Farm update received (1/2 quorum)",
+    "ready_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "workers": {
+      "farm-1": {
+        "updated_at": "2026-11-26T23:03:08+00:00",
+        "event_at": "2026-11-26T23:03:08+00:00",
+        "pid": 8840,
+        "role": "farm",
+        "farm_id": "farm-1",
+        "status": "ready",
+        "phase": "waiting_for_round",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 144,
+        "local_epochs_override": null,
+        "event": "Round 1 update accepted by RabbitMQ",
+        "run_id": "6efa142f4fc8",
+        "round": 1,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.442173234621684,
+        "last_completed_round": 1
+      },
+      "farm-2": {
+        "updated_at": "2026-11-26T23:03:06+00:00",
+        "event_at": "2026-11-26T23:03:06+00:00",
+        "pid": 24648,
+        "role": "farm",
+        "farm_id": "farm-2",
+        "status": "training",
+        "phase": "training",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 172,
+        "local_epochs_override": null,
+        "event": "Training round 1: batch 21/30 across 10 local epoch(s)",
+        "run_id": "6efa142f4fc8",
+        "round": 1,
+        "algorithm": "fedavg",
+        "local_epochs": 10
+      }
+    }
+  },
+  {
+    "updated_at": "2026-11-26T23:03:14+00:00",
+    "event_at": "2026-11-26T23:03:14+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "collecting_updates",
+    "phase": "collecting_updates",
+    "run_id": "6efa142f4fc8",
+    "round": 2,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Waiting for quorum 2; received 0/2",
+    "ready_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "workers": {
+      "farm-1": {
+        "updated_at": "2026-11-26T23:03:09+00:00",
+        "event_at": "2026-11-26T23:03:09+00:00",
+        "pid": 8840,
+        "role": "farm",
+        "farm_id": "farm-1",
+        "status": "training",
+        "phase": "training",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 144,
+        "local_epochs_override": null,
+        "event": "Training round 2 for 10 local epoch(s)",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.442173234621684,
+        "last_completed_round": 1
+      },
+      "farm-2": {
+        "updated_at": "2026-11-26T23:03:09+00:00",
+        "event_at": "2026-11-26T23:03:09+00:00",
+        "pid": 24648,
+        "role": "farm",
+        "farm_id": "farm-2",
+        "status": "training",
+        "phase": "training",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 172,
+        "local_epochs_override": null,
+        "event": "Training round 2 for 10 local epoch(s)",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.5242388570031453,
+        "last_completed_round": 1
+      }
+    }
+  },
+  {
+    "updated_at": "2026-11-26T23:03:22+00:00",
+    "event_at": "2026-11-26T23:03:22+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "collecting_updates",
+    "phase": "collecting_updates",
+    "run_id": "6efa142f4fc8",
+    "round": 2,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [
+      "farm-1"
+    ],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Farm update received (1/2 quorum)",
+    "ready_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "workers": {
+      "farm-1": {
+        "updated_at": "2026-11-26T23:03:17+00:00",
+        "event_at": "2026-11-26T23:03:17+00:00",
+        "pid": 8840,
+        "role": "farm",
+        "farm_id": "farm-1",
+        "status": "ready",
+        "phase": "waiting_for_round",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 144,
+        "local_epochs_override": null,
+        "event": "Round 2 update accepted by RabbitMQ",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.3169370174407957,
+        "last_completed_round": 2
+      },
+      "farm-2": {
+        "updated_at": "2026-11-26T23:03:16+00:00",
+        "event_at": "2026-11-26T23:03:16+00:00",
+        "pid": 24648,
+        "role": "farm",
+        "farm_id": "farm-2",
+        "status": "training",
+        "phase": "training",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 172,
+        "local_epochs_override": null,
+        "event": "Training round 2: batch 26/30 across 10 local epoch(s)",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.5242388570031453,
+        "last_completed_round": 1
+      }
+    }
+  },
+  {
+    "updated_at": "2026-11-26T23:03:23+00:00",
+    "event_at": "2026-11-26T23:03:23+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "aggregating",
+    "phase": "aggregating",
+    "run_id": "6efa142f4fc8",
+    "round": 2,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Aggregated round 2: 2/3 farms",
+    "ready_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "workers": {
+      "farm-1": {
+        "updated_at": "2026-11-26T23:03:17+00:00",
+        "event_at": "2026-11-26T23:03:17+00:00",
+        "pid": 8840,
+        "role": "farm",
+        "farm_id": "farm-1",
+        "status": "ready",
+        "phase": "waiting_for_round",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 144,
+        "local_epochs_override": null,
+        "event": "Round 2 update accepted by RabbitMQ",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.3169370174407957,
+        "last_completed_round": 2
+      },
+      "farm-2": {
+        "updated_at": "2026-11-26T23:03:18+00:00",
+        "event_at": "2026-11-26T23:03:18+00:00",
+        "pid": 24648,
+        "role": "farm",
+        "farm_id": "farm-2",
+        "status": "publishing",
+        "phase": "publishing",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 172,
+        "local_epochs_override": null,
+        "event": "Sending model update for round 2",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.5242388570031453,
+        "last_completed_round": 1
+      }
+    }
+  },
+  {
+    "updated_at": "2026-11-26T23:03:24+00:00",
+    "event_at": "2026-11-26T23:03:24+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "finished",
+    "phase": "finished",
+    "run_id": "6efa142f4fc8",
+    "round": 2,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Run finished; result and global model saved",
+    "ready_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "workers": {
+      "farm-1": {
+        "updated_at": "2026-11-26T23:03:17+00:00",
+        "event_at": "2026-11-26T23:03:17+00:00",
+        "pid": 8840,
+        "role": "farm",
+        "farm_id": "farm-1",
+        "status": "ready",
+        "phase": "waiting_for_round",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 144,
+        "local_epochs_override": null,
+        "event": "Round 2 update accepted by RabbitMQ",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.3169370174407957,
+        "last_completed_round": 2
+      },
+      "farm-2": {
+        "updated_at": "2026-11-26T23:03:18+00:00",
+        "event_at": "2026-11-26T23:03:18+00:00",
+        "pid": 24648,
+        "role": "farm",
+        "farm_id": "farm-2",
+        "status": "publishing",
+        "phase": "publishing",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 172,
+        "local_epochs_override": null,
+        "event": "Sending model update for round 2",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.5242388570031453,
+        "last_completed_round": 1
+      }
+    },
+    "result_file": "fedavg-dirichlet_alpha_0.5-6efa142f4fc8.json"
+  },
+  {
+    "updated_at": "2026-11-26T23:03:24+00:00",
+    "event_at": "2026-11-26T23:03:24+00:00",
+    "pid": 2603,
+    "role": "coordinator",
+    "status": "finished",
+    "phase": "finished",
+    "run_id": "6efa142f4fc8",
+    "round": 2,
+    "total_rounds": 2,
+    "quorum": 2,
+    "expected_farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "active_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "accepted_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "algorithm": "fedavg",
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "event": "Run finished; result and global model saved",
+    "ready_farms": [
+      "farm-1",
+      "farm-2"
+    ],
+    "workers": {
+      "farm-1": {
+        "updated_at": "2026-11-26T23:03:17+00:00",
+        "event_at": "2026-11-26T23:03:17+00:00",
+        "pid": 8840,
+        "role": "farm",
+        "farm_id": "farm-1",
+        "status": "ready",
+        "phase": "waiting_for_round",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 144,
+        "local_epochs_override": null,
+        "event": "Round 2 update accepted by RabbitMQ",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.3169370174407957,
+        "last_completed_round": 2
+      },
+      "farm-2": {
+        "updated_at": "2026-11-26T23:03:18+00:00",
+        "event_at": "2026-11-26T23:03:18+00:00",
+        "pid": 24648,
+        "role": "farm",
+        "farm_id": "farm-2",
+        "status": "publishing",
+        "phase": "publishing",
+        "partition": "dirichlet_alpha_0.5",
+        "architecture": "leaf_cnn",
+        "samples": 172,
+        "local_epochs_override": null,
+        "event": "Sending model update for round 2",
+        "run_id": "6efa142f4fc8",
+        "round": 2,
+        "algorithm": "fedavg",
+        "local_epochs": 10,
+        "last_loss": 3.5242388570031453,
+        "last_completed_round": 1
+      }
+    },
+    "result_file": "fedavg-dirichlet_alpha_0.5-6efa142f4fc8.json"
+  }
+]

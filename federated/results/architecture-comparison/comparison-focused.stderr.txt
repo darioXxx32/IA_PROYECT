@@ -1,0 +1,9 @@
+test_compares_matched_runs_and_reports_identical_model_state (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_compares_matched_runs_and_reports_identical_model_state) ... ok
+test_rejects_incomparable_seeds_and_partition (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_rejects_incomparable_seeds_and_partition) ... ok
+test_rejects_wrong_leader_sequence_or_missing_participant (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_rejects_wrong_leader_sequence_or_missing_participant) ... ok
+test_reports_model_difference_without_mislabeling_the_runs (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_reports_model_difference_without_mislabeling_the_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK

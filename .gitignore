@@ -1,0 +1,40 @@
+# Entorno virtual
+venv/
+.venv/
+
+# The image collection is supplied separately for local training.
+/dataset/
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX archivos temporales
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+!documentacion/informe_final/evidence/S1/records/**/*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+*.nav
+*.snm
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Large local training states are reproducible from the configs and data manifests.
+federated/results/**/checkpoints/
+federated/results/**/*.pt
+*.ckpt
+# Ship the small, fixed-seed research app package so the demo can run after clone.
+!federated/results/repeated-seed/centralized-baseline/farm-app-package/model.pt
+# Runtime heartbeats are local process state, not reusable result artifacts.
+federated/results/live/
+servidor/results/
+
+# Downloaded third-party validation images; manifest, scripts, and aggregate metrics remain trackable.
+federated/external_validation/plantdoc_test_data/

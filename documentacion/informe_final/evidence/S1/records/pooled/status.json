@@ -1,0 +1,9 @@
+{
+  "updated_at": "2026-11-26T22:51:45+00:00",
+  "event_at": "2026-11-26T22:51:45+00:00",
+  "pid": 21892,
+  "status": "complete",
+  "phase": "Results saved",
+  "artifact": "experiment-catalog\\centralized-2026-11-26_175119-efc14",
+  "parameters": "20 pooled training epochs"
+}

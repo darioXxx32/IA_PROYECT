@@ -1,0 +1,8 @@
+{
+  "updated_at": "2026-11-26T23:19:33+00:00",
+  "event_at": "2026-11-26T23:19:33+00:00",
+  "pid": 24136,
+  "status": "failed",
+  "phase": "Command '('C:\\\\Users\\\\User\\\\Desktop\\\\8vo\\\\Sistemas-Distribuidos\\\\Proyect-Machine-Distributed\\\\venv\\\\Scripts\\\\python.exe', 'C:\\\\Users\\\\User\\\\Desktop\\\\8vo\\\\Sistemas-Distribuidos\\\\Proyect-Machine-Distributed\\\\servidor\\\\operacion\\\\run_pi_lan_experiment.py', '--host', '192.168.1.25', '--output', 'C:\\\\Users\\\\User\\\\Desktop\\\\8vo\\\\Sistemas-Distribuidos\\\\Proyect-Machine-Distributed\\\\servidor\\\\results\\\\experiment-catalog\\\\rabbitmq-2026-11-26_180003-d6120\\\\lan', '--remote-run-name', 'rabbitmq-2026-11-26_180003-d6120', '--local-epochs', '10')' returned non-zero exit status 1.",
+  "artifact": "experiment-catalog\\rabbitmq-2026-11-26_180003-d6120"
+}

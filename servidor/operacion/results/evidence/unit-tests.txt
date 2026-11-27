@@ -1,0 +1,52 @@
+﻿python.exe : test_architecture_selector_builds_compatible_named_variants 
+(test_core.AggregationAndSerializationTests.test_architecture_selector_builds_compatible_named_variants) ... ok
+At line:2 char:28
++ ... tion).Path; & .\venv\Scripts\python.exe -m unittest discover -s feder ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_architectu...ariants) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_checkpoint_round_trip_records_architecture_and_round 
+(test_core.AggregationAndSerializationTests.test_checkpoint_round_trip_records_architecture_and_round) ... ok
+test_fedprox_variants_keep_checkpoints_in_separate_namespaces 
+(test_core.AggregationAndSerializationTests.test_fedprox_variants_keep_checkpoints_in_separate_namespaces) ... ok
+test_hierarchical_aggregation_matches_flat_weighted_average 
+(test_core.AggregationAndSerializationTests.test_hierarchical_aggregation_matches_flat_weighted_average) ... ok
+test_model_message_round_trip_without_pickle 
+(test_core.AggregationAndSerializationTests.test_model_message_round_trip_without_pickle) ... ok
+test_weighted_state_aggregation (test_core.AggregationAndSerializationTests.test_weighted_state_aggregation) ... ok
+test_metrics_on_perfect_predictions (test_core.MetricTests.test_metrics_on_perfect_predictions) ... ok
+test_metrics_reject_mismatched_prediction_lengths 
+(test_core.MetricTests.test_metrics_reject_mismatched_prediction_lengths) ... ok
+test_missing_class_is_excluded_from_macro_f1 (test_core.MetricTests.test_missing_class_is_excluded_from_macro_f1) ... 
+ok
+test_round_stability_uses_population_standard_deviation 
+(test_core.MetricTests.test_round_stability_uses_population_standard_deviation) ... ok
+test_all_four_partitions_preserve_samples_and_disjoint_split 
+(test_core.PartitionTests.test_all_four_partitions_preserve_samples_and_disjoint_split) ... ok
+test_exact_duplicate_images_remain_in_one_split 
+(test_core.PartitionTests.test_exact_duplicate_images_remain_in_one_split) ... ok
+test_replicates_keep_the_holdout_fixed_and_vary_farm_assignments 
+(test_core.PartitionTests.test_replicates_keep_the_holdout_fixed_and_vary_farm_assignments) ... ok
+test_splits_are_disjoint_reproducible_and_cover_each_class 
+(test_core.PartitionTests.test_splits_are_disjoint_reproducible_and_cover_each_class) ... ok
+test_finished_run_quorum_is_historical_while_one_worker_is_live 
+(test_live_status.LiveStatusTests.test_finished_run_quorum_is_historical_while_one_worker_is_live) ... ok
+test_live_api_lists_missing_farms_as_offline 
+(test_live_status.LiveStatusTests.test_live_api_lists_missing_farms_as_offline) ... ok
+test_live_api_relays_remote_worker_status_from_coordinator 
+(test_live_status.LiveStatusTests.test_live_api_relays_remote_worker_status_from_coordinator) ... ok
+test_reporter_atomically_persists_process_status 
+(test_live_status.LiveStatusTests.test_reporter_atomically_persists_process_status) ... ok
+test_stale_worker_files_do_not_appear_online 
+(test_live_status.LiveStatusTests.test_stale_worker_files_do_not_appear_online) ... ok
+test_iid_partition_diagnostic_is_balanced 
+(test_replicates.ReplicatePlanTests.test_iid_partition_diagnostic_is_balanced) ... ok
+test_label_skew_is_detected (test_replicates.ReplicatePlanTests.test_label_skew_is_detected) ... ok
+test_replicate_changes_training_and_partition_seeds_but_keeps_holdout 
+(test_replicates.ReplicatePlanTests.test_replicate_changes_training_and_partition_seeds_but_keeps_holdout) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.173s
+
+OK

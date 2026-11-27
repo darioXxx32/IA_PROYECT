@@ -1,0 +1,5 @@
+HTTP_FARM_READY farm=farm-1 host=127.0.0.1 port=16113 samples=110 partition=dirichlet_alpha_0.5
+[farm-1] "GET /health HTTP/1.1" 200 -
+[farm-1] "GET /health HTTP/1.1" 200 -
+[farm-1] "POST /fit HTTP/1.1" 200 -
+[farm-1] "POST /fit HTTP/1.1" 200 -

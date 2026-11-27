@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "experiment_type": "worker_dropout",
+  "architecture": "rotating",
+  "transport": "direct_http_dropout_test",
+  "run_id": "a425fb7c91ca",
+  "status": "aborted",
+  "failed_round": 2,
+  "dropout": {
+    "farm_id": "farm-3",
+    "round": 2
+  },
+  "last_committed_model_version": 1,
+  "partition": "dirichlet_alpha_0.5",
+  "algorithm": "fedavg",
+  "aggregation_rule": "sample_weighted",
+  "farms": [
+    "farm-1",
+    "farm-2",
+    "farm-3"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "model_version": 1,
+      "status": "committed",
+      "participants": [
+        "farm-1",
+        "farm-2",
+        "farm-3"
+      ],
+      "sample_count": 390,
+      "aggregator_id": "farm-1",
+      "next_aggregator_id": "farm-2",
+      "aggregation_rule": "sample_weighted",
+      "model_digest": "sha256:e6f4e8e15290871c90a822d981acb136a9937d6fa3db0d83e4a179c6a0f6d97a",
+      "network_entity_body_bytes_total": 317152,
+      "round_seconds": 10.493538799999442,
+      "validation": {
+        "accuracy": 0.02564102564102564,
+        "macro_f1": 0.001282051282051282
+      }
+    },
+    {
+      "round": 2,
+      "model_version": 2,
+      "status": "aborted",
+      "participants": [
+        "farm-1",
+        "farm-2"
+      ],
+      "failed_farm": "farm-3",
+      "error": "farm-3 returned HTTP 503 on /fit for round 2",
+      "aggregator_id": "farm-2"
+    }
+  ],
+  "config": {
+    "seed": 20261118,
+    "split_seed": 20261107,
+    "partition_seed": 20261118,
+    "dataset": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\dataset",
+    "output_dir": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\dropout-2026-11-26_180324-75341\\prepared",
+    "image_size": 48,
+    "batch_size": 64,
+    "num_clients": 3,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "max_train_per_class": 10,
+    "max_validation_per_class": 4,
+    "max_test_per_class": 4,
+    "rounds": 3,
+    "local_epochs": 10,
+    "learning_rate": 0.001,
+    "fedprox_mu": 0.01,
+    "dirichlet_alpha": 0.5,
+    "num_workers": 0,
+    "device": "cpu",
+    "torch_threads": 2,
+    "optimizer": "Adam",
+    "architecture": "leaf_cnn",
+    "farm_architectures": {
+      "farm-1": "leaf_cnn",
+      "farm-2": "leaf_cnn",
+      "farm-3": "leaf_cnn"
+    },
+    "resume_local_optimizers": true,
+    "models": [
+      "fedavg"
+    ],
+    "partition": "dirichlet_alpha_0.5",
+    "duplicate_groups_file": "federated/results/dataset_audit_full.json",
+    "algorithm": "fedavg",
+    "aggregation_rule": "sample_weighted"
+  },
+  "error": "farm-3 returned HTTP 503 on /fit for round 2",
+  "failure_detail": "peer http://127.0.0.1:45329/aggregate-round returned HTTP 502: {\"error\":\"RuntimeError\",\"detail\":\"peer http://127.0.0.1:45330/aggregate-round returned HTTP 502: {\\\"error\\\":\\\"RuntimeError\\\",\\\"detail\\\":\\\"fit barrier failed: farm-3: peer http://127.0.0.1:45331/fit returned HTTP 503: {\\\\\\\"error\\\\\\\":\\\\\\\"simulated_worker_dropout\\\\\\\",\\\\\\\"farm_id\\\\\\\":\\\\\\\"farm-3\\\\\\\",\\\\\\\"round\\\\\\\":2}\\\"}\"}",
+  "logs": [
+    "servidor\\results\\experiment-catalog\\dropout-2026-11-26_180324-75341\\rotating\\process-logs\\20261126-180424\\farm-1.log",
+    "servidor\\results\\experiment-catalog\\dropout-2026-11-26_180324-75341\\rotating\\process-logs\\20261126-180424\\farm-2.log",
+    "servidor\\results\\experiment-catalog\\dropout-2026-11-26_180324-75341\\rotating\\process-logs\\20261126-180424\\farm-3.log"
+  ],
+  "global_test": {},
+  "network_entity_body_bytes": null,
+  "elapsed_seconds": null
+}

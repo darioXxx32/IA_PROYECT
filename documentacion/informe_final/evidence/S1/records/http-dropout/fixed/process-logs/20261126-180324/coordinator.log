@@ -1,0 +1,11 @@
+{"event": "run_started", "run_id": "cddeceb2c965"}
+{"round": 1, "participants": ["farm-1", "farm-2", "farm-3"], "payload_bytes": 474362, "round_seconds": 13.366797000000588, "validation_accuracy": 0.02564102564102564}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\communication\http\http_coordinator.py", line 237, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\communication\http\http_coordinator.py", line 180, in main
+    raise RuntimeError(f"round {round_number} aborted before aggregation: " + "; ".join(errors))
+RuntimeError: round 2 aborted before aggregation: farm-3: worker returned HTTP 503: {"error":"simulated_worker_dropout","farm_id":"farm-3","round":2}

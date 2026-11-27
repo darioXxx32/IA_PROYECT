@@ -1,0 +1,36 @@
+{
+  "checked_local_time": "2026-11-21T14:58:29-05:00",
+  "http_checks": {
+    "/": {
+      "status": 200,
+      "bytes": 11858
+    },
+    "/app.js": {
+      "status": 200,
+      "bytes": 46181
+    },
+    "/api/data": {
+      "status": 200,
+      "bytes": 2738466
+    },
+    "/api/live": {
+      "status": 200,
+      "bytes": 2494
+    },
+    "/health": {
+      "status": 200,
+      "bytes": 34
+    }
+  },
+  "saved_result_records": 102,
+  "expanded_budget_partition_summaries": 4,
+  "expanded_budget_summary_diagnostics": {
+    "per_farm_rows_per_partition": 3,
+    "per_class_rows_per_partition": 39,
+    "test_support_per_class_per_seed": 20,
+    "pooled_stability": "not applicable",
+    "fedavg_fedprox_stability": "mean and sample SD across seeds"
+  },
+  "live_system_active": false,
+  "note": "Read-only local HTTP smoke. Historical saved summaries are available; RabbitMQ coordinator and workers are stopped. API status does not certify visual browser rendering."
+}

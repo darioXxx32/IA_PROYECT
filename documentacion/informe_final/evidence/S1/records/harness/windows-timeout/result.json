@@ -1,0 +1,14 @@
+{
+  "exit_code": 1,
+  "id": "4e91c4caff2a",
+  "event": "Startup timeout: 2/3 compatible farms ready",
+  "committed_rounds": 0,
+  "model_saved": false,
+  "required_quorum": 3,
+  "ready_farms": [
+    "farm-1",
+    "farm-2"
+  ],
+  "configured_epochs": 10,
+  "startup_timeout_seconds": 25
+}

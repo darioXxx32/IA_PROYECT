@@ -1,0 +1,21 @@
+[farm-1] READY partition=dirichlet_alpha_0.5 samples=144 local_epochs=from coordinator
+[farm-1] training round=1 local_epochs=10
+[farm-1] sent round=1 loss=3.4422
+[farm-1] training round=2 local_epochs=10
+[farm-1] sent round=2 loss=3.3646
+[farm-1] FINAL • fedavg-2026-11-26-pasada-01-dirichlet_alpha_0.5-c39d0ad4ba97
+{
+  "training_samples": 144,
+  "accepted_rounds": 2,
+  "accepted_local_epochs": 20,
+  "last_accepted_round": 2,
+  "final_local_training_accuracy": 0.06944444444444445,
+  "final_local_training_loss": 3.364609787199232,
+  "global_model_test_slice": {
+    "accuracy": 0.05,
+    "macro_f1": 0.004210526315789474,
+    "loss": 3.7110028584798176,
+    "samples": 60
+  }
+}
+[farm-1] run complete (c39d0ad4ba97); exiting

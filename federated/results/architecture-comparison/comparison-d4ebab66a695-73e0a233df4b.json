@@ -1,0 +1,50 @@
+{
+  "fixed_run_id": "d4ebab66a695",
+  "rotating_run_id": "73e0a233df4b",
+  "architecture": "leaf_cnn",
+  "partition": "dirichlet_alpha_0.5",
+  "algorithm": "fedavg",
+  "aggregation_rule": "sample_weighted",
+  "rounds": 3,
+  "farms": [
+    "farm-1",
+    "farm-2",
+    "farm-3"
+  ],
+  "rotating_round_leaders": [
+    "farm-1",
+    "farm-2",
+    "farm-3"
+  ],
+  "test_samples": 156,
+  "fixed_accuracy": 0.02564102564102564,
+  "rotating_accuracy": 0.02564102564102564,
+  "accuracy_delta_rotating_minus_fixed": 0.0,
+  "fixed_macro_f1": 0.001282051282051282,
+  "rotating_macro_f1": 0.001282051282051282,
+  "macro_f1_delta_rotating_minus_fixed": 0.0,
+  "fixed_http_entity_body_bytes": 1423202,
+  "rotating_peer_http_entity_body_bytes": 1118800,
+  "fixed_elapsed_seconds": 4.404146499931812,
+  "rotating_elapsed_seconds": 8.895450100069866,
+  "final_model_max_abs_difference": 0.0,
+  "final_model_exact_match": true,
+  "matched_config": {
+    "seed": 20261118,
+    "split_seed": 20261107,
+    "partition_seed": 20261118,
+    "rounds": 3,
+    "local_epochs": 1,
+    "learning_rate": 0.001,
+    "fedprox_mu": 0.01,
+    "image_size": 48,
+    "batch_size": 64,
+    "max_train_per_class": 10,
+    "max_validation_per_class": 4,
+    "max_test_per_class": 4
+  },
+  "fixed_result": "federated\\results\\architecture-comparison\\fixed\\http-fedavg-dirichlet_alpha_0.5-d4ebab66a695.json",
+  "rotating_result": "federated\\results\\architecture-comparison\\rotating\\rotating-fedavg-dirichlet_alpha_0.5-73e0a233df4b.json",
+  "fixed_model": "federated\\results\\architecture-comparison\\fixed\\http-fedavg-d4ebab66a695.pt",
+  "rotating_model": "federated\\results\\architecture-comparison\\rotating\\rotating-fedavg-73e0a233df4b.pt"
+}

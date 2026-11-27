@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "experiment_type": "centralized_replicate_comparison",
+  "status": "complete",
+  "generated_at": "2026-11-21T16:50:21.390399+00:00",
+  "protocol": {
+    "base_config": "federated\\configs\\config-dedup-pilot-alpha05.json",
+    "fixed_split_seed": 20261107,
+    "seeds": [
+      20261108,
+      20261109,
+      20261110
+    ],
+    "partitions": [
+      "iid",
+      "dirichlet_alpha_1.0",
+      "dirichlet_alpha_0.5",
+      "dominant_85_7.5"
+    ],
+    "methods": [
+      "fedavg",
+      "fedprox"
+    ],
+    "fedprox_mu": 0.01,
+    "rounds": 20,
+    "replicate_count": 12,
+    "paired_model_runs": 24,
+    "note": "The train/validation/test split seed is fixed; training and farm partition seeds vary. Across-seed spread is conditional on this held-out split.",
+    "test_samples": 780,
+    "architecture": "leaf_cnn",
+    "local_epochs": 1,
+    "pooled_epochs": 20,
+    "max_train_per_class": 60,
+    "max_validation_per_class": 20,
+    "max_test_per_class": 20
+  },
+  "rows": [
+    {
+      "seed": 20261108,
+      "partition": "dirichlet_alpha_0.5",
+      "test_samples": 780,
+      "central_accuracy": 0.41025641025641024,
+      "central_macro_f1": 0.3763020912147181,
+      "fedavg_accuracy": 0.1,
+      "fedavg_macro_f1": 0.05318688380405478,
+      "fedprox_accuracy": 0.06538461538461539,
+      "fedprox_macro_f1": 0.0278663573918615,
+      "central_minus_fedavg_accuracy": 0.31025641025641026,
+      "central_minus_fedprox_accuracy": 0.34487179487179487,
+      "fedprox_minus_fedavg_accuracy": -0.03461538461538462,
+      "central_minus_fedavg_macro_f1": 0.3231152074106633,
+      "central_minus_fedprox_macro_f1": 0.3484357338228566,
+      "fedprox_minus_fedavg_macro_f1": -0.02532052641219328
+    },
+    {
+      "seed": 20261109,
+      "partition": "dirichlet_alpha_0.5",
+      "test_samples": 780,
+      "central_accuracy": 0.36153846153846153,
+      "central_macro_f1": 0.3328678069918562,
+      "fedavg_accuracy": 0.047435897435897434,
+      "fedavg_macro_f1": 0.0112670461332704,
+      "fedprox_accuracy": 0.046153846153846156,
+      "fedprox_macro_f1": 0.007587850949896133,
+      "central_minus_fedavg_accuracy": 0.3141025641025641,
+      "central_minus_fedprox_accuracy": 0.3153846153846154,
+      "fedprox_minus_fedavg_accuracy": -0.0012820512820512775,
+      "central_minus_fedavg_macro_f1": 0.3216007608585858,
+      "central_minus_fedprox_macro_f1": 0.3252799560419601,
+      "fedprox_minus_fedavg_macro_f1": -0.003679195183374266
+    },
+    {
+      "seed": 20261110,
+      "partition": "dirichlet_alpha_0.5",
+      "test_samples": 780,
+      "central_accuracy": 0.3525641025641026,
+      "central_macro_f1": 0.32657338001750114,
+      "fedavg_accuracy": 0.02564102564102564,
+      "fedavg_macro_f1": 0.0029365251822878946,
+      "fedprox_accuracy": 0.03205128205128205,
+      "fedprox_macro_f1": 0.003351017741807636,
+      "central_minus_fedavg_accuracy": 0.3269230769230769,
+      "central_minus_fedprox_accuracy": 0.32051282051282054,
+      "fedprox_minus_fedavg_accuracy": 0.006410256410256408,
+      "central_minus_fedavg_macro_f1": 0.32363685483521326,
+      "central_minus_fedprox_macro_f1": 0.3232223622756935,
+      "fedprox_minus_fedavg_macro_f1": 0.00041449255951974155
+    },
+    {
+      "seed": 20261108,
+      "partition": "dirichlet_alpha_1.0",
+      "test_samples": 780,
+      "central_accuracy": 0.41025641025641024,
+      "central_macro_f1": 0.3763020912147181,
+      "fedavg_accuracy": 0.10384615384615385,
+      "fedavg_macro_f1": 0.0504113107436137,
+      "fedprox_accuracy": 0.09615384615384616,
+      "fedprox_macro_f1": 0.04959931242028944,
+      "central_minus_fedavg_accuracy": 0.3064102564102564,
+      "central_minus_fedprox_accuracy": 0.3141025641025641,
+      "fedprox_minus_fedavg_accuracy": -0.007692307692307693,
+      "central_minus_fedavg_macro_f1": 0.32589078047110437,
+      "central_minus_fedprox_macro_f1": 0.32670277879442866,
+      "fedprox_minus_fedavg_macro_f1": -0.0008119983233242575
+    },
+    {
+      "seed": 20261109,
+      "partition": "dirichlet_alpha_1.0",
+      "test_samples": 780,
+      "central_accuracy": 0.36153846153846153,
+      "central_macro_f1": 0.3328678069918562,
+      "fedavg_accuracy": 0.09871794871794871,
+      "fedavg_macro_f1": 0.05219900879010876,
+      "fedprox_accuracy": 0.07307692307692308,
+      "fedprox_macro_f1": 0.019395021340446204,
+      "central_minus_fedavg_accuracy": 0.26282051282051283,
+      "central_minus_fedprox_accuracy": 0.28846153846153844,
+      "fedprox_minus_fedavg_accuracy": -0.025641025641025633,
+      "central_minus_fedavg_macro_f1": 0.28066879820174745,
+      "central_minus_fedprox_macro_f1": 0.31347278565141,
+      "fedprox_minus_fedavg_macro_f1": -0.03280398744966256
+    },
+    {
+      "seed": 20261110,
+      "partition": "dirichlet_alpha_1.0",
+      "test_samples": 780,
+      "central_accuracy": 0.3525641025641026,
+      "central_macro_f1": 0.32657338001750114,
+      "fedavg_accuracy": 0.06282051282051282,
+      "fedavg_macro_f1": 0.019678378386516933,
+      "fedprox_accuracy": 0.052564102564102565,
+      "fedprox_macro_f1": 0.013877665525469766,
+      "central_minus_fedavg_accuracy": 0.28974358974358977,
+      "central_minus_fedprox_accuracy": 0.30000000000000004,
+      "fedprox_minus_fedavg_accuracy": -0.010256410256410255,
+      "central_minus_fedavg_macro_f1": 0.3068950016309842,
+      "central_minus_fedprox_macro_f1": 0.3126957144920314,
+      "fedprox_minus_fedavg_macro_f1": -0.005800712861047167
+    },
+    {
+      "seed": 20261108,
+      "partition": "dominant_85_7.5",
+      "test_samples": 780,
+      "central_accuracy": 0.41025641025641024,
+      "central_macro_f1": 0.3763020912147181,
+      "fedavg_accuracy": 0.04871794871794872,
+      "fedavg_macro_f1": 0.014756179237101255,
+      "fedprox_accuracy": 0.04871794871794872,
+      "fedprox_macro_f1": 0.019081660703906895,
+      "central_minus_fedavg_accuracy": 0.36153846153846153,
+      "central_minus_fedprox_accuracy": 0.36153846153846153,
+      "fedprox_minus_fedavg_accuracy": 0.0,
+      "central_minus_fedavg_macro_f1": 0.3615459119776168,
+      "central_minus_fedprox_macro_f1": 0.3572204305108112,
+      "fedprox_minus_fedavg_macro_f1": 0.00432548146680564
+    },
+    {
+      "seed": 20261109,
+      "partition": "dominant_85_7.5",
+      "test_samples": 780,
+      "central_accuracy": 0.36153846153846153,
+      "central_macro_f1": 0.3328678069918562,
+      "fedavg_accuracy": 0.06282051282051282,
+      "fedavg_macro_f1": 0.03186914339022442,
+      "fedprox_accuracy": 0.03076923076923077,
+      "fedprox_macro_f1": 0.00950444065586368,
+      "central_minus_fedavg_accuracy": 0.2987179487179487,
+      "central_minus_fedprox_accuracy": 0.33076923076923076,
+      "fedprox_minus_fedavg_accuracy": -0.03205128205128205,
+      "central_minus_fedavg_macro_f1": 0.3009986636016318,
+      "central_minus_fedprox_macro_f1": 0.3233633663359925,
+      "fedprox_minus_fedavg_macro_f1": -0.02236470273436074
+    },
+    {
+      "seed": 20261110,
+      "partition": "dominant_85_7.5",
+      "test_samples": 780,
+      "central_accuracy": 0.3525641025641026,
+      "central_macro_f1": 0.32657338001750114,
+      "fedavg_accuracy": 0.038461538461538464,
+      "fedavg_macro_f1": 0.018453496859586648,
+      "fedprox_accuracy": 0.03333333333333333,
+      "fedprox_macro_f1": 0.00466384151476452,
+      "central_minus_fedavg_accuracy": 0.3141025641025641,
+      "central_minus_fedprox_accuracy": 0.31923076923076926,
+      "fedprox_minus_fedavg_accuracy": -0.005128205128205131,
+      "central_minus_fedavg_macro_f1": 0.3081198831579145,
+      "central_minus_fedprox_macro_f1": 0.3219095385027366,
+      "fedprox_minus_fedavg_macro_f1": -0.013789655344822127
+    },
+    {
+      "seed": 20261108,
+      "partition": "iid",
+      "test_samples": 780,
+      "central_accuracy": 0.41025641025641024,
+      "central_macro_f1": 0.3763020912147181,
+      "fedavg_accuracy": 0.22692307692307692,
+      "fedavg_macro_f1": 0.1723140928725105,
+      "fedprox_accuracy": 0.23333333333333334,
+      "fedprox_macro_f1": 0.17557613138718794,
+      "central_minus_fedavg_accuracy": 0.18333333333333332,
+      "central_minus_fedprox_accuracy": 0.1769230769230769,
+      "fedprox_minus_fedavg_accuracy": 0.006410256410256415,
+      "central_minus_fedavg_macro_f1": 0.20398799834220757,
+      "central_minus_fedprox_macro_f1": 0.20072595982753014,
+      "fedprox_minus_fedavg_macro_f1": 0.0032620385146774344
+    },
+    {
+      "seed": 20261109,
+      "partition": "iid",
+      "test_samples": 780,
+      "central_accuracy": 0.36153846153846153,
+      "central_macro_f1": 0.3328678069918562,
+      "fedavg_accuracy": 0.18333333333333332,
+      "fedavg_macro_f1": 0.13941957512589306,
+      "fedprox_accuracy": 0.13974358974358975,
+      "fedprox_macro_f1": 0.09842725969552396,
+      "central_minus_fedavg_accuracy": 0.1782051282051282,
+      "central_minus_fedprox_accuracy": 0.22179487179487178,
+      "fedprox_minus_fedavg_accuracy": -0.043589743589743574,
+      "central_minus_fedavg_macro_f1": 0.19344823186596313,
+      "central_minus_fedprox_macro_f1": 0.23444054729633224,
+      "fedprox_minus_fedavg_macro_f1": -0.0409923154303691
+    },
+    {
+      "seed": 20261110,
+      "partition": "iid",
+      "test_samples": 780,
+      "central_accuracy": 0.3525641025641026,
+      "central_macro_f1": 0.32657338001750114,
+      "fedavg_accuracy": 0.2076923076923077,
+      "fedavg_macro_f1": 0.1621954773695477,
+      "fedprox_accuracy": 0.18076923076923077,
+      "fedprox_macro_f1": 0.13693838964160204,
+      "central_minus_fedavg_accuracy": 0.14487179487179488,
+      "central_minus_fedprox_accuracy": 0.17179487179487182,
+      "fedprox_minus_fedavg_accuracy": -0.02692307692307694,
+      "central_minus_fedavg_macro_f1": 0.16437790264795343,
+      "central_minus_fedprox_macro_f1": 0.1896349903758991,
+      "fedprox_minus_fedavg_macro_f1": -0.02525708772794566
+    }
+  ],
+  "summary": {
+    "dirichlet_alpha_0.5": {
+      "central_accuracy": {
+        "n": 3,
+        "mean": 0.3747863247863248,
+        "population_sd": 0.025347320728781042,
+        "min": 0.3525641025641026,
+        "max": 0.41025641025641024
+      },
+      "central_macro_f1": {
+        "n": 3,
+        "mean": 0.34524775940802516,
+        "population_sd": 0.02210857444076103,
+        "min": 0.32657338001750114,
+        "max": 0.3763020912147181
+      },
+      "fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.057692307692307696,
+        "population_sd": 0.031211213053863616,
+        "min": 0.02564102564102564,
+        "max": 0.1
+      },
+      "fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.022463485039871025,
+        "population_sd": 0.02198931283670889,
+        "min": 0.0029365251822878946,
+        "max": 0.05318688380405478
+      },
+      "fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.04786324786324787,
+        "population_sd": 0.013661852447133149,
+        "min": 0.03205128205128205,
+        "max": 0.06538461538461539
+      },
+      "fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.012935075361188424,
+        "population_sd": 0.01069875619617894,
+        "min": 0.003351017741807636,
+        "max": 0.0278663573918615
+      },
+      "central_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.3170940170940171,
+        "population_sd": 0.007125355555783362,
+        "min": 0.31025641025641026,
+        "max": 0.3269230769230769
+      },
+      "central_minus_fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.3269230769230769,
+        "population_sd": 0.012863176874608896,
+        "min": 0.3153846153846154,
+        "max": 0.34487179487179487
+      },
+      "fedprox_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": -0.009829059829059829,
+        "population_sd": 0.017805697996580907,
+        "min": -0.03461538461538462,
+        "max": 0.006410256410256408
+      },
+      "central_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.3227842743681541,
+        "population_sd": 0.0008635420002844656,
+        "min": 0.3216007608585858,
+        "max": 0.32363685483521326
+      },
+      "central_minus_fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.3323126840468367,
+        "population_sd": 0.011431622036752711,
+        "min": 0.3232223622756935,
+        "max": 0.3484357338228566
+      },
+      "fedprox_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": -0.009528409678682601,
+        "population_sd": 0.011291081525631963,
+        "min": -0.02532052641219328,
+        "max": 0.00041449255951974155
+      }
+    },
+    "dirichlet_alpha_1.0": {
+      "central_accuracy": {
+        "n": 3,
+        "mean": 0.3747863247863248,
+        "population_sd": 0.025347320728781042,
+        "min": 0.3525641025641026,
+        "max": 0.41025641025641024
+      },
+      "central_macro_f1": {
+        "n": 3,
+        "mean": 0.34524775940802516,
+        "population_sd": 0.02210857444076103,
+        "min": 0.32657338001750114,
+        "max": 0.3763020912147181
+      },
+      "fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.08846153846153847,
+        "population_sd": 0.01825141581543814,
+        "min": 0.06282051282051282,
+        "max": 0.10384615384615385
+      },
+      "fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.04076289930674647,
+        "population_sd": 0.014926860194585646,
+        "min": 0.019678378386516933,
+        "max": 0.05219900879010876
+      },
+      "fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.07393162393162393,
+        "population_sd": 0.017805697996580907,
+        "min": 0.052564102564102565,
+        "max": 0.09615384615384616
+      },
+      "fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.02762399976206847,
+        "population_sd": 0.015701296732376146,
+        "min": 0.013877665525469766,
+        "max": 0.04959931242028944
+      },
+      "central_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.2863247863247863,
+        "population_sd": 0.01795889007645357,
+        "min": 0.26282051282051283,
+        "max": 0.3064102564102564
+      },
+      "central_minus_fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.30085470085470084,
+        "population_sd": 0.010485336877252397,
+        "min": 0.28846153846153844,
+        "max": 0.3141025641025641
+      },
+      "fedprox_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": -0.014529914529914527,
+        "population_sd": 0.00792616965426983,
+        "min": -0.025641025641025633,
+        "max": -0.007692307692307693
+      },
+      "central_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.3044848601012787,
+        "population_sd": 0.018540289583092933,
+        "min": 0.28066879820174745,
+        "max": 0.32589078047110437
+      },
+      "central_minus_fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.3176237596459567,
+        "population_sd": 0.006427669428360752,
+        "min": 0.3126957144920314,
+        "max": 0.32670277879442866
+      },
+      "fedprox_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": -0.013138899544677994,
+        "population_sd": 0.014053672827599187,
+        "min": -0.03280398744966256,
+        "max": -0.0008119983233242575
+      }
+    },
+    "dominant_85_7.5": {
+      "central_accuracy": {
+        "n": 3,
+        "mean": 0.3747863247863248,
+        "population_sd": 0.025347320728781042,
+        "min": 0.3525641025641026,
+        "max": 0.41025641025641024
+      },
+      "central_macro_f1": {
+        "n": 3,
+        "mean": 0.34524775940802516,
+        "population_sd": 0.02210857444076103,
+        "min": 0.32657338001750114,
+        "max": 0.3763020912147181
+      },
+      "fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.05,
+        "population_sd": 0.009985744825254633,
+        "min": 0.038461538461538464,
+        "max": 0.06282051282051282
+      },
+      "fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.021692939828970775,
+        "population_sd": 0.0073522730539808245,
+        "min": 0.014756179237101255,
+        "max": 0.03186914339022442
+      },
+      "fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.037606837606837605,
+        "population_sd": 0.007926169654269831,
+        "min": 0.03076923076923077,
+        "max": 0.04871794871794872
+      },
+      "fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.011083314291511699,
+        "population_sd": 0.0059909937412034745,
+        "min": 0.00466384151476452,
+        "max": 0.019081660703906895
+      },
+      "central_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.3247863247863248,
+        "population_sd": 0.026735884307037695,
+        "min": 0.2987179487179487,
+        "max": 0.36153846153846153
+      },
+      "central_minus_fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.3371794871794872,
+        "population_sd": 0.017856908047671934,
+        "min": 0.31923076923076926,
+        "max": 0.36153846153846153
+      },
+      "fedprox_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": -0.012393162393162393,
+        "population_sd": 0.014057165985810706,
+        "min": -0.03205128205128205,
+        "max": 0.0
+      },
+      "central_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.32355481957905435,
+        "population_sd": 0.027020612727067926,
+        "min": 0.3009986636016318,
+        "max": 0.3615459119776168
+      },
+      "central_minus_fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.33416444511651344,
+        "population_sd": 0.016313843829066182,
+        "min": 0.3219095385027366,
+        "max": 0.3572204305108112
+      },
+      "fedprox_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": -0.010609625537459075,
+        "population_sd": 0.011125823575653055,
+        "min": -0.02236470273436074,
+        "max": 0.00432548146680564
+      }
+    },
+    "iid": {
+      "central_accuracy": {
+        "n": 3,
+        "mean": 0.3747863247863248,
+        "population_sd": 0.025347320728781042,
+        "min": 0.3525641025641026,
+        "max": 0.41025641025641024
+      },
+      "central_macro_f1": {
+        "n": 3,
+        "mean": 0.34524775940802516,
+        "population_sd": 0.02210857444076103,
+        "min": 0.32657338001750114,
+        "max": 0.3763020912147181
+      },
+      "fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.20598290598290597,
+        "population_sd": 0.017836441670691636,
+        "min": 0.18333333333333332,
+        "max": 0.22692307692307692
+      },
+      "fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.15797638178931708,
+        "population_sd": 0.013756523303072707,
+        "min": 0.13941957512589306,
+        "max": 0.1723140928725105
+      },
+      "fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.18461538461538463,
+        "population_sd": 0.038304522803925746,
+        "min": 0.13974358974358975,
+        "max": 0.23333333333333334
+      },
+      "fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.13698059357477133,
+        "population_sd": 0.031495909117462535,
+        "min": 0.09842725969552396,
+        "max": 0.17557613138718794
+      },
+      "central_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": 0.16880341880341881,
+        "population_sd": 0.017051228498512816,
+        "min": 0.14487179487179488,
+        "max": 0.18333333333333332
+      },
+      "central_minus_fedprox_accuracy": {
+        "n": 3,
+        "mean": 0.19017094017094016,
+        "population_sd": 0.022459287766616935,
+        "min": 0.17179487179487182,
+        "max": 0.22179487179487178
+      },
+      "fedprox_minus_fedavg_accuracy": {
+        "n": 3,
+        "mean": -0.021367521367521364,
+        "population_sd": 0.02078698548207745,
+        "min": -0.043589743589743574,
+        "max": 0.006410256410256415
+      },
+      "central_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": 0.18727137761870805,
+        "population_sd": 0.016750225202881452,
+        "min": 0.16437790264795343,
+        "max": 0.20398799834220757
+      },
+      "central_minus_fedprox_macro_f1": {
+        "n": 3,
+        "mean": 0.20826716583325383,
+        "population_sd": 0.01905320312096483,
+        "min": 0.1896349903758991,
+        "max": 0.23444054729633224
+      },
+      "fedprox_minus_fedavg_macro_f1": {
+        "n": 3,
+        "mean": -0.020995788214545775,
+        "population_sd": 0.018316312691706277,
+        "min": -0.0409923154303691,
+        "max": 0.0032620385146774344
+      }
+    }
+  },
+  "result_directory": "federated\\results\\repeated-seed\\centralized-baseline"
+}

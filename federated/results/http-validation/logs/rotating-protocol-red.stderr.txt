@@ -1,0 +1,20 @@
+test_rotating_protocol (unittest.loader._FailedTest.test_rotating_protocol) ... ERROR
+
+======================================================================
+ERROR: test_rotating_protocol (unittest.loader._FailedTest.test_rotating_protocol)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rotating_protocol
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\tests\test_rotating_protocol.py", line 3, in <module>
+    from federated.rotating_protocol import (
+    ...<3 lines>...
+    )
+ModuleNotFoundError: No module named 'federated.rotating_protocol'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (errors=1)

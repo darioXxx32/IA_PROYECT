@@ -1,0 +1,20 @@
+{
+  "updated_at": "2026-11-26T23:22:17+00:00",
+  "event_at": "2026-11-26T23:22:17+00:00",
+  "pid": 5212,
+  "role": "farm",
+  "farm_id": "farm-3",
+  "status": "finished",
+  "phase": "finished",
+  "partition": "dirichlet_alpha_0.5",
+  "architecture": "leaf_cnn",
+  "samples": 152,
+  "local_epochs_override": null,
+  "event": "Global model saved; farm client exited",
+  "run_id": "c39d0ad4ba97",
+  "round": 2,
+  "algorithm": "fedavg",
+  "local_epochs": 10,
+  "last_loss": 3.386044444535908,
+  "last_completed_round": 2
+}

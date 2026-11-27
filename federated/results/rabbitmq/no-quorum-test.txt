@@ -1,0 +1,9 @@
+﻿Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\rabbitmq_coordinator.py", line 129, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\rabbitmq_coordinator.py", line 99, in main
+    raise TimeoutError(f"round {round_number}: quorum {args.quorum} not met; received {len(received)}")
+TimeoutError: round 1: quorum 3 not met; received 2

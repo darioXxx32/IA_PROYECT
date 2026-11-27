@@ -1,0 +1,273 @@
+{
+  "project_date": "2026-11-26",
+  "note": "Metrics extracted from saved artifacts. Paths under servidor/results are local, dated output from the published commands.",
+  "experiments": {
+    "training": {
+      "source": "servidor/results/experiment-catalog/training-2026-11-26_172004-8d939",
+      "split_counts": {
+        "train": 468,
+        "validation": 195,
+        "test": 195
+      },
+      "seed": 20261111,
+      "rounds": 2,
+      "local_epochs": 3,
+      "partition": "dirichlet_alpha_0.5",
+      "results": {
+        "centralized": {
+          "accuracy": 0.06666666666666667,
+          "macro_f1": 0.023318097658625237,
+          "samples": 195
+        },
+        "fedavg": {
+          "accuracy": 0.035897435897435895,
+          "macro_f1": 0.012731481481481483,
+          "samples": 195
+        },
+        "fedprox": {
+          "accuracy": 0.03076923076923077,
+          "macro_f1": 0.00395010395010395,
+          "samples": 195
+        }
+      }
+    },
+    "aggregation": {
+      "source": "servidor/results/experiment-catalog/aggregation-2026-11-26_172210-56fef",
+      "split_counts": {
+        "train": 468,
+        "validation": 195,
+        "test": 195
+      },
+      "seed": 20261111,
+      "rounds": 2,
+      "local_epochs": 3,
+      "partition": "dirichlet_alpha_0.5",
+      "results": {
+        "fedavg": {
+          "accuracy": 0.035897435897435895,
+          "macro_f1": 0.012731481481481483,
+          "samples": 195
+        },
+        "fedavg_equal": {
+          "accuracy": 0.046153846153846156,
+          "macro_f1": 0.009987515605493132,
+          "samples": 195
+        }
+      }
+    },
+    "topology": {
+      "source": "servidor/results/experiment-catalog/topology-2026-11-26_172157-4f09d",
+      "rounds": 3,
+      "test_samples": 156,
+      "fixed_accuracy": 0.02564102564102564,
+      "rotating_accuracy": 0.02564102564102564,
+      "rotating_round_leaders": [
+        "farm-1",
+        "farm-2",
+        "farm-3"
+      ],
+      "final_model_exact_match": true,
+      "final_model_max_abs_difference": 0.0
+    },
+    "dropout": {
+      "source": "servidor/results/experiment-catalog/dropout-2026-11-26_172157-0e050",
+      "results": [
+        {
+          "architecture": "fixed",
+          "failed_farm": "farm-3",
+          "aborted_round": 2,
+          "last_saved_version": 1
+        },
+        {
+          "architecture": "rotating",
+          "failed_farm": "farm-3",
+          "aborted_round": 2,
+          "last_saved_version": 1
+        }
+      ]
+    },
+    "rabbitmq": {
+      "pi_source": "servidor/results/experiment-catalog/rabbitmq-2026-11-26_121700-e1ff4/lan/summary.json",
+      "pi_trials": [
+        {
+          "case": "full-1",
+          "required_quorum": 3,
+          "outcome": "complete",
+          "rounds_committed": 2,
+          "samples_per_round": [
+            468,
+            468
+          ],
+          "global_model_saved": true
+        },
+        {
+          "case": "partial-1",
+          "required_quorum": 2,
+          "outcome": "partial_quorum",
+          "rounds_committed": 2,
+          "samples_per_round": [
+            316,
+            316
+          ],
+          "global_model_saved": true
+        },
+        {
+          "case": "full-2",
+          "required_quorum": 3,
+          "outcome": "complete",
+          "rounds_committed": 2,
+          "samples_per_round": [
+            468,
+            468
+          ],
+          "global_model_saved": true
+        },
+        {
+          "case": "partial-2",
+          "required_quorum": 2,
+          "outcome": "partial_quorum",
+          "rounds_committed": 2,
+          "samples_per_round": [
+            316,
+            316
+          ],
+          "global_model_saved": true
+        },
+        {
+          "case": "startup-timeout",
+          "required_quorum": 3,
+          "outcome": "startup_timeout",
+          "rounds_committed": 0,
+          "samples_per_round": [],
+          "global_model_saved": false
+        },
+        {
+          "case": "round-timeout",
+          "required_quorum": 3,
+          "outcome": "round_timeout",
+          "rounds_committed": 0,
+          "samples_per_round": [],
+          "global_model_saved": false
+        }
+      ],
+      "local_source": "servidor/results/experiment-catalog/rabbitmq-2026-11-26_121109-a701e/summary.json",
+      "local_trials": [
+        {
+          "case": "full",
+          "required_quorum": 3,
+          "outcome": "complete",
+          "rounds_committed": 2,
+          "samples_per_round": [
+            468,
+            468
+          ],
+          "global_model_saved": true
+        },
+        {
+          "case": "partial",
+          "required_quorum": 2,
+          "outcome": "partial_quorum",
+          "rounds_committed": 2,
+          "samples_per_round": [
+            316,
+            316
+          ],
+          "global_model_saved": true
+        }
+      ],
+      "manual_windows": {
+        "completed": [
+          {
+            "source": "servidor/results/rabbitmq/fedavg-2026-11-26-pasada-07-dirichlet_alpha_0.5-86afdedf151f.json",
+            "rounds": 2,
+            "outcome": "complete",
+            "participants": [
+              "farm-1",
+              "farm-2",
+              "farm-3"
+            ]
+          },
+          {
+            "source": "servidor/results/rabbitmq/fedavg-2026-11-26-pasada-08-dirichlet_alpha_0.5-71182acae844.json",
+            "rounds": 2,
+            "outcome": "partial_quorum",
+            "participants": [
+              "farm-1",
+              "farm-2"
+            ]
+          }
+        ],
+        "startup_timeout": "Startup timeout: 2/3 compatible farms ready",
+        "startup_timeout_rounds_committed": 0
+      }
+    },
+    "simulation": {
+      "source": "servidor/results/experiment-catalog/simulation-2026-11-26_172004-8d559",
+      "rounds": 4,
+      "hierarchical_test_accuracy": 0.02564102564102564,
+      "ring_mean_test_accuracy": 0.025641025641025644,
+      "ring_exchanges_in_memory": 12
+    },
+    "plantdoc": {
+      "source": "servidor/results/experiment-catalog/plantdoc-2026-11-26_172413-6c889",
+      "images": 236,
+      "mapped_labels": 27,
+      "metrics": {
+        "accuracy_top1": {
+          "n": 3,
+          "mean": 0.04096045197740113,
+          "population_sd": 0.001997476783012844
+        },
+        "macro_f1_27_classes": {
+          "n": 3,
+          "mean": 0.0272403662210708,
+          "population_sd": 0.0005017798009652488
+        },
+        "macro_recall_27_classes": {
+          "n": 3,
+          "mean": 0.03683617479913776,
+          "population_sd": 0.001390946463953705
+        },
+        "top1_prediction_coverage_in_mapped_classes": {
+          "n": 3,
+          "mean": 0.6454802259887006,
+          "population_sd": 0.041851786412511444
+        },
+        "cross_entropy_39_output_classes": {
+          "n": 3,
+          "mean": 11.529706648507025,
+          "population_sd": 0.5054997011871141
+        },
+        "ece_top1_15_bins": {
+          "n": 3,
+          "mean": 0.5934413825451148,
+          "population_sd": 0.00912974175291544
+        }
+      }
+    },
+    "leaflab": {
+      "timing": [
+        {
+          "source": "servidor/results/experiment-catalog/leaflab-2026-11-26_172419-a0b4b/device-benchmark.json",
+          "calls": 100,
+          "device": "AMD64",
+          "median_ms": 2.7636000004349626,
+          "p95_ms": 5.488000000696047,
+          "model_sha256": "50727b4284193cab3a43e22103d7538eca683e006a602bf456319b5ef759b3e7"
+        },
+        {
+          "source": "servidor/results/experiment-catalog/leaflab-2026-11-26_121405-e0fdb/device-benchmark.json",
+          "calls": 100,
+          "device": "Raspberry Pi 4 Model B Rev 1.2",
+          "median_ms": 7.197360999953162,
+          "p95_ms": 8.049246999917159,
+          "model_sha256": "50727b4284193cab3a43e22103d7538eca683e006a602bf456319b5ef759b3e7"
+        }
+      ],
+      "browser": {
+        "sample": "documentacion/final_slides/assets/tomato-early-blight.jpg",
+        "returned_top_predictions": 3
+      }
+    }
+  }
+}

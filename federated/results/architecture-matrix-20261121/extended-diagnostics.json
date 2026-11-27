@@ -1,0 +1,2649 @@
+{
+  "schema_version": 1,
+  "experiment_type": "architecture_extended_diagnostics",
+  "source": "saved matched fixed/rotating HTTP architecture matrix",
+  "matrix_dir": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\federated\\results\\architecture-matrix-20261121",
+  "pair_count": 9,
+  "partitions": [
+    "dirichlet_alpha_0.5",
+    "dirichlet_alpha_1.0",
+    "iid"
+  ],
+  "seeds_by_partition": {
+    "iid": [
+      "20261118",
+      "20261119",
+      "20261120"
+    ],
+    "dirichlet_alpha_1.0": [
+      "20261118",
+      "20261119",
+      "20261120"
+    ],
+    "dirichlet_alpha_0.5": [
+      "20261118",
+      "20261119",
+      "20261120"
+    ]
+  },
+  "final_states_exact_for_all_pairs": true,
+  "stability_definition": "population standard deviation of consecutive validation-accuracy changes",
+  "global_test": {
+    "dirichlet_alpha_0.5": {
+      "fixed": {
+        "accuracy": {
+          "n": 3,
+          "mean": 0.03311965811965812,
+          "population_sd": 0.006585912396334376,
+          "min": 0.02564102564102564,
+          "max": 0.041666666666666664
+        },
+        "macro_f1": {
+          "n": 3,
+          "mean": 0.003775965050519996,
+          "population_sd": 0.0025202816898340246,
+          "min": 0.001282051282051282,
+          "max": 0.007228148744121273
+        }
+      },
+      "rotating": {
+        "accuracy": {
+          "n": 3,
+          "mean": 0.03311965811965812,
+          "population_sd": 0.006585912396334376,
+          "min": 0.02564102564102564,
+          "max": 0.041666666666666664
+        },
+        "macro_f1": {
+          "n": 3,
+          "mean": 0.003775965050519996,
+          "population_sd": 0.0025202816898340246,
+          "min": 0.001282051282051282,
+          "max": 0.007228148744121273
+        }
+      }
+    },
+    "dirichlet_alpha_1.0": {
+      "fixed": {
+        "accuracy": {
+          "n": 3,
+          "mean": 0.03632478632478633,
+          "population_sd": 0.005447670420505111,
+          "min": 0.028846153846153848,
+          "max": 0.041666666666666664
+        },
+        "macro_f1": {
+          "n": 3,
+          "mean": 0.007973626695548547,
+          "population_sd": 0.00394845994999966,
+          "min": 0.00407642870152736,
+          "max": 0.013385517452095853
+        }
+      },
+      "rotating": {
+        "accuracy": {
+          "n": 3,
+          "mean": 0.03632478632478633,
+          "population_sd": 0.005447670420505111,
+          "min": 0.028846153846153848,
+          "max": 0.041666666666666664
+        },
+        "macro_f1": {
+          "n": 3,
+          "mean": 0.007973626695548547,
+          "population_sd": 0.00394845994999966,
+          "min": 0.00407642870152736,
+          "max": 0.013385517452095853
+        }
+      }
+    },
+    "iid": {
+      "fixed": {
+        "accuracy": {
+          "n": 3,
+          "mean": 0.045940170940170943,
+          "population_sd": 0.017027112660800457,
+          "min": 0.02564102564102564,
+          "max": 0.0673076923076923
+        },
+        "macro_f1": {
+          "n": 3,
+          "mean": 0.007758609856643502,
+          "population_sd": 0.004684279697860237,
+          "min": 0.0012982797792924377,
+          "max": 0.012258348012722393
+        }
+      },
+      "rotating": {
+        "accuracy": {
+          "n": 3,
+          "mean": 0.045940170940170943,
+          "population_sd": 0.017027112660800457,
+          "min": 0.02564102564102564,
+          "max": 0.0673076923076923
+        },
+        "macro_f1": {
+          "n": 3,
+          "mean": 0.007758609856643502,
+          "population_sd": 0.004684279697860237,
+          "min": 0.0012982797792924377,
+          "max": 0.012258348012722393
+        }
+      }
+    }
+  },
+  "round_stability": {
+    "dirichlet_alpha_0.5": {
+      "fixed": {
+        "n": 3,
+        "mean": 0.0013759627155114943,
+        "population_sd": 0.0010726290449787944,
+        "min": 0.0,
+        "max": 0.0026169762209222007
+      },
+      "rotating": {
+        "n": 3,
+        "mean": 0.0013759627155114943,
+        "population_sd": 0.0010726290449787944,
+        "min": 0.0,
+        "max": 0.0026169762209222007
+      }
+    },
+    "dirichlet_alpha_1.0": {
+      "fixed": {
+        "n": 3,
+        "mean": 0.006995899595786062,
+        "population_sd": 0.0022549841589256897,
+        "min": 0.003997497208091818,
+        "max": 0.009435641951204964
+      },
+      "rotating": {
+        "n": 3,
+        "mean": 0.006995899595786062,
+        "population_sd": 0.0022549841589256897,
+        "min": 0.003997497208091818,
+        "max": 0.009435641951204964
+      }
+    },
+    "iid": {
+      "fixed": {
+        "n": 3,
+        "mean": 0.010602638586650009,
+        "population_sd": 0.006715730745119373,
+        "min": 0.0039974972080918155,
+        "max": 0.019815424135674577
+      },
+      "rotating": {
+        "n": 3,
+        "mean": 0.010602638586650009,
+        "population_sd": 0.006715730745119373,
+        "min": 0.0039974972080918155,
+        "max": 0.019815424135674577
+      }
+    }
+  },
+  "per_farm_test": {
+    "dirichlet_alpha_0.5": {
+      "farm-1": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 99.0,
+          "population_sd": 10.03327796219494,
+          "min": 90,
+          "max": 113
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.012395656812904035,
+            "population_sd": 0.010909452677795473,
+            "min": 0.0,
+            "max": 0.02654867256637168
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.001422850307231646,
+            "population_sd": 0.0011237195383311236,
+            "min": 0.0,
+            "max": 0.002747252747252747
+          }
+        }
+      },
+      "farm-2": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 94.33333333333333,
+          "population_sd": 12.283683848458853,
+          "min": 77,
+          "max": 104
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.01740089975384093,
+            "population_sd": 0.016311127281459902,
+            "min": 0.0,
+            "max": 0.0392156862745098
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.004398889945169436,
+            "population_sd": 0.0032296372879521956,
+            "min": 0.0,
+            "max": 0.007662835249042145
+          }
+        }
+      },
+      "farm-3": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 118.66666666666667,
+          "population_sd": 20.499322482029065,
+          "min": 95,
+          "max": 145
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.059497882637628556,
+            "population_sd": 0.016901533846904238,
+            "min": 0.04310344827586207,
+            "max": 0.08275862068965517
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.00683019577772388,
+            "population_sd": 0.00397396830175187,
+            "min": 0.003448275862068966,
+            "max": 0.012408391174531777
+          }
+        }
+      }
+    },
+    "dirichlet_alpha_1.0": {
+      "farm-1": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 100.66666666666667,
+          "population_sd": 15.96524001977073,
+          "min": 82,
+          "max": 121
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.02527118935101197,
+            "population_sd": 0.012761256566260065,
+            "min": 0.010101010101010102,
+            "max": 0.04132231404958678
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.0024866150675338264,
+            "population_sd": 0.0015807057843564897,
+            "min": 0.0005772005772005772,
+            "max": 0.0044480737185232395
+          }
+        }
+      },
+      "farm-2": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 94.0,
+          "population_sd": 7.788880963698615,
+          "min": 85,
+          "max": 104
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.028969412413435185,
+            "population_sd": 0.018429286888768638,
+            "min": 0.009615384615384616,
+            "max": 0.053763440860215055
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.00486108867604228,
+            "population_sd": 0.00438900794589359,
+            "min": 0.0007112375533428164,
+            "max": 0.010933405620312642
+          }
+        }
+      },
+      "farm-3": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 117.33333333333333,
+          "population_sd": 8.379870059984356,
+          "min": 106,
+          "max": 126
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.051407607067984425,
+            "population_sd": 0.003800644104514455,
+            "min": 0.047619047619047616,
+            "max": 0.05660377358490566
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.01240340976091798,
+            "population_sd": 0.006153896943813992,
+            "min": 0.005571240353849049,
+            "max": 0.020488195278111243
+          }
+        }
+      }
+    },
+    "iid": {
+      "farm-1": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 117.0,
+          "population_sd": 0.0,
+          "min": 117,
+          "max": 117
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.05128205128205129,
+            "population_sd": 0.01846364871341271,
+            "min": 0.02564102564102564,
+            "max": 0.06837606837606838
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.00933238354011748,
+            "population_sd": 0.006365856902234303,
+            "min": 0.001303780964797914,
+            "max": 0.016874057315233785
+          }
+        }
+      },
+      "farm-2": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 117.0,
+          "population_sd": 0.0,
+          "min": 117,
+          "max": 117
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.039886039886039885,
+            "population_sd": 0.014527121121346966,
+            "min": 0.02564102564102564,
+            "max": 0.05982905982905983
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.0052709378153494475,
+            "population_sd": 0.0030651356233818475,
+            "min": 0.001303780964797914,
+            "max": 0.008767405686992056
+          }
+        }
+      },
+      "farm-3": {
+        "test_samples_per_seed": {
+          "n": 3,
+          "mean": 78.0,
+          "population_sd": 0.0,
+          "min": 78,
+          "max": 78
+        },
+        "metrics": {
+          "accuracy": {
+            "n": 3,
+            "mean": 0.04700854700854701,
+            "population_sd": 0.02179068168202045,
+            "min": 0.02564102564102564,
+            "max": 0.07692307692307693
+          },
+          "macro_f1": {
+            "n": 3,
+            "mean": 0.00764757073206622,
+            "population_sd": 0.00451293448497129,
+            "min": 0.001282051282051282,
+            "max": 0.011230315578141666
+          }
+        }
+      }
+    }
+  },
+  "per_class_recall": {
+    "dirichlet_alpha_0.5": [
+      {
+        "class_index": 0,
+        "class_name": "Apple___Apple_scab",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 1,
+        "class_name": "Apple___Black_rot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 2,
+        "class_name": "Apple___Cedar_apple_rust",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 3,
+        "class_name": "Apple___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 4,
+        "class_name": "Background_without_leaves",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 5,
+        "class_name": "Blueberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.2916666666666667,
+          "population_sd": 0.4124789556921527,
+          "min": 0.0,
+          "max": 0.875
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.2916666666666667,
+          "population_sd": 0.4124789556921527,
+          "min": 0.0,
+          "max": 0.875
+        }
+      },
+      {
+        "class_index": 6,
+        "class_name": "Cherry___Powdery_mildew",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 7,
+        "class_name": "Cherry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 8,
+        "class_name": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 9,
+        "class_name": "Corn___Common_rust",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 10,
+        "class_name": "Corn___Northern_Leaf_Blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 11,
+        "class_name": "Corn___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "class_index": 12,
+        "class_name": "Grape___Black_rot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 13,
+        "class_name": "Grape___Esca_(Black_Measles)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 14,
+        "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 15,
+        "class_name": "Grape___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        }
+      },
+      {
+        "class_index": 16,
+        "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 17,
+        "class_name": "Peach___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 18,
+        "class_name": "Peach___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 19,
+        "class_name": "Pepper,_bell___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 20,
+        "class_name": "Pepper,_bell___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 21,
+        "class_name": "Potato___Early_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 22,
+        "class_name": "Potato___Late_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.08333333333333333,
+          "population_sd": 0.11785113019775792,
+          "min": 0.0,
+          "max": 0.25
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.08333333333333333,
+          "population_sd": 0.11785113019775792,
+          "min": 0.0,
+          "max": 0.25
+        }
+      },
+      {
+        "class_index": 23,
+        "class_name": "Potato___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 24,
+        "class_name": "Raspberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 25,
+        "class_name": "Soybean___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 26,
+        "class_name": "Squash___Powdery_mildew",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 27,
+        "class_name": "Strawberry___Leaf_scorch",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 28,
+        "class_name": "Strawberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "class_index": 29,
+        "class_name": "Tomato___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 30,
+        "class_name": "Tomato___Early_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 31,
+        "class_name": "Tomato___Late_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 32,
+        "class_name": "Tomato___Leaf_Mold",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 33,
+        "class_name": "Tomato___Septoria_leaf_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 34,
+        "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 35,
+        "class_name": "Tomato___Target_Spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 36,
+        "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 37,
+        "class_name": "Tomato___Tomato_mosaic_virus",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 38,
+        "class_name": "Tomato___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    ],
+    "dirichlet_alpha_1.0": [
+      {
+        "class_index": 0,
+        "class_name": "Apple___Apple_scab",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 1,
+        "class_name": "Apple___Black_rot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 2,
+        "class_name": "Apple___Cedar_apple_rust",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 3,
+        "class_name": "Apple___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 4,
+        "class_name": "Background_without_leaves",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.2916666666666667,
+          "population_sd": 0.4124789556921527,
+          "min": 0.0,
+          "max": 0.875
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.2916666666666667,
+          "population_sd": 0.4124789556921527,
+          "min": 0.0,
+          "max": 0.875
+        }
+      },
+      {
+        "class_index": 5,
+        "class_name": "Blueberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 6,
+        "class_name": "Cherry___Powdery_mildew",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 7,
+        "class_name": "Cherry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 8,
+        "class_name": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 9,
+        "class_name": "Corn___Common_rust",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.041666666666666664,
+          "population_sd": 0.05892556509887896,
+          "min": 0.0,
+          "max": 0.125
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.041666666666666664,
+          "population_sd": 0.05892556509887896,
+          "min": 0.0,
+          "max": 0.125
+        }
+      },
+      {
+        "class_index": 10,
+        "class_name": "Corn___Northern_Leaf_Blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.041666666666666664,
+          "population_sd": 0.05892556509887896,
+          "min": 0.0,
+          "max": 0.125
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.041666666666666664,
+          "population_sd": 0.05892556509887896,
+          "min": 0.0,
+          "max": 0.125
+        }
+      },
+      {
+        "class_index": 11,
+        "class_name": "Corn___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.4583333333333333,
+          "population_sd": 0.35843021946010944,
+          "min": 0.0,
+          "max": 0.875
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.4583333333333333,
+          "population_sd": 0.35843021946010944,
+          "min": 0.0,
+          "max": 0.875
+        }
+      },
+      {
+        "class_index": 12,
+        "class_name": "Grape___Black_rot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 13,
+        "class_name": "Grape___Esca_(Black_Measles)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 14,
+        "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 15,
+        "class_name": "Grape___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "class_index": 16,
+        "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 17,
+        "class_name": "Peach___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 18,
+        "class_name": "Peach___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 19,
+        "class_name": "Pepper,_bell___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 20,
+        "class_name": "Pepper,_bell___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 21,
+        "class_name": "Potato___Early_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 22,
+        "class_name": "Potato___Late_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 23,
+        "class_name": "Potato___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 24,
+        "class_name": "Raspberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 25,
+        "class_name": "Soybean___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 26,
+        "class_name": "Squash___Powdery_mildew",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 27,
+        "class_name": "Strawberry___Leaf_scorch",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 28,
+        "class_name": "Strawberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 29,
+        "class_name": "Tomato___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 30,
+        "class_name": "Tomato___Early_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 31,
+        "class_name": "Tomato___Late_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 32,
+        "class_name": "Tomato___Leaf_Mold",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 33,
+        "class_name": "Tomato___Septoria_leaf_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 34,
+        "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 35,
+        "class_name": "Tomato___Target_Spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 36,
+        "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        }
+      },
+      {
+        "class_index": 37,
+        "class_name": "Tomato___Tomato_mosaic_virus",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 38,
+        "class_name": "Tomato___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    ],
+    "iid": [
+      {
+        "class_index": 0,
+        "class_name": "Apple___Apple_scab",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 1,
+        "class_name": "Apple___Black_rot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 2,
+        "class_name": "Apple___Cedar_apple_rust",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 3,
+        "class_name": "Apple___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 4,
+        "class_name": "Background_without_leaves",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "population_sd": 0.4714045207910317,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "class_index": 5,
+        "class_name": "Blueberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 6,
+        "class_name": "Cherry___Powdery_mildew",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 7,
+        "class_name": "Cherry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 8,
+        "class_name": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 9,
+        "class_name": "Corn___Common_rust",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.375,
+          "population_sd": 0.44487826050130463,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.375,
+          "population_sd": 0.44487826050130463,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "class_index": 10,
+        "class_name": "Corn___Northern_Leaf_Blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 11,
+        "class_name": "Corn___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.2916666666666667,
+          "population_sd": 0.4124789556921527,
+          "min": 0.0,
+          "max": 0.875
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.2916666666666667,
+          "population_sd": 0.4124789556921527,
+          "min": 0.0,
+          "max": 0.875
+        }
+      },
+      {
+        "class_index": 12,
+        "class_name": "Grape___Black_rot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 13,
+        "class_name": "Grape___Esca_(Black_Measles)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        }
+      },
+      {
+        "class_index": 14,
+        "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 15,
+        "class_name": "Grape___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 16,
+        "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 17,
+        "class_name": "Peach___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 18,
+        "class_name": "Peach___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 19,
+        "class_name": "Pepper,_bell___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 20,
+        "class_name": "Pepper,_bell___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        }
+      },
+      {
+        "class_index": 21,
+        "class_name": "Potato___Early_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.25,
+          "population_sd": 0.3535533905932738,
+          "min": 0.0,
+          "max": 0.75
+        }
+      },
+      {
+        "class_index": 22,
+        "class_name": "Potato___Late_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 23,
+        "class_name": "Potato___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.041666666666666664,
+          "population_sd": 0.05892556509887896,
+          "min": 0.0,
+          "max": 0.125
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.041666666666666664,
+          "population_sd": 0.05892556509887896,
+          "min": 0.0,
+          "max": 0.125
+        }
+      },
+      {
+        "class_index": 24,
+        "class_name": "Raspberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 25,
+        "class_name": "Soybean___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 26,
+        "class_name": "Squash___Powdery_mildew",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 27,
+        "class_name": "Strawberry___Leaf_scorch",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 28,
+        "class_name": "Strawberry___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 29,
+        "class_name": "Tomato___Bacterial_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 30,
+        "class_name": "Tomato___Early_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 31,
+        "class_name": "Tomato___Late_blight",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 32,
+        "class_name": "Tomato___Leaf_Mold",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 33,
+        "class_name": "Tomato___Septoria_leaf_spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 34,
+        "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 35,
+        "class_name": "Tomato___Target_Spot",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 36,
+        "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 37,
+        "class_name": "Tomato___Tomato_mosaic_virus",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      {
+        "class_index": 38,
+        "class_name": "Tomato___healthy",
+        "test_support_per_seed": 8,
+        "fixed": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "rotating": {
+          "n": 3,
+          "mean": 0.0,
+          "population_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    ]
+  }
+}

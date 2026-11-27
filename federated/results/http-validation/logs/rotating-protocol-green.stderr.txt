@@ -1,0 +1,9 @@
+test_leader_selection_rejects_invalid_roster_or_round (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_leader_selection_rejects_invalid_roster_or_round) ... ok
+test_round_command_requires_the_selected_node_and_next_version (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_round_command_requires_the_selected_node_and_next_version) ... ok
+test_round_robin_leader_is_deterministic_and_wraps (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_round_robin_leader_is_deterministic_and_wraps) ... ok
+test_version_commit_is_sequential_and_identical_replay_is_idempotent (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_version_commit_is_sequential_and_identical_replay_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK

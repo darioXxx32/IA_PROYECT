@@ -1,0 +1,49 @@
+{
+  "federated": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\training-2026-11-26_175037-87ece",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "training",
+      "--manual-farms",
+      "--federated-only",
+      "--dirichlet-alpha",
+      "0.5",
+      "--rounds",
+      "2",
+      "--local-epochs",
+      "10"
+    ],
+    "wall_seconds": 41.677987199999734,
+    "exit_code": 0
+  },
+  "pooled": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\centralized-2026-11-26_175119-efc14",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "centralized",
+      "--epochs",
+      "20"
+    ],
+    "wall_seconds": 26.245665000000372,
+    "exit_code": 0
+  },
+  "weighting": {
+    "folder": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\aggregation-2026-11-26_180104-e14b9",
+    "command": [
+      "-m",
+      "federated.experiments.run_catalog",
+      "aggregation",
+      "--manual-farms",
+      "--dirichlet-alpha",
+      "0.5",
+      "--rounds",
+      "2",
+      "--local-epochs",
+      "10"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 99.71789390000049
+  }
+}

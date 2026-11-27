@@ -1,0 +1,47 @@
+{
+  "checked_local_time": "2026-11-21T14:57:33-05:00",
+  "http_checks": {
+    "/": {
+      "status": 200,
+      "bytes": 3488
+    },
+    "/app.js": {
+      "status": 200,
+      "bytes": 3588
+    },
+    "/styles.css": {
+      "status": 200,
+      "bytes": 4569
+    },
+    "/api/status": {
+      "status": 200,
+      "bytes": 507
+    },
+    "POST /api/predict": {
+      "status": 200
+    }
+  },
+  "status_endpoint_metadata_loaded": true,
+  "sha256_verified_by_loader": true,
+  "model_version": "leaf-cnn-central-seed-20261108",
+  "sample_image": "Apple___Apple_scab/image (166).JPG",
+  "prediction_is_known_class": true,
+  "top_k": 3,
+  "disclaimer_present": true,
+  "photo_persisted": false,
+  "test_metrics": {
+    "samples": 780,
+    "accuracy": 0.41025641025641024,
+    "macro_f1": 0.3763020912147181
+  },
+  "calibration": {
+    "samples": 780,
+    "ece_before": 0.07531591412157584,
+    "ece_after": 0.04618739511531133,
+    "nll_before": 2.1556496620178223,
+    "nll_after": 2.15020489692688,
+    "temperature_fitted_on": "validation split only",
+    "ece_bins": 15
+  },
+  "note": "Direct local HTTP smoke against the packaged research model; the one-image prediction verifies endpoint behavior, not classifier accuracy."
+}

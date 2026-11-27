@@ -1,0 +1,5 @@
+farm-2 ready for rotating rounds at http://127.0.0.1:45330
+[farm-2] "GET /health HTTP/1.1" 200 -
+[farm-2] "POST /fit HTTP/1.1" 200 -
+[farm-2] "POST /commit HTTP/1.1" 200 -
+[farm-2] "POST /aggregate-round HTTP/1.1" 502 -

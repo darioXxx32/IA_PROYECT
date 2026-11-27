@@ -1,0 +1,20 @@
+{
+  "status": "running",
+  "scope": "single-seed pilot; not a completed matrix",
+  "seed": 20261111,
+  "split_seed": 20261107,
+  "partition": "dirichlet_alpha_0.5",
+  "images_per_class": {
+    "train": 150,
+    "validation": 20,
+    "test": 20
+  },
+  "classes": 39,
+  "rounds": 20,
+  "methods": [
+    "Centralized",
+    "FedAvg",
+    "FedProx (mu=0.01)"
+  ],
+  "holdout_policy": "same duplicate-safe validation/test manifests for all methods"
+}

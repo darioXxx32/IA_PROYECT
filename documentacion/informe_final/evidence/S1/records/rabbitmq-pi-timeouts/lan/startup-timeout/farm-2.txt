@@ -1,0 +1,1 @@
+[farm-2] READY partition=dirichlet_alpha_0.5 samples=172 local_epochs=from coordinator

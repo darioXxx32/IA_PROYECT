@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="620" viewBox="0 0 1620 620">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="810.0" y="34.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22px" font-weight="bold" fill="#1f2937">FedAvg and FedProx across client label partitions</text>
+<text x="810.0" y="59.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13px" font-weight="normal" fill="#4b5563">FINAL MATRIX | mean and sample SD across completed seeds; fixed duplicate-safe holdout</text>
+<text x="294.0" y="98.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="17px" font-weight="bold" fill="#1f2937">Held-out test accuracy</text>
+<line x1="89" y1="500.0" x2="499" y2="500.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="81.0" y="504.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0%</text>
+<line x1="89" y1="407.5" x2="499" y2="407.5" stroke="#d1d5db" stroke-width="1"/>
+<text x="81.0" y="411.5" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">7%</text>
+<line x1="89" y1="315.0" x2="499" y2="315.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="81.0" y="319.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">14%</text>
+<line x1="89" y1="222.5" x2="499" y2="222.5" stroke="#d1d5db" stroke-width="1"/>
+<text x="81.0" y="226.5" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">21%</text>
+<line x1="89" y1="130.0" x2="499" y2="130.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="81.0" y="134.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">28%</text>
+<line x1="89" y1="130" x2="89" y2="500" stroke="#374151"/>
+<line x1="89" y1="500" x2="499" y2="500" stroke="#374151"/>
+<text x="140.2" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">IID</text>
+<line x1="130.25" y1="196.6" x2="130.25" y2="254.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="126.25" y1="196.6" x2="134.25" y2="196.6" stroke="#2563eb"/>
+<line x1="126.25" y1="254.8" x2="134.25" y2="254.8" stroke="#2563eb"/>
+<circle cx="130.25" cy="225.7" r="5" fill="#2563eb"/>
+<line x1="150.25" y1="191.7" x2="150.25" y2="316.6" stroke="#ea580c" stroke-width="2"/>
+<line x1="146.25" y1="191.7" x2="154.25" y2="191.7" stroke="#ea580c"/>
+<line x1="146.25" y1="316.6" x2="154.25" y2="316.6" stroke="#ea580c"/>
+<circle cx="150.25" cy="254.1" r="5" fill="#ea580c"/>
+<text x="242.8" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dirichlet 1.0</text>
+<line x1="232.75" y1="352.4" x2="232.75" y2="412.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="228.75" y1="352.4" x2="236.75" y2="352.4" stroke="#2563eb"/>
+<line x1="228.75" y1="412.0" x2="236.75" y2="412.0" stroke="#2563eb"/>
+<circle cx="232.75" cy="382.2" r="5" fill="#2563eb"/>
+<line x1="252.75" y1="372.5" x2="252.75" y2="430.6" stroke="#ea580c" stroke-width="2"/>
+<line x1="248.75" y1="372.5" x2="256.75" y2="372.5" stroke="#ea580c"/>
+<line x1="248.75" y1="430.6" x2="256.75" y2="430.6" stroke="#ea580c"/>
+<circle cx="252.75" cy="401.5" r="5" fill="#ea580c"/>
+<text x="345.2" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dirichlet 0.5</text>
+<line x1="335.25" y1="372.3" x2="335.25" y2="474.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="331.25" y1="372.3" x2="339.25" y2="372.3" stroke="#2563eb"/>
+<line x1="331.25" y1="474.1" x2="339.25" y2="474.1" stroke="#2563eb"/>
+<circle cx="335.25" cy="423.2" r="5" fill="#2563eb"/>
+<line x1="355.25" y1="414.0" x2="355.25" y2="458.5" stroke="#ea580c" stroke-width="2"/>
+<line x1="351.25" y1="414.0" x2="359.25" y2="414.0" stroke="#ea580c"/>
+<line x1="351.25" y1="458.5" x2="359.25" y2="458.5" stroke="#ea580c"/>
+<circle cx="355.25" cy="436.3" r="5" fill="#ea580c"/>
+<text x="447.8" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dominant</text>
+<line x1="437.75" y1="417.1" x2="437.75" y2="449.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="433.75" y1="417.1" x2="441.75" y2="417.1" stroke="#2563eb"/>
+<line x1="433.75" y1="449.7" x2="441.75" y2="449.7" stroke="#2563eb"/>
+<circle cx="437.75" cy="433.4" r="5" fill="#2563eb"/>
+<line x1="457.75" y1="437.0" x2="457.75" y2="462.8" stroke="#ea580c" stroke-width="2"/>
+<line x1="453.75" y1="437.0" x2="461.75" y2="437.0" stroke="#ea580c"/>
+<line x1="453.75" y1="462.8" x2="461.75" y2="462.8" stroke="#ea580c"/>
+<circle cx="457.75" cy="449.9" r="5" fill="#ea580c"/>
+<text x="809.0" y="98.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="17px" font-weight="bold" fill="#1f2937">Held-out macro-F1</text>
+<line x1="604" y1="500.0" x2="1014" y2="500.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="596.0" y="504.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.00</text>
+<line x1="604" y1="407.5" x2="1014" y2="407.5" stroke="#d1d5db" stroke-width="1"/>
+<text x="596.0" y="411.5" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.05</text>
+<line x1="604" y1="315.0" x2="1014" y2="315.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="596.0" y="319.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.11</text>
+<line x1="604" y1="222.5" x2="1014" y2="222.5" stroke="#d1d5db" stroke-width="1"/>
+<text x="596.0" y="226.5" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.16</text>
+<line x1="604" y1="130.0" x2="1014" y2="130.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="596.0" y="134.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.21</text>
+<line x1="604" y1="130" x2="604" y2="500" stroke="#374151"/>
+<line x1="604" y1="500" x2="1014" y2="500" stroke="#374151"/>
+<text x="655.2" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">IID</text>
+<line x1="645.25" y1="192.9" x2="645.25" y2="252.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="641.25" y1="192.9" x2="649.25" y2="192.9" stroke="#2563eb"/>
+<line x1="641.25" y1="252.1" x2="649.25" y2="252.1" stroke="#2563eb"/>
+<circle cx="645.25" cy="222.5" r="5" fill="#2563eb"/>
+<line x1="665.25" y1="191.7" x2="665.25" y2="327.2" stroke="#ea580c" stroke-width="2"/>
+<line x1="661.25" y1="191.7" x2="669.25" y2="191.7" stroke="#ea580c"/>
+<line x1="661.25" y1="327.2" x2="669.25" y2="327.2" stroke="#ea580c"/>
+<circle cx="665.25" cy="259.4" r="5" fill="#ea580c"/>
+<text x="757.8" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dirichlet 1.0</text>
+<line x1="747.75" y1="396.3" x2="747.75" y2="460.5" stroke="#2563eb" stroke-width="2"/>
+<line x1="743.75" y1="396.3" x2="751.75" y2="396.3" stroke="#2563eb"/>
+<line x1="743.75" y1="460.5" x2="751.75" y2="460.5" stroke="#2563eb"/>
+<circle cx="747.75" cy="428.4" r="5" fill="#2563eb"/>
+<line x1="767.75" y1="417.7" x2="767.75" y2="485.3" stroke="#ea580c" stroke-width="2"/>
+<line x1="763.75" y1="417.7" x2="771.75" y2="417.7" stroke="#ea580c"/>
+<line x1="763.75" y1="485.3" x2="771.75" y2="485.3" stroke="#ea580c"/>
+<circle cx="767.75" cy="451.5" r="5" fill="#ea580c"/>
+<text x="860.2" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dirichlet 0.5</text>
+<line x1="850.25" y1="413.2" x2="850.25" y2="500.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="846.25" y1="413.2" x2="854.25" y2="413.2" stroke="#2563eb"/>
+<line x1="846.25" y1="500.0" x2="854.25" y2="500.0" stroke="#2563eb"/>
+<circle cx="850.25" cy="460.5" r="5" fill="#2563eb"/>
+<line x1="870.25" y1="454.3" x2="870.25" y2="500.0" stroke="#ea580c" stroke-width="2"/>
+<line x1="866.25" y1="454.3" x2="874.25" y2="454.3" stroke="#ea580c"/>
+<line x1="866.25" y1="500.0" x2="874.25" y2="500.0" stroke="#ea580c"/>
+<circle cx="870.25" cy="477.3" r="5" fill="#ea580c"/>
+<text x="962.8" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dominant</text>
+<line x1="952.75" y1="446.1" x2="952.75" y2="477.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="948.75" y1="446.1" x2="956.75" y2="446.1" stroke="#2563eb"/>
+<line x1="948.75" y1="477.7" x2="956.75" y2="477.7" stroke="#2563eb"/>
+<circle cx="952.75" cy="461.9" r="5" fill="#2563eb"/>
+<line x1="972.75" y1="467.6" x2="972.75" y2="493.4" stroke="#ea580c" stroke-width="2"/>
+<line x1="968.75" y1="467.6" x2="976.75" y2="467.6" stroke="#ea580c"/>
+<line x1="968.75" y1="493.4" x2="976.75" y2="493.4" stroke="#ea580c"/>
+<circle cx="972.75" cy="480.5" r="5" fill="#ea580c"/>
+<text x="1324.0" y="98.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="17px" font-weight="bold" fill="#1f2937">Round-to-round stability</text>
+<line x1="1119" y1="500.0" x2="1529" y2="500.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="1111.0" y="504.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.00</text>
+<line x1="1119" y1="407.5" x2="1529" y2="407.5" stroke="#d1d5db" stroke-width="1"/>
+<text x="1111.0" y="411.5" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.03</text>
+<line x1="1119" y1="315.0" x2="1529" y2="315.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="1111.0" y="319.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.05</text>
+<line x1="1119" y1="222.5" x2="1529" y2="222.5" stroke="#d1d5db" stroke-width="1"/>
+<text x="1111.0" y="226.5" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.08</text>
+<line x1="1119" y1="130.0" x2="1529" y2="130.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="1111.0" y="134.0" text-anchor="end" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">0.10</text>
+<line x1="1119" y1="130" x2="1119" y2="500" stroke="#374151"/>
+<line x1="1119" y1="500" x2="1529" y2="500" stroke="#374151"/>
+<text x="1170.2" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">IID</text>
+<line x1="1160.25" y1="434.3" x2="1160.25" y2="447.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="1156.25" y1="434.3" x2="1164.25" y2="434.3" stroke="#2563eb"/>
+<line x1="1156.25" y1="447.7" x2="1164.25" y2="447.7" stroke="#2563eb"/>
+<circle cx="1160.25" cy="441.0" r="5" fill="#2563eb"/>
+<line x1="1180.25" y1="424.0" x2="1180.25" y2="465.8" stroke="#ea580c" stroke-width="2"/>
+<line x1="1176.25" y1="424.0" x2="1184.25" y2="424.0" stroke="#ea580c"/>
+<line x1="1176.25" y1="465.8" x2="1184.25" y2="465.8" stroke="#ea580c"/>
+<circle cx="1180.25" cy="444.9" r="5" fill="#ea580c"/>
+<text x="1272.8" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dirichlet 1.0</text>
+<line x1="1262.75" y1="443.9" x2="1262.75" y2="463.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="1258.75" y1="443.9" x2="1266.75" y2="443.9" stroke="#2563eb"/>
+<line x1="1258.75" y1="463.7" x2="1266.75" y2="463.7" stroke="#2563eb"/>
+<circle cx="1262.75" cy="453.8" r="5" fill="#2563eb"/>
+<line x1="1282.75" y1="434.7" x2="1282.75" y2="471.9" stroke="#ea580c" stroke-width="2"/>
+<line x1="1278.75" y1="434.7" x2="1286.75" y2="434.7" stroke="#ea580c"/>
+<line x1="1278.75" y1="471.9" x2="1286.75" y2="471.9" stroke="#ea580c"/>
+<circle cx="1282.75" cy="453.3" r="5" fill="#ea580c"/>
+<text x="1375.2" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dirichlet 0.5</text>
+<line x1="1365.25" y1="455.6" x2="1365.25" y2="484.4" stroke="#2563eb" stroke-width="2"/>
+<line x1="1361.25" y1="455.6" x2="1369.25" y2="455.6" stroke="#2563eb"/>
+<line x1="1361.25" y1="484.4" x2="1369.25" y2="484.4" stroke="#2563eb"/>
+<circle cx="1365.25" cy="470.0" r="5" fill="#2563eb"/>
+<line x1="1385.25" y1="450.4" x2="1385.25" y2="483.2" stroke="#ea580c" stroke-width="2"/>
+<line x1="1381.25" y1="450.4" x2="1389.25" y2="450.4" stroke="#ea580c"/>
+<line x1="1381.25" y1="483.2" x2="1389.25" y2="483.2" stroke="#ea580c"/>
+<circle cx="1385.25" cy="466.8" r="5" fill="#ea580c"/>
+<text x="1477.8" y="524.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#1f2937">Dominant</text>
+<line x1="1467.75" y1="454.4" x2="1467.75" y2="472.4" stroke="#2563eb" stroke-width="2"/>
+<line x1="1463.75" y1="454.4" x2="1471.75" y2="454.4" stroke="#2563eb"/>
+<line x1="1463.75" y1="472.4" x2="1471.75" y2="472.4" stroke="#2563eb"/>
+<circle cx="1467.75" cy="463.4" r="5" fill="#2563eb"/>
+<line x1="1487.75" y1="464.9" x2="1487.75" y2="483.3" stroke="#ea580c" stroke-width="2"/>
+<line x1="1483.75" y1="464.9" x2="1491.75" y2="464.9" stroke="#ea580c"/>
+<line x1="1483.75" y1="483.3" x2="1491.75" y2="483.3" stroke="#ea580c"/>
+<circle cx="1487.75" cy="474.1" r="5" fill="#ea580c"/>
+<circle cx="695.0" cy="561" r="5" fill="#2563eb"/>
+<text x="707.0" y="565.0" text-anchor="start" font-family="Arial, sans-serif" font-size="13px" font-weight="normal" fill="#1f2937">FedAvg</text>
+<circle cx="925.0" cy="561" r="5" fill="#ea580c"/>
+<text x="937.0" y="565.0" text-anchor="start" font-family="Arial, sans-serif" font-size="13px" font-weight="normal" fill="#1f2937">FedProx (mu=0.01)</text>
+<text x="810.0" y="600.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11px" font-weight="normal" fill="#4b5563">Error bars show +/- one sample standard deviation; n is the number of completed seeds.</text>
+</svg>

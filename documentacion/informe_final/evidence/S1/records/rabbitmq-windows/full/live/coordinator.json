@@ -1,0 +1,207 @@
+{
+  "updated_at": "2026-11-26T23:22:17+00:00",
+  "event_at": "2026-11-26T23:22:17+00:00",
+  "pid": 21104,
+  "role": "coordinator",
+  "status": "finished",
+  "phase": "finished",
+  "run_id": "c39d0ad4ba97",
+  "run_name": "fedavg-2026-11-26-pasada-01-dirichlet_alpha_0.5-c39d0ad4ba97",
+  "round": 2,
+  "total_rounds": 2,
+  "quorum": 3,
+  "expected_farms": [
+    "farm-1",
+    "farm-2",
+    "farm-3"
+  ],
+  "active_farms": [
+    "farm-1",
+    "farm-2",
+    "farm-3"
+  ],
+  "accepted_farms": [
+    "farm-1",
+    "farm-2",
+    "farm-3"
+  ],
+  "algorithm": "fedavg",
+  "partition": "dirichlet_alpha_0.5",
+  "aggregation_rule": "sample_weighted",
+  "config": {
+    "seed": 20261111,
+    "dataset": "dataset",
+    "output_dir": "servidor/operacion/results/rabbitmq",
+    "image_size": 48,
+    "batch_size": 64,
+    "num_clients": 3,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "max_train_per_class": 12,
+    "max_validation_per_class": 5,
+    "max_test_per_class": 5,
+    "rounds": 2,
+    "local_epochs": 10,
+    "learning_rate": 0.001,
+    "fedprox_mu": 0.01,
+    "dirichlet_alpha": 0.5,
+    "num_workers": 0,
+    "device": "cpu",
+    "torch_threads": 2,
+    "optimizer": "Adam",
+    "models": [
+      "fedavg"
+    ],
+    "fedprox_mu_values": [
+      0.01
+    ],
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "farm_architectures": {
+      "farm-1": "leaf_cnn",
+      "farm-2": "leaf_cnn",
+      "farm-3": "leaf_cnn"
+    },
+    "resume_local_optimizers": true,
+    "split_seed": 20261111,
+    "partition_seed": 20261111,
+    "duplicate_groups_file": "federated/results/dataset_audit_full.json"
+  },
+  "data_dir": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\operacion\\results\\rabbitmq\\data",
+  "payload_bytes": 949062,
+  "local_epochs": 10,
+  "architecture": "leaf_cnn",
+  "event": "Run finished; result and global model saved",
+  "ready_farms": [
+    "farm-1",
+    "farm-2",
+    "farm-3"
+  ],
+  "workers": {
+    "farm-1": {
+      "updated_at": "2026-11-26T23:22:15+00:00",
+      "event_at": "2026-11-26T23:22:15+00:00",
+      "pid": 9964,
+      "role": "farm",
+      "farm_id": "farm-1",
+      "status": "ready",
+      "phase": "waiting_for_round",
+      "partition": "dirichlet_alpha_0.5",
+      "architecture": "leaf_cnn",
+      "samples": 144,
+      "local_epochs_override": null,
+      "event": "Round 2 update accepted by RabbitMQ",
+      "run_id": "c39d0ad4ba97",
+      "round": 2,
+      "algorithm": "fedavg",
+      "local_epochs": 10,
+      "last_loss": 3.364609787199232,
+      "last_completed_round": 2
+    },
+    "farm-2": {
+      "updated_at": "2026-11-26T23:22:15+00:00",
+      "event_at": "2026-11-26T23:22:15+00:00",
+      "pid": 24640,
+      "role": "farm",
+      "farm_id": "farm-2",
+      "status": "publishing",
+      "phase": "publishing",
+      "partition": "dirichlet_alpha_0.5",
+      "architecture": "leaf_cnn",
+      "samples": 172,
+      "local_epochs_override": null,
+      "event": "Sending model update for round 2",
+      "run_id": "c39d0ad4ba97",
+      "round": 2,
+      "algorithm": "fedavg",
+      "local_epochs": 10,
+      "last_loss": 3.5242388448049855,
+      "last_completed_round": 1
+    },
+    "farm-3": {
+      "updated_at": "2026-11-26T23:22:15+00:00",
+      "event_at": "2026-11-26T23:22:15+00:00",
+      "pid": 5212,
+      "role": "farm",
+      "farm_id": "farm-3",
+      "status": "ready",
+      "phase": "waiting_for_round",
+      "partition": "dirichlet_alpha_0.5",
+      "architecture": "leaf_cnn",
+      "samples": 152,
+      "local_epochs_override": null,
+      "event": "Round 2 update accepted by RabbitMQ",
+      "run_id": "c39d0ad4ba97",
+      "round": 2,
+      "algorithm": "fedavg",
+      "local_epochs": 10,
+      "last_loss": 3.386044444535908,
+      "last_completed_round": 2
+    }
+  },
+  "round_metrics": [
+    {
+      "round": 1,
+      "participants": [
+        "farm-1",
+        "farm-2",
+        "farm-3"
+      ],
+      "sample_count": 468,
+      "status": "complete",
+      "round_seconds": 11.149648200000229,
+      "validation": {
+        "accuracy": 0.02564102564102564,
+        "loss": 3.6904848783444137,
+        "samples": 195
+      },
+      "accepted_client_accuracy": {
+        "farm-1": 0.0625,
+        "farm-2": 0.06976744186046512,
+        "farm-3": 0.07894736842105263
+      },
+      "accepted_local_epochs": {
+        "farm-1": 10,
+        "farm-2": 10,
+        "farm-3": 10
+      },
+      "accepted_client_losses": {
+        "farm-1": 3.4421732478671605,
+        "farm-3": 3.473819663650111,
+        "farm-2": 3.5242388448049855
+      }
+    },
+    {
+      "round": 2,
+      "participants": [
+        "farm-1",
+        "farm-2",
+        "farm-3"
+      ],
+      "sample_count": 468,
+      "status": "complete",
+      "round_seconds": 6.429561499999181,
+      "validation": {
+        "accuracy": 0.02564102564102564,
+        "loss": 3.709267865694486,
+        "samples": 195
+      },
+      "accepted_client_accuracy": {
+        "farm-1": 0.06944444444444445,
+        "farm-2": 0.06976744186046512,
+        "farm-3": 0.07894736842105263
+      },
+      "accepted_local_epochs": {
+        "farm-1": 10,
+        "farm-2": 10,
+        "farm-3": 10
+      },
+      "accepted_client_losses": {
+        "farm-1": 3.364609787199232,
+        "farm-3": 3.386044444535908,
+        "farm-2": 3.444597460502802
+      }
+    }
+  ],
+  "result_file": "fedavg-2026-11-26-pasada-01-dirichlet_alpha_0.5-c39d0ad4ba97.json"
+}

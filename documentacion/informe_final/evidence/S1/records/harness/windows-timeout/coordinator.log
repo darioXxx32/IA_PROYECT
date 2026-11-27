@@ -1,0 +1,24 @@
+Starting fedavg-2026-11-26-pasada-01-dirichlet_alpha_0.5-4e91c4caff2a
+Ready farms: 0/3. Waiting for: farm-1, farm-2, farm-3.
+Ready farms: 1/3. Waiting for: farm-2, farm-3.
+Ready farms: 2/3. Waiting for: farm-3.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\servidor\__main__.py", line 8, in <module>
+    main([
+    ~~~~^^
+        "--config", "servidor/operacion/config-rabbitmq.json",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        *sys.argv[1:],
+        ^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\communication\rabbitmq\rabbitmq_coordinator.py", line 176, in main
+    worker_states = wait_for_workers(
+        connection, channel, result_queue, status, active, args.quorum,
+        args.partition, architecture, args.worker_wait_timeout)
+  File "C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\federated\communication\rabbitmq\rabbitmq_coordinator.py", line 45, in wait_for_workers
+    raise TimeoutError(f"Startup timeout: {len(ready)}/{quorum} compatible farms ready")
+TimeoutError: Startup timeout: 2/3 compatible farms ready

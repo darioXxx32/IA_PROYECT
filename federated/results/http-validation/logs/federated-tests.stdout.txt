@@ -1,0 +1,3 @@
+[farm-1] "POST /fit HTTP/1.1" 400 -
+[farm-1] "POST /fit HTTP/1.1" 200 -
+[farm-1] "GET /health HTTP/1.1" 200 -

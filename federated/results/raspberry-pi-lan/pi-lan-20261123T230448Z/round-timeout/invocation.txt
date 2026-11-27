@@ -1,0 +1,1 @@
+.venv/bin/python -u -m federated.rabbitmq_coordinator --config demo/config-rabbitmq.json --quorum 3 --rounds 1 --dropout none --timeout 12 --output-dir /home/dario/farmfl-final/federated/results/rabbitmq/pi-lan-20261123T230448Z/round-timeout --status-dir /home/dario/farmfl-final/federated/results/live

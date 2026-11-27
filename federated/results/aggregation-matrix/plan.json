@@ -1,0 +1,27 @@
+{
+  "base_config": "federated\\configs\\config-dedup-pilot-alpha05.json",
+  "fixed_split_seed": 20261107,
+  "seeds": [
+    20261108,
+    20261109,
+    20261110
+  ],
+  "partitions": [
+    "iid",
+    "dirichlet_alpha_1.0",
+    "dirichlet_alpha_0.5",
+    "dominant_85_7.5"
+  ],
+  "methods": [
+    "fedavg",
+    "fedprox"
+  ],
+  "fedprox_mu": 0.01,
+  "rounds": 20,
+  "replicate_count": 12,
+  "paired_model_runs": 24,
+  "note": "The train/validation/test split seed is fixed; training and farm partition seeds vary. Across-seed spread is conditional on this held-out split.",
+  "candidate_method": "fedavg_equal",
+  "candidate_aggregation_rule": "equal_client",
+  "baseline_source": "federated\\results\\repeated-seed"
+}

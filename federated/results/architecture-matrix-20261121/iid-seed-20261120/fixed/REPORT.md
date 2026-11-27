@@ -1,0 +1,29 @@
+# Direct HTTP CNN smoke run
+
+- Run ID: `f84a92595640`.
+- Partition: `iid`; farms: farm-1, farm-2, farm-3.
+- Algorithm: `fedavg`; aggregation rule: `sample_weighted`.
+- Completed rounds: 4/4.
+- Test samples: 312; accuracy: 0.0673; macro-F1: 0.0097.
+- HTTP entity-body bytes (FitIns + FitRes): 1,899,324.
+- Total elapsed time: 23.17 s; includes local worker training and request/response wait.
+
+| Round | Participants | Samples | HTTP body bytes | Round seconds | Validation accuracy |
+|---:|---|---:|---:|---:|---:|
+| 1 | farm-1, farm-2, farm-3 | 975 | 474,428 | 10.31 | 0.0256 |
+| 2 | farm-1, farm-2, farm-3 | 975 | 474,949 | 3.41 | 0.0256 |
+| 3 | farm-1, farm-2, farm-3 | 975 | 474,957 | 3.31 | 0.0641 |
+| 4 | farm-1, farm-2, farm-3 | 975 | 474,990 | 3.34 | 0.0577 |
+
+## Scope and limits
+
+This run exchanges actual serialized CNN tensor states over direct HTTP among independent local worker processes and a fixed coordinator. Workers read their farm-specific training indices; raw images are not included in messages. The smoke uses one computer and a small class-capped subset. It verifies the software message path, not WAN performance, physical farm deployment, useful diagnostic quality, authentication/TLS, coordinator failover, or semi-decentralized aggregation.
+
+A timeout or invalid worker response aborts the coordinator round before global model advancement. The current prototype does not roll back worker-local optimizer state after an aborted round, so restart the smoke with a new run ID rather than retrying the same run.
+
+## Artifacts
+
+- Result JSON: `federated\results\architecture-matrix-20261121\iid-seed-20261120\fixed\http-fedavg-iid-f84a92595640.json`.
+- Run config: `federated\results\architecture-matrix-20261121\iid-seed-20261120\fixed\config-f84a92595640.json`.
+- Worker/coordinator logs and health snapshot: `federated\results\architecture-matrix-20261121\iid-seed-20261120\fixed\process-logs\20261121-095514`.
+- Worker and global checkpoints: `worker-checkpoints/` and `checkpoints/` under this result directory.

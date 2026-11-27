@@ -1,0 +1,9 @@
+{
+  "updated_at": "2026-11-26T23:20:55+00:00",
+  "event_at": "2026-11-26T23:20:55+00:00",
+  "pid": 12284,
+  "status": "complete",
+  "phase": "Results saved",
+  "artifact": "experiment-catalog\\simulation-2026-11-26_181935-4c5fb",
+  "parameters": "iid · 4 rounds · 10 epochs per round"
+}

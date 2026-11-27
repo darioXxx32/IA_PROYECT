@@ -1,0 +1,6 @@
+[farm-1] "POST /aggregate-round HTTP/1.1" 200 -
+[farm-1] "POST /commit HTTP/1.1" 200 -
+[farm-1] "GET /events?run_id=run-2 HTTP/1.1" 200 -
+[farm-1] "GET /model?run_id=run-2 HTTP/1.1" 200 -
+[farm-1] "POST /fit HTTP/1.1" 200 -
+[farm-1] "GET /health HTTP/1.1" 200 -

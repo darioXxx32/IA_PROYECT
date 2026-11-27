@@ -1,0 +1,176 @@
+{
+  "iid": {
+    "fixed_accuracy": {
+      "n": 3,
+      "mean": 0.04594017094017094,
+      "population_sd": 0.017027112660800457,
+      "min": 0.02564102564102564,
+      "max": 0.0673076923076923
+    },
+    "rotating_accuracy": {
+      "n": 3,
+      "mean": 0.04594017094017094,
+      "population_sd": 0.017027112660800457,
+      "min": 0.02564102564102564,
+      "max": 0.0673076923076923
+    },
+    "accuracy_delta_rotating_minus_fixed": {
+      "n": 3,
+      "mean": 0.0,
+      "population_sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fixed_macro_f1": {
+      "n": 3,
+      "mean": 0.007758609856643502,
+      "population_sd": 0.004684279697860237,
+      "min": 0.0012982797792924377,
+      "max": 0.012258348012722393
+    },
+    "rotating_macro_f1": {
+      "n": 3,
+      "mean": 0.007758609856643502,
+      "population_sd": 0.004684279697860237,
+      "min": 0.0012982797792924377,
+      "max": 0.012258348012722393
+    },
+    "macro_f1_delta_rotating_minus_fixed": {
+      "n": 3,
+      "mean": 0.0,
+      "population_sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fixed_elapsed_seconds": {
+      "n": 3,
+      "mean": 23.604436366663624,
+      "population_sd": 0.3182466120753858,
+      "min": 23.17032699997071,
+      "max": 23.9243654999882
+    },
+    "rotating_elapsed_seconds": {
+      "n": 3,
+      "mean": 26.35061176668387,
+      "population_sd": 0.24717734465742644,
+      "min": 26.04098310007248,
+      "max": 26.64593420003075
+    }
+  },
+  "dirichlet_alpha_1.0": {
+    "fixed_accuracy": {
+      "n": 3,
+      "mean": 0.03632478632478633,
+      "population_sd": 0.005447670420505111,
+      "min": 0.028846153846153848,
+      "max": 0.041666666666666664
+    },
+    "rotating_accuracy": {
+      "n": 3,
+      "mean": 0.03632478632478633,
+      "population_sd": 0.005447670420505111,
+      "min": 0.028846153846153848,
+      "max": 0.041666666666666664
+    },
+    "accuracy_delta_rotating_minus_fixed": {
+      "n": 3,
+      "mean": 0.0,
+      "population_sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fixed_macro_f1": {
+      "n": 3,
+      "mean": 0.007973626695548547,
+      "population_sd": 0.00394845994999966,
+      "min": 0.00407642870152736,
+      "max": 0.013385517452095853
+    },
+    "rotating_macro_f1": {
+      "n": 3,
+      "mean": 0.007973626695548547,
+      "population_sd": 0.00394845994999966,
+      "min": 0.00407642870152736,
+      "max": 0.013385517452095853
+    },
+    "macro_f1_delta_rotating_minus_fixed": {
+      "n": 3,
+      "mean": 0.0,
+      "population_sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fixed_elapsed_seconds": {
+      "n": 3,
+      "mean": 24.46005456665686,
+      "population_sd": 0.05058854913964615,
+      "min": 24.406572700012475,
+      "max": 24.52794850000646
+    },
+    "rotating_elapsed_seconds": {
+      "n": 3,
+      "mean": 26.382967233347397,
+      "population_sd": 0.9482022737584664,
+      "min": 25.49841340002604,
+      "max": 27.69805839995388
+    }
+  },
+  "dirichlet_alpha_0.5": {
+    "fixed_accuracy": {
+      "n": 3,
+      "mean": 0.03311965811965812,
+      "population_sd": 0.006585912396334376,
+      "min": 0.02564102564102564,
+      "max": 0.041666666666666664
+    },
+    "rotating_accuracy": {
+      "n": 3,
+      "mean": 0.03311965811965812,
+      "population_sd": 0.006585912396334376,
+      "min": 0.02564102564102564,
+      "max": 0.041666666666666664
+    },
+    "accuracy_delta_rotating_minus_fixed": {
+      "n": 3,
+      "mean": 0.0,
+      "population_sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fixed_macro_f1": {
+      "n": 3,
+      "mean": 0.003775965050519996,
+      "population_sd": 0.0025202816898340246,
+      "min": 0.001282051282051282,
+      "max": 0.007228148744121273
+    },
+    "rotating_macro_f1": {
+      "n": 3,
+      "mean": 0.003775965050519996,
+      "population_sd": 0.0025202816898340246,
+      "min": 0.001282051282051282,
+      "max": 0.007228148744121273
+    },
+    "macro_f1_delta_rotating_minus_fixed": {
+      "n": 3,
+      "mean": 0.0,
+      "population_sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "fixed_elapsed_seconds": {
+      "n": 3,
+      "mean": 24.420563300023787,
+      "population_sd": 1.5155164510312367,
+      "min": 23.256665300112218,
+      "max": 26.561098599922843
+    },
+    "rotating_elapsed_seconds": {
+      "n": 3,
+      "mean": 26.687386233281966,
+      "population_sd": 1.4691049843644723,
+      "min": 25.567282399977557,
+      "max": 28.762835699948482
+    }
+  }
+}

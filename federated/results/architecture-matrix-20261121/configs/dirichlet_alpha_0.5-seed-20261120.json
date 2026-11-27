@@ -1,0 +1,36 @@
+{
+  "seed": 20261120,
+  "split_seed": 20261107,
+  "partition_seed": 20261120,
+  "dataset": "dataset",
+  "output_dir": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\federated\\results\\architecture-matrix-20261121\\dirichlet_alpha_0.5-seed-20261120\\prepared",
+  "image_size": 48,
+  "batch_size": 64,
+  "num_clients": 3,
+  "validation_fraction": 0.1,
+  "test_fraction": 0.1,
+  "max_train_per_class": 25,
+  "max_validation_per_class": 8,
+  "max_test_per_class": 8,
+  "rounds": 4,
+  "local_epochs": 2,
+  "learning_rate": 0.001,
+  "fedprox_mu": 0.01,
+  "dirichlet_alpha": 0.5,
+  "num_workers": 0,
+  "device": "cpu",
+  "torch_threads": 2,
+  "optimizer": "Adam",
+  "architecture": "leaf_cnn",
+  "farm_architectures": {
+    "farm-1": "leaf_cnn",
+    "farm-2": "leaf_cnn",
+    "farm-3": "leaf_cnn"
+  },
+  "resume_local_optimizers": true,
+  "models": [
+    "fedavg"
+  ],
+  "partition": "dirichlet_alpha_0.5",
+  "duplicate_groups_file": "federated/results/dataset_audit_full.json"
+}

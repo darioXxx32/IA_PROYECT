@@ -1,0 +1,89 @@
+{
+  "completed_this_invocation": [
+    {
+      "partition": "iid",
+      "seed": 20261108,
+      "baseline": "federated\\results\\repeated-seed\\iid\\seed-20261108\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\iid\\seed-20261108\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "iid",
+      "seed": 20261109,
+      "baseline": "federated\\results\\repeated-seed\\iid\\seed-20261109\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\iid\\seed-20261109\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "iid",
+      "seed": 20261110,
+      "baseline": "federated\\results\\repeated-seed\\iid\\seed-20261110\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\iid\\seed-20261110\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dirichlet_alpha_1.0",
+      "seed": 20261108,
+      "baseline": "federated\\results\\repeated-seed\\dirichlet_alpha_1.0\\seed-20261108\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dirichlet_alpha_1.0\\seed-20261108\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dirichlet_alpha_1.0",
+      "seed": 20261109,
+      "baseline": "federated\\results\\repeated-seed\\dirichlet_alpha_1.0\\seed-20261109\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dirichlet_alpha_1.0\\seed-20261109\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dirichlet_alpha_1.0",
+      "seed": 20261110,
+      "baseline": "federated\\results\\repeated-seed\\dirichlet_alpha_1.0\\seed-20261110\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dirichlet_alpha_1.0\\seed-20261110\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dirichlet_alpha_0.5",
+      "seed": 20261108,
+      "baseline": "federated\\results\\repeated-seed\\dirichlet_alpha_0.5\\seed-20261108\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dirichlet_alpha_0.5\\seed-20261108\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dirichlet_alpha_0.5",
+      "seed": 20261109,
+      "baseline": "federated\\results\\repeated-seed\\dirichlet_alpha_0.5\\seed-20261109\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dirichlet_alpha_0.5\\seed-20261109\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dirichlet_alpha_0.5",
+      "seed": 20261110,
+      "baseline": "federated\\results\\repeated-seed\\dirichlet_alpha_0.5\\seed-20261110\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dirichlet_alpha_0.5\\seed-20261110\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dominant_85_7.5",
+      "seed": 20261108,
+      "baseline": "federated\\results\\repeated-seed\\dominant_85_7.5\\seed-20261108\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dominant_85_7.5\\seed-20261108\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dominant_85_7.5",
+      "seed": 20261109,
+      "baseline": "federated\\results\\repeated-seed\\dominant_85_7.5\\seed-20261109\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dominant_85_7.5\\seed-20261109\\experiment_results.json",
+      "status": "complete"
+    },
+    {
+      "partition": "dominant_85_7.5",
+      "seed": 20261110,
+      "baseline": "federated\\results\\repeated-seed\\dominant_85_7.5\\seed-20261110\\experiment_results.json",
+      "candidate": "federated\\results\\aggregation-matrix\\dominant_85_7.5\\seed-20261110\\experiment_results.json",
+      "status": "complete"
+    }
+  ],
+  "expected_pair_count": 12
+}

@@ -1,0 +1,1549 @@
+{
+  "date_local": "2026-11-26",
+  "epoch_design": {
+    "local_epochs_per_round": 10,
+    "pooled_epochs": 20,
+    "training_seed": 20261111,
+    "windows_cpu": "Intel Core i7-1255U",
+    "pooled_split_counts": {
+      "train": 468,
+      "validation": 195,
+      "test": 195
+    },
+    "shared_manifest_sha256": {
+      "train.json": "436e8d2468edcf2191a2e2749a71bb2d5dc0e4451cae475d67d688c3da207fed",
+      "validation.json": "bedc44f7eaa90cf346a890ad8e5cf604c4e705a55f83e5a940e831b38c2f1e6f",
+      "test.json": "e362da7828256cf90b330f43cb82a8bf32ab3779c3513175b34adb13befd02d1"
+    },
+    "software": {
+      "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "torch": "2.14.1+cpu",
+      "numpy": "2.5.3"
+    },
+    "transport_timing_scope": "Observed application round times under the execution workload, with no isolation from concurrent Windows processes."
+  },
+  "learning": {
+    "pooled": {
+      "accuracy": 0.09230769230769231,
+      "macro_f1": 0.050816943690246856,
+      "samples": 195
+    },
+    "fedavg": {
+      "accuracy": 0.02564102564102564,
+      "macro_f1": 0.0014405070584845865,
+      "samples": 195
+    },
+    "fedprox": {
+      "accuracy": 0.02564102564102564,
+      "macro_f1": 0.001282051282051282,
+      "samples": 195
+    }
+  },
+  "weighting": {
+    "fedavg": {
+      "accuracy": 0.02564102564102564,
+      "macro_f1": 0.0014405070584845865,
+      "samples": 195
+    },
+    "fedavg_equal": {
+      "accuracy": 0.035897435897435895,
+      "macro_f1": 0.011571334648257726,
+      "samples": 195
+    }
+  },
+  "topology": {
+    "fixed_run_id": "7da2f6e59ea7",
+    "rotating_run_id": "b0b20405014a",
+    "architecture": "leaf_cnn",
+    "partition": "dirichlet_alpha_0.5",
+    "algorithm": "fedavg",
+    "aggregation_rule": "sample_weighted",
+    "rounds": 3,
+    "farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "rotating_round_leaders": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "test_samples": 156,
+    "fixed_accuracy": 0.02564102564102564,
+    "rotating_accuracy": 0.02564102564102564,
+    "accuracy_delta_rotating_minus_fixed": 0.0,
+    "fixed_macro_f1": 0.001282051282051282,
+    "rotating_macro_f1": 0.001282051282051282,
+    "macro_f1_delta_rotating_minus_fixed": 0.0,
+    "fixed_http_entity_body_bytes": 1423886,
+    "rotating_peer_http_entity_body_bytes": 1119292,
+    "fixed_elapsed_seconds": 29.12635820000105,
+    "rotating_elapsed_seconds": 27.53636430000006,
+    "final_model_max_abs_difference": 0.0,
+    "final_model_exact_match": true,
+    "matched_config": {
+      "seed": 20261118,
+      "split_seed": 20261107,
+      "partition_seed": 20261118,
+      "rounds": 3,
+      "local_epochs": 10,
+      "learning_rate": 0.001,
+      "fedprox_mu": 0.01,
+      "image_size": 48,
+      "batch_size": 64,
+      "max_train_per_class": 10,
+      "max_validation_per_class": 4,
+      "max_test_per_class": 4,
+      "optimizer": "Adam",
+      "device": "cpu",
+      "torch_threads": 2,
+      "num_clients": 3,
+      "validation_fraction": 0.1,
+      "test_fraction": 0.1,
+      "dirichlet_alpha": 0.5
+    },
+    "fixed_result": "servidor\\results\\experiment-catalog\\topology-2026-11-26_180102-80542\\fixed\\http-fedavg-dirichlet_alpha_0.5-7da2f6e59ea7.json",
+    "rotating_result": "servidor\\results\\experiment-catalog\\topology-2026-11-26_180102-80542\\rotating\\rotating-fedavg-dirichlet_alpha_0.5-b0b20405014a.json",
+    "fixed_model": "servidor\\results\\experiment-catalog\\topology-2026-11-26_180102-80542\\fixed\\http-fedavg-7da2f6e59ea7.pt",
+    "rotating_model": "servidor\\results\\experiment-catalog\\topology-2026-11-26_180102-80542\\rotating\\rotating-fedavg-b0b20405014a.pt"
+  },
+  "http_dropout": {
+    "fixed": {
+      "run_id": "cddeceb2c965",
+      "aborted_round": 2,
+      "last_saved_version": 1
+    },
+    "rotating": {
+      "run_id": "a425fb7c91ca",
+      "aborted_round": 2,
+      "last_saved_version": 1
+    }
+  },
+  "rabbitmq": {
+    "windows": [
+      {
+        "case": "full",
+        "outcome": "complete",
+        "quorum": 3,
+        "rounds_committed": 2,
+        "samples_by_round": [
+          468,
+          468
+        ],
+        "median_round_seconds": 8.789604849999705,
+        "payload_bytes": 949062,
+        "model_saved": true,
+        "run_id": "c39d0ad4ba97"
+      },
+      {
+        "case": "partial",
+        "outcome": "partial_quorum",
+        "quorum": 2,
+        "rounds_committed": 2,
+        "samples_by_round": [
+          316,
+          316
+        ],
+        "median_round_seconds": 7.268648500000381,
+        "payload_bytes": 632542,
+        "model_saved": true,
+        "run_id": "7321ecf3d6e8"
+      }
+    ],
+    "windows_startup_timeout": {
+      "exit_code": 1,
+      "id": "4e91c4caff2a",
+      "event": "Startup timeout: 2/3 compatible farms ready",
+      "committed_rounds": 0,
+      "model_saved": false,
+      "required_quorum": 3,
+      "ready_farms": [
+        "farm-1",
+        "farm-2"
+      ],
+      "configured_epochs": 10,
+      "startup_timeout_seconds": 25
+    },
+    "pi_wifi": [
+      {
+        "case": "full-1",
+        "outcome": "complete",
+        "quorum": 3,
+        "rounds_committed": 2,
+        "samples_by_round": [
+          468,
+          468
+        ],
+        "median_round_seconds": 10.654423581499941,
+        "payload_bytes": 949690,
+        "model_saved": true,
+        "run_id": "2c24aec3b75d"
+      },
+      {
+        "case": "partial-1",
+        "outcome": "partial_quorum",
+        "quorum": 2,
+        "rounds_committed": 2,
+        "samples_by_round": [
+          316,
+          316
+        ],
+        "median_round_seconds": 12.8664300559999,
+        "payload_bytes": 633042,
+        "model_saved": true,
+        "run_id": "6efa142f4fc8"
+      },
+      {
+        "case": "full-2",
+        "outcome": "complete",
+        "quorum": 3,
+        "rounds_committed": 2,
+        "samples_by_round": [
+          468,
+          468
+        ],
+        "median_round_seconds": 13.205459611499919,
+        "payload_bytes": 949690,
+        "model_saved": true,
+        "run_id": "f7d61e2eaa31"
+      },
+      {
+        "case": "partial-2",
+        "outcome": "partial_quorum",
+        "quorum": 2,
+        "rounds_committed": 2,
+        "samples_by_round": [
+          316,
+          316
+        ],
+        "median_round_seconds": 12.229703566000126,
+        "payload_bytes": 633042,
+        "model_saved": true,
+        "run_id": "6593c1e67eda"
+      },
+      {
+        "case": "startup-timeout",
+        "outcome": "startup_timeout",
+        "quorum": 3,
+        "rounds_committed": 0,
+        "samples_by_round": [],
+        "median_round_seconds": null,
+        "payload_bytes": null,
+        "model_saved": false,
+        "run_id": "2c3576f3a5ae"
+      },
+      {
+        "case": "round-timeout",
+        "outcome": "round_timeout",
+        "quorum": 3,
+        "rounds_committed": 0,
+        "samples_by_round": [],
+        "median_round_seconds": null,
+        "payload_bytes": null,
+        "model_saved": false,
+        "run_id": "5bd6f81758e4"
+      }
+    ]
+  },
+  "simulation": {
+    "hierarchy": {
+      "accuracy": 0.10256410256410256,
+      "macro_f1": 0.05706824647361733,
+      "samples": 195
+    },
+    "ring_accuracy": 0.08376068376068375,
+    "ring_macro_f1": 0.04174345898225038,
+    "messages": 12,
+    "edge_rms": 0.00528074650068231
+  },
+  "plantdoc": {
+    "plantdoc-fresh": {
+      "models": [
+        {
+          "model": "centralized-2026-11-26_175119-efc14",
+          "checkpoint": "servidor\\results\\experiment-catalog\\centralized-2026-11-26_175119-efc14\\centralized_model.pt",
+          "checkpoint_sha256": "5824bd9f988d52130a54d5792bdbee123af6607827afbc491261d0b25237b174",
+          "samples": 236,
+          "mapped_classes": 27,
+          "accuracy_top1": 0.00847457627118644,
+          "macro_f1_27_classes": 0.003527336860670194,
+          "macro_recall_27_classes": 0.007407407407407408,
+          "top1_prediction_coverage_in_mapped_classes": 0.4025423728813559,
+          "cross_entropy_39_output_classes": 4.643757460986153,
+          "ece_top1_15_bins": 0.15556406351279908,
+          "class_rows": [
+            {
+              "plantdoc_category": "Apple Scab Leaf",
+              "project_label": "Apple___Apple_scab",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple leaf",
+              "project_label": "Apple___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple rust leaf",
+              "project_label": "Apple___Cedar_apple_rust",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf",
+              "project_label": "Pepper,_bell___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf spot",
+              "project_label": "Pepper,_bell___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Blueberry leaf",
+              "project_label": "Blueberry___healthy",
+              "support": 11,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Cherry leaf",
+              "project_label": "Cherry___healthy",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn Gray leaf spot",
+              "project_label": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+              "support": 4,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn leaf blight",
+              "project_label": "Corn___Northern_Leaf_Blight",
+              "support": 12,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn rust leaf",
+              "project_label": "Corn___Common_rust",
+              "support": 10,
+              "recall": 0.2,
+              "precision": 0.0625,
+              "f1": 0.09523809523809523
+            },
+            {
+              "plantdoc_category": "Peach leaf",
+              "project_label": "Peach___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf early blight",
+              "project_label": "Potato___Early_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf late blight",
+              "project_label": "Potato___Late_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Raspberry leaf",
+              "project_label": "Raspberry___healthy",
+              "support": 7,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Soyabean leaf",
+              "project_label": "Soybean___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Squash Powdery mildew leaf",
+              "project_label": "Squash___Powdery_mildew",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Strawberry leaf",
+              "project_label": "Strawberry___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato Early blight leaf",
+              "project_label": "Tomato___Early_blight",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato Septoria leaf spot",
+              "project_label": "Tomato___Septoria_leaf_spot",
+              "support": 11,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf",
+              "project_label": "Tomato___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf bacterial spot",
+              "project_label": "Tomato___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf late blight",
+              "project_label": "Tomato___Late_blight",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf mosaic virus",
+              "project_label": "Tomato___Tomato_mosaic_virus",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf yellow virus",
+              "project_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato mold leaf",
+              "project_label": "Tomato___Leaf_Mold",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "grape leaf",
+              "project_label": "Grape___healthy",
+              "support": 12,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "grape leaf black rot",
+              "project_label": "Grape___Black_rot",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "class_supports": {
+            "Apple Scab Leaf": 10,
+            "Apple leaf": 9,
+            "Apple rust leaf": 10,
+            "Bell_pepper leaf": 8,
+            "Bell_pepper leaf spot": 9,
+            "Blueberry leaf": 11,
+            "Cherry leaf": 10,
+            "Corn Gray leaf spot": 4,
+            "Corn leaf blight": 12,
+            "Corn rust leaf": 10,
+            "Peach leaf": 9,
+            "Potato leaf early blight": 8,
+            "Potato leaf late blight": 8,
+            "Raspberry leaf": 7,
+            "Soyabean leaf": 8,
+            "Squash Powdery mildew leaf": 6,
+            "Strawberry leaf": 8,
+            "Tomato Early blight leaf": 9,
+            "Tomato Septoria leaf spot": 11,
+            "Tomato leaf": 8,
+            "Tomato leaf bacterial spot": 9,
+            "Tomato leaf late blight": 10,
+            "Tomato leaf mosaic virus": 10,
+            "Tomato leaf yellow virus": 6,
+            "Tomato mold leaf": 6,
+            "grape leaf": 12,
+            "grape leaf black rot": 8
+          }
+        }
+      ],
+      "metrics": {
+        "accuracy_top1": {
+          "n": 1,
+          "mean": 0.00847457627118644,
+          "population_sd": 0.0
+        },
+        "macro_f1_27_classes": {
+          "n": 1,
+          "mean": 0.003527336860670194,
+          "population_sd": 0.0
+        },
+        "macro_recall_27_classes": {
+          "n": 1,
+          "mean": 0.007407407407407408,
+          "population_sd": 0.0
+        },
+        "top1_prediction_coverage_in_mapped_classes": {
+          "n": 1,
+          "mean": 0.4025423728813559,
+          "population_sd": 0.0
+        },
+        "cross_entropy_39_output_classes": {
+          "n": 1,
+          "mean": 4.643757460986153,
+          "population_sd": 0.0
+        },
+        "ece_top1_15_bins": {
+          "n": 1,
+          "mean": 0.15556406351279908,
+          "population_sd": 0.0
+        }
+      }
+    },
+    "plantdoc-archived": {
+      "models": [
+        {
+          "model": "seed-20261108",
+          "checkpoint": "federated\\results\\expanded-budget-150-alpha05\\centralized-baseline-final\\seed-20261108\\centralized_model.pt",
+          "checkpoint_sha256": "3806f560f5ff9cf959691916362216b67f379a8b7310e8d7d0a05b02e5e284d7",
+          "samples": 236,
+          "mapped_classes": 27,
+          "accuracy_top1": 0.0423728813559322,
+          "macro_f1_27_classes": 0.026918212103397288,
+          "macro_recall_27_classes": 0.0376302709636043,
+          "top1_prediction_coverage_in_mapped_classes": 0.7033898305084746,
+          "cross_entropy_39_output_classes": 11.429475219139407,
+          "ece_top1_15_bins": 0.6019299405990011,
+          "class_rows": [
+            {
+              "plantdoc_category": "Apple Scab Leaf",
+              "project_label": "Apple___Apple_scab",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple leaf",
+              "project_label": "Apple___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple rust leaf",
+              "project_label": "Apple___Cedar_apple_rust",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf",
+              "project_label": "Pepper,_bell___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf spot",
+              "project_label": "Pepper,_bell___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Blueberry leaf",
+              "project_label": "Blueberry___healthy",
+              "support": 11,
+              "recall": 0.36363636363636365,
+              "precision": 0.06557377049180328,
+              "f1": 0.1111111111111111
+            },
+            {
+              "plantdoc_category": "Cherry leaf",
+              "project_label": "Cherry___healthy",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn Gray leaf spot",
+              "project_label": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+              "support": 4,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn leaf blight",
+              "project_label": "Corn___Northern_Leaf_Blight",
+              "support": 12,
+              "recall": 0.16666666666666666,
+              "precision": 1.0,
+              "f1": 0.2857142857142857
+            },
+            {
+              "plantdoc_category": "Corn rust leaf",
+              "project_label": "Corn___Common_rust",
+              "support": 10,
+              "recall": 0.2,
+              "precision": 0.11764705882352941,
+              "f1": 0.14814814814814814
+            },
+            {
+              "plantdoc_category": "Peach leaf",
+              "project_label": "Peach___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf early blight",
+              "project_label": "Potato___Early_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf late blight",
+              "project_label": "Potato___Late_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Raspberry leaf",
+              "project_label": "Raspberry___healthy",
+              "support": 7,
+              "recall": 0.2857142857142857,
+              "precision": 0.13333333333333333,
+              "f1": 0.18181818181818182
+            },
+            {
+              "plantdoc_category": "Soyabean leaf",
+              "project_label": "Soybean___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Squash Powdery mildew leaf",
+              "project_label": "Squash___Powdery_mildew",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Strawberry leaf",
+              "project_label": "Strawberry___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato Early blight leaf",
+              "project_label": "Tomato___Early_blight",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato Septoria leaf spot",
+              "project_label": "Tomato___Septoria_leaf_spot",
+              "support": 11,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf",
+              "project_label": "Tomato___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf bacterial spot",
+              "project_label": "Tomato___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf late blight",
+              "project_label": "Tomato___Late_blight",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf mosaic virus",
+              "project_label": "Tomato___Tomato_mosaic_virus",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf yellow virus",
+              "project_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato mold leaf",
+              "project_label": "Tomato___Leaf_Mold",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "grape leaf",
+              "project_label": "Grape___healthy",
+              "support": 12,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "grape leaf black rot",
+              "project_label": "Grape___Black_rot",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "class_supports": {
+            "Apple Scab Leaf": 10,
+            "Apple leaf": 9,
+            "Apple rust leaf": 10,
+            "Bell_pepper leaf": 8,
+            "Bell_pepper leaf spot": 9,
+            "Blueberry leaf": 11,
+            "Cherry leaf": 10,
+            "Corn Gray leaf spot": 4,
+            "Corn leaf blight": 12,
+            "Corn rust leaf": 10,
+            "Peach leaf": 9,
+            "Potato leaf early blight": 8,
+            "Potato leaf late blight": 8,
+            "Raspberry leaf": 7,
+            "Soyabean leaf": 8,
+            "Squash Powdery mildew leaf": 6,
+            "Strawberry leaf": 8,
+            "Tomato Early blight leaf": 9,
+            "Tomato Septoria leaf spot": 11,
+            "Tomato leaf": 8,
+            "Tomato leaf bacterial spot": 9,
+            "Tomato leaf late blight": 10,
+            "Tomato leaf mosaic virus": 10,
+            "Tomato leaf yellow virus": 6,
+            "Tomato mold leaf": 6,
+            "grape leaf": 12,
+            "grape leaf black rot": 8
+          }
+        },
+        {
+          "model": "seed-20261109",
+          "checkpoint": "federated\\results\\expanded-budget-150-alpha05\\centralized-baseline-final\\seed-20261109\\centralized_model.pt",
+          "checkpoint_sha256": "1f625e3fc401872f9925ccc7424326e6267d90c914f8876929d0667a95f7580d",
+          "samples": 236,
+          "mapped_classes": 27,
+          "accuracy_top1": 0.038135593220338986,
+          "macro_f1_27_classes": 0.027949017015887093,
+          "macro_recall_27_classes": 0.03488055154721821,
+          "top1_prediction_coverage_in_mapped_classes": 0.6271186440677966,
+          "cross_entropy_39_output_classes": 10.96682956773922,
+          "ece_top1_15_bins": 0.5976224559343466,
+          "class_rows": [
+            {
+              "plantdoc_category": "Apple Scab Leaf",
+              "project_label": "Apple___Apple_scab",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple leaf",
+              "project_label": "Apple___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple rust leaf",
+              "project_label": "Apple___Cedar_apple_rust",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf",
+              "project_label": "Pepper,_bell___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf spot",
+              "project_label": "Pepper,_bell___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Blueberry leaf",
+              "project_label": "Blueberry___healthy",
+              "support": 11,
+              "recall": 0.2727272727272727,
+              "precision": 0.08571428571428572,
+              "f1": 0.13043478260869565
+            },
+            {
+              "plantdoc_category": "Cherry leaf",
+              "project_label": "Cherry___healthy",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn Gray leaf spot",
+              "project_label": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+              "support": 4,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn leaf blight",
+              "project_label": "Corn___Northern_Leaf_Blight",
+              "support": 12,
+              "recall": 0.08333333333333333,
+              "precision": 1.0,
+              "f1": 0.15384615384615385
+            },
+            {
+              "plantdoc_category": "Corn rust leaf",
+              "project_label": "Corn___Common_rust",
+              "support": 10,
+              "recall": 0.2,
+              "precision": 0.07142857142857142,
+              "f1": 0.10526315789473684
+            },
+            {
+              "plantdoc_category": "Peach leaf",
+              "project_label": "Peach___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf early blight",
+              "project_label": "Potato___Early_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf late blight",
+              "project_label": "Potato___Late_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Raspberry leaf",
+              "project_label": "Raspberry___healthy",
+              "support": 7,
+              "recall": 0.2857142857142857,
+              "precision": 0.18181818181818182,
+              "f1": 0.2222222222222222
+            },
+            {
+              "plantdoc_category": "Soyabean leaf",
+              "project_label": "Soybean___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Squash Powdery mildew leaf",
+              "project_label": "Squash___Powdery_mildew",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Strawberry leaf",
+              "project_label": "Strawberry___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato Early blight leaf",
+              "project_label": "Tomato___Early_blight",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato Septoria leaf spot",
+              "project_label": "Tomato___Septoria_leaf_spot",
+              "support": 11,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf",
+              "project_label": "Tomato___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf bacterial spot",
+              "project_label": "Tomato___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf late blight",
+              "project_label": "Tomato___Late_blight",
+              "support": 10,
+              "recall": 0.1,
+              "precision": 0.25,
+              "f1": 0.14285714285714285
+            },
+            {
+              "plantdoc_category": "Tomato leaf mosaic virus",
+              "project_label": "Tomato___Tomato_mosaic_virus",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf yellow virus",
+              "project_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato mold leaf",
+              "project_label": "Tomato___Leaf_Mold",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "grape leaf",
+              "project_label": "Grape___healthy",
+              "support": 12,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "grape leaf black rot",
+              "project_label": "Grape___Black_rot",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "class_supports": {
+            "Apple Scab Leaf": 10,
+            "Apple leaf": 9,
+            "Apple rust leaf": 10,
+            "Bell_pepper leaf": 8,
+            "Bell_pepper leaf spot": 9,
+            "Blueberry leaf": 11,
+            "Cherry leaf": 10,
+            "Corn Gray leaf spot": 4,
+            "Corn leaf blight": 12,
+            "Corn rust leaf": 10,
+            "Peach leaf": 9,
+            "Potato leaf early blight": 8,
+            "Potato leaf late blight": 8,
+            "Raspberry leaf": 7,
+            "Soyabean leaf": 8,
+            "Squash Powdery mildew leaf": 6,
+            "Strawberry leaf": 8,
+            "Tomato Early blight leaf": 9,
+            "Tomato Septoria leaf spot": 11,
+            "Tomato leaf": 8,
+            "Tomato leaf bacterial spot": 9,
+            "Tomato leaf late blight": 10,
+            "Tomato leaf mosaic virus": 10,
+            "Tomato leaf yellow virus": 6,
+            "Tomato mold leaf": 6,
+            "grape leaf": 12,
+            "grape leaf black rot": 8
+          }
+        },
+        {
+          "model": "seed-20261110",
+          "checkpoint": "federated\\results\\expanded-budget-150-alpha05\\centralized-baseline-final\\seed-20261110\\centralized_model.pt",
+          "checkpoint_sha256": "1939fd6b7b537f9699956683fb03714d1c7f13cef3fc3d9aa773e496a37c5fbc",
+          "samples": 236,
+          "mapped_classes": 27,
+          "accuracy_top1": 0.0423728813559322,
+          "macro_f1_27_classes": 0.02685386954392802,
+          "macro_recall_27_classes": 0.037997701886590775,
+          "top1_prediction_coverage_in_mapped_classes": 0.6059322033898306,
+          "cross_entropy_39_output_classes": 12.19281515864245,
+          "ece_top1_15_bins": 0.5807717511019969,
+          "class_rows": [
+            {
+              "plantdoc_category": "Apple Scab Leaf",
+              "project_label": "Apple___Apple_scab",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple leaf",
+              "project_label": "Apple___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Apple rust leaf",
+              "project_label": "Apple___Cedar_apple_rust",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf",
+              "project_label": "Pepper,_bell___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Bell_pepper leaf spot",
+              "project_label": "Pepper,_bell___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Blueberry leaf",
+              "project_label": "Blueberry___healthy",
+              "support": 11,
+              "recall": 0.36363636363636365,
+              "precision": 0.0975609756097561,
+              "f1": 0.15384615384615385
+            },
+            {
+              "plantdoc_category": "Cherry leaf",
+              "project_label": "Cherry___healthy",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn Gray leaf spot",
+              "project_label": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+              "support": 4,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn leaf blight",
+              "project_label": "Corn___Northern_Leaf_Blight",
+              "support": 12,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Corn rust leaf",
+              "project_label": "Corn___Common_rust",
+              "support": 10,
+              "recall": 0.2,
+              "precision": 0.05714285714285714,
+              "f1": 0.08888888888888889
+            },
+            {
+              "plantdoc_category": "Peach leaf",
+              "project_label": "Peach___healthy",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf early blight",
+              "project_label": "Potato___Early_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Potato leaf late blight",
+              "project_label": "Potato___Late_blight",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Raspberry leaf",
+              "project_label": "Raspberry___healthy",
+              "support": 7,
+              "recall": 0.14285714285714285,
+              "precision": 0.07692307692307693,
+              "f1": 0.1
+            },
+            {
+              "plantdoc_category": "Soyabean leaf",
+              "project_label": "Soybean___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Squash Powdery mildew leaf",
+              "project_label": "Squash___Powdery_mildew",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Strawberry leaf",
+              "project_label": "Strawberry___healthy",
+              "support": 8,
+              "recall": 0.125,
+              "precision": 0.09090909090909091,
+              "f1": 0.10526315789473684
+            },
+            {
+              "plantdoc_category": "Tomato Early blight leaf",
+              "project_label": "Tomato___Early_blight",
+              "support": 9,
+              "recall": 0.1111111111111111,
+              "precision": 0.5,
+              "f1": 0.18181818181818182
+            },
+            {
+              "plantdoc_category": "Tomato Septoria leaf spot",
+              "project_label": "Tomato___Septoria_leaf_spot",
+              "support": 11,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf",
+              "project_label": "Tomato___healthy",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf bacterial spot",
+              "project_label": "Tomato___Bacterial_spot",
+              "support": 9,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf late blight",
+              "project_label": "Tomato___Late_blight",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf mosaic virus",
+              "project_label": "Tomato___Tomato_mosaic_virus",
+              "support": 10,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato leaf yellow virus",
+              "project_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "Tomato mold leaf",
+              "project_label": "Tomato___Leaf_Mold",
+              "support": 6,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            {
+              "plantdoc_category": "grape leaf",
+              "project_label": "Grape___healthy",
+              "support": 12,
+              "recall": 0.08333333333333333,
+              "precision": 0.1111111111111111,
+              "f1": 0.09523809523809523
+            },
+            {
+              "plantdoc_category": "grape leaf black rot",
+              "project_label": "Grape___Black_rot",
+              "support": 8,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "class_supports": {
+            "Apple Scab Leaf": 10,
+            "Apple leaf": 9,
+            "Apple rust leaf": 10,
+            "Bell_pepper leaf": 8,
+            "Bell_pepper leaf spot": 9,
+            "Blueberry leaf": 11,
+            "Cherry leaf": 10,
+            "Corn Gray leaf spot": 4,
+            "Corn leaf blight": 12,
+            "Corn rust leaf": 10,
+            "Peach leaf": 9,
+            "Potato leaf early blight": 8,
+            "Potato leaf late blight": 8,
+            "Raspberry leaf": 7,
+            "Soyabean leaf": 8,
+            "Squash Powdery mildew leaf": 6,
+            "Strawberry leaf": 8,
+            "Tomato Early blight leaf": 9,
+            "Tomato Septoria leaf spot": 11,
+            "Tomato leaf": 8,
+            "Tomato leaf bacterial spot": 9,
+            "Tomato leaf late blight": 10,
+            "Tomato leaf mosaic virus": 10,
+            "Tomato leaf yellow virus": 6,
+            "Tomato mold leaf": 6,
+            "grape leaf": 12,
+            "grape leaf black rot": 8
+          }
+        }
+      ],
+      "metrics": {
+        "accuracy_top1": {
+          "n": 3,
+          "mean": 0.04096045197740113,
+          "population_sd": 0.001997476783012844
+        },
+        "macro_f1_27_classes": {
+          "n": 3,
+          "mean": 0.0272403662210708,
+          "population_sd": 0.0005017798009652488
+        },
+        "macro_recall_27_classes": {
+          "n": 3,
+          "mean": 0.03683617479913776,
+          "population_sd": 0.001390946463953705
+        },
+        "top1_prediction_coverage_in_mapped_classes": {
+          "n": 3,
+          "mean": 0.6454802259887006,
+          "population_sd": 0.041851786412511444
+        },
+        "cross_entropy_39_output_classes": {
+          "n": 3,
+          "mean": 11.529706648507025,
+          "population_sd": 0.5054997011871141
+        },
+        "ece_top1_15_bins": {
+          "n": 3,
+          "mean": 0.5934413825451148,
+          "population_sd": 0.00912974175291544
+        }
+      }
+    }
+  },
+  "leaflab": {
+    "pi": {
+      "device": "Raspberry Pi 4 Model B Rev 1.2",
+      "median_ms": 7.201841500091177,
+      "p95_ms": 8.114580999972532,
+      "model_version": "leaf-cnn-central-seed-20261108",
+      "model_sha256": "50727b4284193cab3a43e22103d7538eca683e006a602bf456319b5ef759b3e7",
+      "distinct_images": 39,
+      "warm_up": 10
+    },
+    "windows": {
+      "device": "AMD64",
+      "median_ms": 1.142900000559166,
+      "p95_ms": 1.6273000001092441,
+      "model_version": "leaf-cnn-central-seed-20261108",
+      "model_sha256": "50727b4284193cab3a43e22103d7538eca683e006a602bf456319b5ef759b3e7",
+      "distinct_images": 39,
+      "warm_up": 10
+    }
+  },
+  "run_ledger": {
+    "federated": {
+      "folder": "servidor/results/experiment-catalog/training-2026-11-26_175037-87ece",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "training",
+        "--manual-farms",
+        "--federated-only",
+        "--dirichlet-alpha",
+        "0.5",
+        "--rounds",
+        "2",
+        "--local-epochs",
+        "10"
+      ],
+      "wall_seconds": 41.677987199999734,
+      "exit_code": 0,
+      "retained_records": "records/federated"
+    },
+    "pooled": {
+      "folder": "servidor/results/experiment-catalog/centralized-2026-11-26_175119-efc14",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "centralized",
+        "--epochs",
+        "20"
+      ],
+      "wall_seconds": 26.245665000000372,
+      "exit_code": 0,
+      "retained_records": "records/pooled"
+    },
+    "weighting": {
+      "folder": "servidor/results/experiment-catalog/aggregation-2026-11-26_180104-e14b9",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "aggregation",
+        "--manual-farms",
+        "--dirichlet-alpha",
+        "0.5",
+        "--rounds",
+        "2",
+        "--local-epochs",
+        "10"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 99.71789390000049,
+      "retained_records": "records/weighting"
+    },
+    "http-topology": {
+      "folder": "servidor/results/experiment-catalog/topology-2026-11-26_180102-80542",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "topology",
+        "--rounds",
+        "3",
+        "--local-epochs",
+        "10"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 141.73946239999896,
+      "retained_records": "records/http-topology"
+    },
+    "http-dropout": {
+      "folder": "servidor/results/experiment-catalog/dropout-2026-11-26_180324-75341",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "dropout",
+        "--rounds",
+        "3",
+        "--local-epochs",
+        "10"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 96.22328659999948,
+      "retained_records": "records/http-dropout"
+    },
+    "rabbitmq-windows": {
+      "folder": "servidor/results/experiment-catalog/rabbitmq-2026-11-26_182147-fb5f7",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "rabbitmq",
+        "--rounds",
+        "2",
+        "--local-epochs",
+        "10"
+      ],
+      "exit_code": 0,
+      "wall_seconds": null,
+      "setup_attempt_retried": true,
+      "retained_records": "records/rabbitmq-windows"
+    },
+    "simulation": {
+      "folder": "servidor/results/experiment-catalog/simulation-2026-11-26_181935-4c5fb",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "simulation",
+        "--rounds",
+        "4",
+        "--local-epochs",
+        "10"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 81.15501699999913,
+      "retained_records": "records/simulation"
+    },
+    "plantdoc-fresh": {
+      "folder": "servidor/results/experiment-catalog/plantdoc-2026-11-26_182056-91409",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "plantdoc",
+        "--plantdoc-models",
+        "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\servidor\\results\\experiment-catalog\\centralized-2026-11-26_175119-efc14"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.759139899999354,
+      "retained_records": "records/plantdoc-fresh"
+    },
+    "plantdoc-archived": {
+      "folder": "servidor/results/experiment-catalog/plantdoc-2026-11-26_182107-66ee4",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "plantdoc"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 20.529685499999687,
+      "retained_records": "records/plantdoc-archived"
+    },
+    "leaflab-windows": {
+      "folder": "servidor/results/experiment-catalog/leaflab-2026-11-26_182128-da231",
+      "command": [
+        "-m",
+        "federated.experiments.run_catalog",
+        "leaflab"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.557807299999695,
+      "retained_records": "records/leaflab-windows"
+    }
+  },
+  "remote_run_ledger": {
+    "rabbitmq_successes": "servidor/results/experiment-catalog/rabbitmq-2026-11-26_180003-d6120",
+    "rabbitmq_timeouts": "servidor/results/experiment-catalog/rabbitmq-2026-11-26_182147-0b57a",
+    "leaflab": "servidor/results/experiment-catalog/leaflab-2026-11-26_180406-e94e7"
+  },
+  "pooled_model_sha256": "5824bd9f988d52130a54d5792bdbee123af6607827afbc491261d0b25237b174"
+}

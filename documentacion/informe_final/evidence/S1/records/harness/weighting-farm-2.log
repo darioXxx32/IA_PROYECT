@@ -1,0 +1,41 @@
+[farm-2] READY partition=dirichlet_alpha_0.5 samples=172 local_epochs=from coordinator
+[farm-2] training round=1 local_epochs=10
+[farm-2] sent round=1 loss=3.5242
+[farm-2] training round=2 local_epochs=10
+[farm-2] sent round=2 loss=3.4446
+[farm-2] FINAL • fedavg-2026-11-26-pasada-01-dirichlet_alpha_0.5-1877767b8030
+{
+  "training_samples": 172,
+  "accepted_rounds": 2,
+  "accepted_local_epochs": 20,
+  "last_accepted_round": 2,
+  "final_local_training_accuracy": 0.06976744186046512,
+  "final_local_training_loss": 3.444597460502802,
+  "global_model_test_slice": {
+    "accuracy": 0.0,
+    "macro_f1": 0.0,
+    "loss": 3.699273462164892,
+    "samples": 73
+  }
+}
+[farm-2] run complete; waiting for a new run
+[farm-2] training round=1 local_epochs=10
+[farm-2] sent round=1 loss=3.5242
+[farm-2] training round=2 local_epochs=10
+[farm-2] sent round=2 loss=3.4646
+[farm-2] FINAL • fedavg-2026-11-26-pasada-01-dirichlet_alpha_0.5-b6317f0e9f10
+{
+  "training_samples": 172,
+  "accepted_rounds": 2,
+  "accepted_local_epochs": 20,
+  "last_accepted_round": 2,
+  "final_local_training_accuracy": 0.06976744186046512,
+  "final_local_training_loss": 3.4645796714827073,
+  "global_model_test_slice": {
+    "accuracy": 0.0,
+    "macro_f1": 0.0,
+    "loss": 3.7406211225953823,
+    "samples": 73
+  }
+}
+[farm-2] run complete; waiting for a new run

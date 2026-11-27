@@ -1,0 +1,9 @@
+farm-3 ready for rotating rounds at http://127.0.0.1:15749
+[farm-3] "GET /health HTTP/1.1" 200 -
+[farm-3] "POST /fit HTTP/1.1" 200 -
+[farm-3] "POST /commit HTTP/1.1" 200 -
+[farm-3] "POST /fit HTTP/1.1" 200 -
+[farm-3] "POST /commit HTTP/1.1" 200 -
+[farm-3] "POST /aggregate-round HTTP/1.1" 200 -
+[farm-3] "GET /events?run_id=b0b20405014a HTTP/1.1" 200 -
+[farm-3] "GET /model?run_id=b0b20405014a HTTP/1.1" 200 -

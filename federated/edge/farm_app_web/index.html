@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ec">
+  <title>LeafLab · Local leaf classifier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244834'/%3E%3Cpath fill='%23dceab8' d='M24 7c0 10-4 15-11 15-3 0-5-2-5-5 0-6 6-10 16-10Z'/%3E%3Cpath d='m8 25 10-10' stroke='%23dceab8' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#main">
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 7c0 10-4 15-11 15-3 0-5-2-5-5 0-6 6-10 16-10Z"/><path d="M8 25l10-10"/></svg>
+        <span>LeafLab<small>Yachay Tech research demo</small></span>
+      </a>
+      <div class="model-status" id="model-status" data-state="loading" role="status">
+        <i aria-hidden="true"></i><span id="model-version">Connecting to model</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">LOCAL LEAF CLASSIFIER</p>
+        <h1 id="page-title">Explore a leaf photo.</h1>
+        <p>Upload a photo or try an example from the project dataset. LeafLab runs the model on this computer and ranks its three closest classes.</p>
+      </div>
+      <figure class="hero-image">
+        <img src="./sample-leaf.jpg" alt="Example leaf from the project dataset" width="256" height="256">
+        <figcaption>Project dataset sample</figcaption>
+      </figure>
+    </section>
+
+    <section class="setup" id="setup" aria-labelledby="setup-heading" hidden>
+      <div>
+        <h2 id="setup-heading">Start the local app</h2>
+        <p id="setup-message"></p>
+        <code>.\venv\Scripts\python.exe -m federated.farm_app</code>
+      </div>
+      <a id="open-local" class="button secondary" href="http://127.0.0.1:8780/" hidden>Open local app <span aria-hidden="true">↗</span></a>
+      <button id="retry-status" class="button secondary" type="button" hidden>Check connection</button>
+    </section>
+
+    <p class="research-note"><strong>Research use only.</strong> The model has limited test accuracy and its scores are unsuitable for diagnosis or treatment decisions.</p>
+
+    <section class="workspace" aria-label="Leaf classification">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">INPUT</p>
+            <h2>Leaf image</h2>
+          </div>
+          <svg viewBox="0 0 24 24" class="panel-icon" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5-7 7-2-2-4 4"/></svg>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-label="Choose a leaf image" aria-describedby="image-formats" disabled>
+          <div id="drop-prompt" class="drop-prompt" aria-hidden="true">
+            <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>
+            <strong>Choose a photo or drop it here</strong>
+            <span id="image-formats">JPEG, PNG or WebP · up to 8 MB</span>
+          </div>
+          <img id="preview" alt="Selected leaf" hidden>
+        </div>
+        <div id="file-details" class="file-details" hidden>
+          <span id="file-label"></span><button id="clear-image" class="text-button" type="button">Remove</button>
+        </div>
+        <p id="input-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button id="predict-button" class="button primary" type="button" disabled>Analyze image <span aria-hidden="true">→</span></button>
+          <button id="sample-button" class="button secondary" type="button" disabled>Use sample image</button>
+        </div>
+        <p class="privacy">The local service processes the photo in memory.</p>
+      </article>
+
+      <article class="panel results" aria-labelledby="prediction-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">OUTPUT</p>
+            <h2 id="prediction-heading">Model results</h2>
+          </div>
+          <svg viewBox="0 0 24 24" class="panel-icon" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-3m4 3V8m4 8v-5m4 5V5"/></svg>
+        </div>
+        <div class="result-body" aria-live="polite" aria-atomic="true">
+          <div id="empty-state" class="empty-state">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20h8l4-9 6 18 4-9h8"/><circle cx="20" cy="20" r="18"/></svg>
+            <p id="empty-message">Analyze an image to see its ranked classes.</p>
+          </div>
+          <div id="result" hidden>
+            <div class="lead-result">
+              <div><span class="eyebrow">HIGHEST-SCORING CLASS</span><strong id="prediction-name"></strong></div>
+              <div class="score"><strong id="confidence"></strong><small>Model score</small></div>
+            </div>
+            <h3>Ranked classes</h3>
+            <ol id="top-predictions" class="ranked-list"></ol>
+            <p class="muted" id="result-note">Scores show the model’s relative preference among its known classes.</p>
+          </div>
+          <p id="prediction-error" class="error" role="alert" hidden></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="model-card" aria-labelledby="evaluation-heading">
+      <div class="model-card-heading">
+        <div><p class="eyebrow">MODEL EVALUATION</p><h2 id="evaluation-heading">Benchmark metrics</h2></div>
+        <p id="metric-context">Measured on the project’s held-out image set. Field performance has not been established.</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>Held-out accuracy</dt><dd id="test-accuracy">—</dd></div>
+        <div><dt>Held-out macro-F1</dt><dd id="test-f1">—</dd></div>
+        <div><dt>Validation ECE<small>Before → after scaling</small></dt><dd id="validation-ece">—</dd></div>
+        <div><dt>Model classes</dt><dd id="class-count">—</dd></div>
+      </dl>
+      <p class="model-id" id="model-id" hidden></p>
+    </section>
+    <footer>LeafLab <span>Federated crop disease study · Local inference</span></footer>
+  </main>
+</body>
+</html>

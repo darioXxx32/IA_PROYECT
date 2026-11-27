@@ -1,0 +1,9 @@
+{
+  "updated_at": "2026-11-26T23:22:47+00:00",
+  "event_at": "2026-11-26T23:22:47+00:00",
+  "pid": 1956,
+  "status": "complete",
+  "phase": "Results saved",
+  "artifact": "experiment-catalog\\rabbitmq-2026-11-26_182147-fb5f7",
+  "parameters": "2 rounds per successful trial · 10 local epochs"
+}

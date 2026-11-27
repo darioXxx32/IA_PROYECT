@@ -1,0 +1,419 @@
+{
+  "device": "Raspberry Pi 4 Model B Rev 1.2",
+  "system": "Linux-6.18.50+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "python": "3.13.5",
+  "torch": "2.15.0+cpu",
+  "threads": 2,
+  "model_version": "leaf-cnn-central-seed-20261108",
+  "model_sha256": "50727b4284193cab3a43e22103d7538eca683e006a602bf456319b5ef759b3e7",
+  "manifest": "demo/results/rabbitmq/data/test.json",
+  "distinct_images": 39,
+  "warm_up": 10,
+  "measurement": "in-memory JPEG bytes through decode, resize, CNN and calibrated top three",
+  "package_load_ms": 32.083769000109896,
+  "median_ms": 7.201841500091177,
+  "p95_ms": 8.114580999972532,
+  "peak_rss_mib": 247.79296875,
+  "records": [
+    {
+      "image": "Apple___Apple_scab/image (838).JPG",
+      "ms": 7.87569199974314
+    },
+    {
+      "image": "Apple___Black_rot/image (14).JPG",
+      "ms": 7.452174999798444
+    },
+    {
+      "image": "Apple___Cedar_apple_rust/image (841).JPG",
+      "ms": 7.123138000224571
+    },
+    {
+      "image": "Apple___healthy/image (251).JPG",
+      "ms": 7.090971999787143
+    },
+    {
+      "image": "Background_without_leaves/image (982).jpg",
+      "ms": 6.512120000024879
+    },
+    {
+      "image": "Blueberry___healthy/image (1407).JPG",
+      "ms": 7.3007119999601855
+    },
+    {
+      "image": "Cherry___Powdery_mildew/image (372).JPG",
+      "ms": 7.198786000117252
+    },
+    {
+      "image": "Cherry___healthy/image (996).JPG",
+      "ms": 7.402916000046389
+    },
+    {
+      "image": "Corn___Cercospora_leaf_spot Gray_leaf_spot/image (624).JPG",
+      "ms": 6.56763899996804
+    },
+    {
+      "image": "Corn___Common_rust/image (438).JPG",
+      "ms": 7.027693000054569
+    },
+    {
+      "image": "Corn___Northern_Leaf_Blight/image (39).JPG",
+      "ms": 7.115231000170752
+    },
+    {
+      "image": "Corn___healthy/image (868).jpg",
+      "ms": 7.079304999933811
+    },
+    {
+      "image": "Grape___Black_rot/image (620).JPG",
+      "ms": 7.154934000027424
+    },
+    {
+      "image": "Grape___Esca_(Black_Measles)/image (329).JPG",
+      "ms": 7.27091599992491
+    },
+    {
+      "image": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/image (514).JPG",
+      "ms": 7.264361000125064
+    },
+    {
+      "image": "Grape___healthy/image (138).JPG",
+      "ms": 7.209471000351186
+    },
+    {
+      "image": "Orange___Haunglongbing_(Citrus_greening)/image (3995).JPG",
+      "ms": 7.216100999812625
+    },
+    {
+      "image": "Peach___Bacterial_spot/image (1396).JPG",
+      "ms": 7.186767999883159
+    },
+    {
+      "image": "Peach___healthy/image (51).JPG",
+      "ms": 7.108934999905614
+    },
+    {
+      "image": "Pepper,_bell___Bacterial_spot/image (561).JPG",
+      "ms": 7.2048970000651025
+    },
+    {
+      "image": "Pepper,_bell___healthy/image (1121).JPG",
+      "ms": 7.355636999818671
+    },
+    {
+      "image": "Potato___Early_blight/image (239).JPG",
+      "ms": 7.2751560001051985
+    },
+    {
+      "image": "Potato___Late_blight/image (753).JPG",
+      "ms": 7.241286999942531
+    },
+    {
+      "image": "Potato___healthy/image (815).JPG",
+      "ms": 6.459620999976323
+    },
+    {
+      "image": "Raspberry___healthy/image (921).JPG",
+      "ms": 6.762509000054706
+    },
+    {
+      "image": "Soybean___healthy/image (557).JPG",
+      "ms": 7.131194000066898
+    },
+    {
+      "image": "Squash___Powdery_mildew/image (1781).JPG",
+      "ms": 7.327249000354641
+    },
+    {
+      "image": "Strawberry___Leaf_scorch/image (313).JPG",
+      "ms": 7.307711000066774
+    },
+    {
+      "image": "Strawberry___healthy/image (359).JPG",
+      "ms": 7.264933999977075
+    },
+    {
+      "image": "Tomato___Bacterial_spot/image (1776).JPG",
+      "ms": 7.227063999835082
+    },
+    {
+      "image": "Tomato___Early_blight/image (482).JPG",
+      "ms": 7.092841000030603
+    },
+    {
+      "image": "Tomato___Late_blight/image (1542).JPG",
+      "ms": 7.015248999778123
+    },
+    {
+      "image": "Tomato___Leaf_Mold/image (982).JPG",
+      "ms": 6.621045999963826
+    },
+    {
+      "image": "Tomato___Septoria_leaf_spot/image (312).JPG",
+      "ms": 7.220546000098693
+    },
+    {
+      "image": "Tomato___Spider_mites Two-spotted_spider_mite/image (377).JPG",
+      "ms": 7.40678600004685
+    },
+    {
+      "image": "Tomato___Target_Spot/image (64).JPG",
+      "ms": 7.630471000084071
+    },
+    {
+      "image": "Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (980).JPG",
+      "ms": 7.043213000088144
+    },
+    {
+      "image": "Tomato___Tomato_mosaic_virus/image (804).JPG",
+      "ms": 6.779490000099031
+    },
+    {
+      "image": "Tomato___healthy/image (1540).JPG",
+      "ms": 7.456303999788361
+    },
+    {
+      "image": "Apple___Apple_scab/image (838).JPG",
+      "ms": 7.568432999960351
+    },
+    {
+      "image": "Apple___Black_rot/image (14).JPG",
+      "ms": 8.626506999917183
+    },
+    {
+      "image": "Apple___Cedar_apple_rust/image (841).JPG",
+      "ms": 7.177583000157028
+    },
+    {
+      "image": "Apple___healthy/image (251).JPG",
+      "ms": 7.0148049999261275
+    },
+    {
+      "image": "Background_without_leaves/image (982).jpg",
+      "ms": 6.648823999967135
+    },
+    {
+      "image": "Blueberry___healthy/image (1407).JPG",
+      "ms": 7.223416000215366
+    },
+    {
+      "image": "Cherry___Powdery_mildew/image (372).JPG",
+      "ms": 8.114580999972532
+    },
+    {
+      "image": "Cherry___healthy/image (996).JPG",
+      "ms": 8.389766000163945
+    },
+    {
+      "image": "Corn___Cercospora_leaf_spot Gray_leaf_spot/image (624).JPG",
+      "ms": 6.660250000095402
+    },
+    {
+      "image": "Corn___Common_rust/image (438).JPG",
+      "ms": 7.019046000095841
+    },
+    {
+      "image": "Corn___Northern_Leaf_Blight/image (39).JPG",
+      "ms": 7.275416000084078
+    },
+    {
+      "image": "Corn___healthy/image (868).jpg",
+      "ms": 7.249804999901244
+    },
+    {
+      "image": "Grape___Black_rot/image (620).JPG",
+      "ms": 8.268265999959112
+    },
+    {
+      "image": "Grape___Esca_(Black_Measles)/image (329).JPG",
+      "ms": 8.395135999762715
+    },
+    {
+      "image": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/image (514).JPG",
+      "ms": 7.259119000082137
+    },
+    {
+      "image": "Grape___healthy/image (138).JPG",
+      "ms": 7.266026999786845
+    },
+    {
+      "image": "Orange___Haunglongbing_(Citrus_greening)/image (3995).JPG",
+      "ms": 7.144045000131882
+    },
+    {
+      "image": "Peach___Bacterial_spot/image (1396).JPG",
+      "ms": 7.077527000092232
+    },
+    {
+      "image": "Peach___healthy/image (51).JPG",
+      "ms": 7.094898000104877
+    },
+    {
+      "image": "Pepper,_bell___Bacterial_spot/image (561).JPG",
+      "ms": 7.173766999585496
+    },
+    {
+      "image": "Pepper,_bell___healthy/image (1121).JPG",
+      "ms": 7.344694000039453
+    },
+    {
+      "image": "Potato___Early_blight/image (239).JPG",
+      "ms": 7.306396999865683
+    },
+    {
+      "image": "Potato___Late_blight/image (753).JPG",
+      "ms": 7.219546000214905
+    },
+    {
+      "image": "Potato___healthy/image (815).JPG",
+      "ms": 6.5551940001569164
+    },
+    {
+      "image": "Raspberry___healthy/image (921).JPG",
+      "ms": 6.680989999949816
+    },
+    {
+      "image": "Soybean___healthy/image (557).JPG",
+      "ms": 7.24813799979529
+    },
+    {
+      "image": "Squash___Powdery_mildew/image (1781).JPG",
+      "ms": 7.313675000204967
+    },
+    {
+      "image": "Strawberry___Leaf_scorch/image (313).JPG",
+      "ms": 7.305768000151147
+    },
+    {
+      "image": "Strawberry___healthy/image (359).JPG",
+      "ms": 7.243174999985058
+    },
+    {
+      "image": "Tomato___Bacterial_spot/image (1776).JPG",
+      "ms": 7.168231000378
+    },
+    {
+      "image": "Tomato___Early_blight/image (482).JPG",
+      "ms": 7.104674999936833
+    },
+    {
+      "image": "Tomato___Late_blight/image (1542).JPG",
+      "ms": 7.046804999845335
+    },
+    {
+      "image": "Tomato___Leaf_Mold/image (982).JPG",
+      "ms": 6.596193999939715
+    },
+    {
+      "image": "Tomato___Septoria_leaf_spot/image (312).JPG",
+      "ms": 7.206007999684516
+    },
+    {
+      "image": "Tomato___Spider_mites Two-spotted_spider_mite/image (377).JPG",
+      "ms": 7.369951999862678
+    },
+    {
+      "image": "Tomato___Target_Spot/image (64).JPG",
+      "ms": 7.389377999970748
+    },
+    {
+      "image": "Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (980).JPG",
+      "ms": 7.008379000126297
+    },
+    {
+      "image": "Tomato___Tomato_mosaic_virus/image (804).JPG",
+      "ms": 6.59928699997181
+    },
+    {
+      "image": "Tomato___healthy/image (1540).JPG",
+      "ms": 7.460600999820599
+    },
+    {
+      "image": "Apple___Apple_scab/image (838).JPG",
+      "ms": 7.10104500012676
+    },
+    {
+      "image": "Apple___Black_rot/image (14).JPG",
+      "ms": 19.90369399982228
+    },
+    {
+      "image": "Apple___Cedar_apple_rust/image (841).JPG",
+      "ms": 7.158472000355687
+    },
+    {
+      "image": "Apple___healthy/image (251).JPG",
+      "ms": 6.969897000089986
+    },
+    {
+      "image": "Background_without_leaves/image (982).jpg",
+      "ms": 6.488936000096146
+    },
+    {
+      "image": "Blueberry___healthy/image (1407).JPG",
+      "ms": 7.253581999975722
+    },
+    {
+      "image": "Cherry___Powdery_mildew/image (372).JPG",
+      "ms": 7.138119000046572
+    },
+    {
+      "image": "Cherry___healthy/image (996).JPG",
+      "ms": 7.325174000015977
+    },
+    {
+      "image": "Corn___Cercospora_leaf_spot Gray_leaf_spot/image (624).JPG",
+      "ms": 6.57995400024447
+    },
+    {
+      "image": "Corn___Common_rust/image (438).JPG",
+      "ms": 7.08669400000872
+    },
+    {
+      "image": "Corn___Northern_Leaf_Blight/image (39).JPG",
+      "ms": 7.10452700013775
+    },
+    {
+      "image": "Corn___healthy/image (868).jpg",
+      "ms": 7.1216189999177
+    },
+    {
+      "image": "Grape___Black_rot/image (620).JPG",
+      "ms": 7.169156999680126
+    },
+    {
+      "image": "Grape___Esca_(Black_Measles)/image (329).JPG",
+      "ms": 7.353156000135641
+    },
+    {
+      "image": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/image (514).JPG",
+      "ms": 7.4827299999924435
+    },
+    {
+      "image": "Grape___healthy/image (138).JPG",
+      "ms": 7.188026999756403
+    },
+    {
+      "image": "Orange___Haunglongbing_(Citrus_greening)/image (3995).JPG",
+      "ms": 7.144119000258797
+    },
+    {
+      "image": "Peach___Bacterial_spot/image (1396).JPG",
+      "ms": 7.067044999985228
+    },
+    {
+      "image": "Peach___healthy/image (51).JPG",
+      "ms": 7.1606380001867365
+    },
+    {
+      "image": "Pepper,_bell___Bacterial_spot/image (561).JPG",
+      "ms": 7.207322999875032
+    },
+    {
+      "image": "Pepper,_bell___healthy/image (1121).JPG",
+      "ms": 7.358582000051683
+    },
+    {
+      "image": "Potato___Early_blight/image (239).JPG",
+      "ms": 7.2502670000176295
+    }
+  ]
+}

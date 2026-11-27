@@ -1,0 +1,211 @@
+{
+  "recorded_utc": "2026-11-23T23:35:38.719248+00:00",
+  "dataset_split_counts": {
+    "train": 5850,
+    "validation": 780,
+    "test": 780
+  },
+  "training_matrices": {
+    "60": {
+      "paired_seed_partitions": 12,
+      "accuracy_means": {
+        "central": 0.3747863247863248,
+        "fedavg": 0.10053418803418804,
+        "fedprox": 0.0860042735042735
+      }
+    },
+    "100": {
+      "paired_seed_partitions": 12,
+      "accuracy_means": {
+        "central": 0.4752136752136752,
+        "fedavg": 0.15651709401709402,
+        "fedprox": 0.14358974358974358
+      }
+    },
+    "150": {
+      "paired_seed_partitions": 3,
+      "accuracy_means": {
+        "central": 0.5153846153846153,
+        "fedavg": 0.14914529914529914,
+        "fedprox": 0.15854700854700854
+      }
+    }
+  },
+  "identical_fixed_rotating_pairs": 9,
+  "aggregation_rule_pairs": 12,
+  "plantdoc_images": 236,
+  "pi_lan_trials": 6,
+  "pi_lan_committed_rounds": 8,
+  "pi_inference_calls": 100,
+  "fresh_http_check": {
+    "fixed": "25acb5ed6831",
+    "rotating": "30a7a387cac7",
+    "rounds": 3,
+    "equal_tensors": true
+  },
+  "fresh_dropout_check": {
+    "fixed": 1,
+    "rotating": 1
+  },
+  "browser": {
+    "dashboard_runs": 114,
+    "dashboard_width": 800,
+    "dashboard_height": 480,
+    "browser_tabs": 5,
+    "download_json": true,
+    "leaflab_sample": true,
+    "leaflab_invalid_upload_400": true,
+    "leaflab_mobile_width": 390,
+    "plantdoc_images": 236
+  },
+  "unit_tests_passed": 79,
+  "closeout_verification_utc": "2026-11-24T14:19:05.294013+00:00",
+  "http_dropout_round_regression": [
+    {
+      "aborted_round": 1,
+      "farm": "farm-3",
+      "fixed": {
+        "run_id": "25a180f3fd1b",
+        "last_committed_model_version": 0,
+        "global_checkpoints": [],
+        "outcome": "farm-3 returned HTTP 503 on Fit round 1"
+      },
+      "rotating": {
+        "run_id": "276c06b1b0b5",
+        "last_committed_model_version": 0,
+        "global_checkpoints": [],
+        "outcome": "farm-3 returned HTTP 503 on /fit for round 1"
+      }
+    },
+    {
+      "aborted_round": 2,
+      "farm": "farm-3",
+      "fixed": {
+        "run_id": "a4400a0c884d",
+        "last_committed_model_version": 1,
+        "global_checkpoints": [
+          "round-0001.ckpt"
+        ],
+        "outcome": "farm-3 returned HTTP 503 on Fit round 2"
+      },
+      "rotating": {
+        "run_id": "a9c5b3c93b47",
+        "last_committed_model_version": 1,
+        "global_checkpoints": [
+          "round-0001.ckpt"
+        ],
+        "outcome": "farm-3 returned HTTP 503 on /fit for round 2"
+      }
+    },
+    {
+      "aborted_round": 3,
+      "farm": "farm-3",
+      "fixed": {
+        "run_id": "9b807412bc4b",
+        "last_committed_model_version": 2,
+        "global_checkpoints": [
+          "round-0001.ckpt",
+          "round-0002.ckpt"
+        ],
+        "outcome": "farm-3 returned HTTP 503 on Fit round 3"
+      },
+      "rotating": {
+        "run_id": "607cd842b9a1",
+        "last_committed_model_version": 2,
+        "global_checkpoints": [
+          "round-0001.ckpt",
+          "round-0002.ckpt"
+        ],
+        "outcome": "farm-3 returned HTTP 503 on /aggregate-round for round 3"
+      }
+    }
+  ],
+  "final_document_pages": {
+    "mdpi_report": 11,
+    "defense_slides": 17,
+    "technical_guide": 12
+  },
+  "post_cleanup": {
+    "checked_utc": "2026-11-24T15:22:42.512672+00:00",
+    "dashboard_saved_runs": 96,
+    "raspberry_pi_saved_runs": 4,
+    "live_farm_slots": 3,
+    "plantdoc_images": 236,
+    "leaflab_predictions": 3,
+    "unit_tests_passed": 79,
+    "local_document_links_checked": 272,
+    "local_imports_checked": 91,
+    "dataset_images": 61486,
+    "retained_150_split_paths": 7410
+  },
+  "package_reorganization": {
+    "checked_utc": "2026-11-24T15:51:16.811423+00:00",
+    "static_references": {
+      "moves": 52,
+      "document_links": 282,
+      "explicit_cli_modules": 103,
+      "python_import_references": 92
+    },
+    "unit_tests_passed": 79,
+    "validation_scope": "Local Windows route verification with small temporary training fixtures and retained dashboard/model artifacts.",
+    "rabbitmq": {
+      "run_id": "ef0462f387a8",
+      "participants": [
+        "farm-1",
+        "farm-2",
+        "farm-3"
+      ]
+    },
+    "http_fixed_rotating": {
+      "rounds": 2,
+      "identical_final_tensors": true
+    },
+    "http_dropout_versions": {
+      "fixed": 1,
+      "rotating": 1
+    },
+    "gossip_message_count": 3,
+    "replicate_configs": 12,
+    "dashboard_saved_runs": 96,
+    "leaflab_predictions_returned": 3,
+    "document_pages": {
+      "mdpi_report": 11,
+      "defense_slides": 17,
+      "technical_guide": 12
+    }
+  },
+  "operation_directory_migration": {
+    "checked_utc": "2026-11-24T16:05:12.051326+00:00",
+    "current_directory": "servidor/operacion",
+    "original_files_backed_up_and_relocated": 87,
+    "document_links_verified": 283,
+    "unit_tests_passed": 79,
+    "rabbitmq_local_runs": {
+      "complete": {
+        "run_id": "eecb6ee60c60",
+        "participants": [
+          "farm-1",
+          "farm-2",
+          "farm-3"
+        ],
+        "sample_count": 468
+      },
+      "partial_quorum": {
+        "run_id": "eaaccf0ab85b",
+        "participants": [
+          "farm-1",
+          "farm-2"
+        ],
+        "sample_count": 316
+      }
+    },
+    "dashboard_operation_runs": 3,
+    "dashboard_research_runs": 96,
+    "raspberry_pi_layouts_checked": "Current and previous layout validated against local copies of inputs.",
+    "pdf_pages": {
+      "mdpi_report": 11,
+      "technical_guide": 12,
+      "defense_slides": 17
+    }
+  }
+}

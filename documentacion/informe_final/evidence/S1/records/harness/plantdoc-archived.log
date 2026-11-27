@@ -1,0 +1,31 @@
+Results: C:\Users\User\Desktop\8vo\Sistemas-Distribuidos\Proyect-Machine-Distributed\servidor\results\experiment-catalog\plantdoc-2026-11-26_182107-66ee4
+Evaluating the existing checkpoints on PlantDoc
+[
+  {
+    "model": "seed-20261108",
+    "samples": 236,
+    "mapped_classes": 27,
+    "accuracy_top1": 0.0423728813559322,
+    "macro_f1_27_classes": 0.026918212103397288,
+    "macro_recall_27_classes": 0.0376302709636043,
+    "ece_top1_15_bins": 0.6019299405990011
+  },
+  {
+    "model": "seed-20261109",
+    "samples": 236,
+    "mapped_classes": 27,
+    "accuracy_top1": 0.038135593220338986,
+    "macro_f1_27_classes": 0.027949017015887093,
+    "macro_recall_27_classes": 0.03488055154721821,
+    "ece_top1_15_bins": 0.5976224559343466
+  },
+  {
+    "model": "seed-20261110",
+    "samples": 236,
+    "mapped_classes": 27,
+    "accuracy_top1": 0.0423728813559322,
+    "macro_f1_27_classes": 0.02685386954392802,
+    "macro_recall_27_classes": 0.037997701886590775,
+    "ece_top1_15_bins": 0.5807717511019969
+  }
+]

@@ -1,0 +1,36 @@
+﻿{
+    "checkedAt":  "2026-11-21T17:09:34.1783422-05:00",
+    "endpoint":  "http://127.0.0.1:8768/api/data",
+    "httpStatus":  200,
+    "runId":  "centralized-training-dirichlet_alpha_0.5",
+    "label":  "Centralized, FedAvg, FedProx · dirichlet_alpha_0.5 · 3 seeds",
+    "status":  "complete",
+    "partition":  "dirichlet_alpha_0.5",
+    "seedCount":  3,
+    "pairedRows":  3,
+    "rounds":  20,
+    "testSamples":  780,
+    "models":  [
+                   {
+                       "name":  "Centralized pooled",
+                       "accuracy":  0.5153846153846153,
+                       "accuracySd":  0.02198260025574646,
+                       "macroF1":  0.49554930602166514,
+                       "macroF1Sd":  0.02566262131342819
+                   },
+                   {
+                       "name":  "FedAvg",
+                       "accuracy":  0.14914529914529914,
+                       "accuracySd":  0.03233775113229507,
+                       "macroF1":  0.09120280521583976,
+                       "macroF1Sd":  0.030743902244026688
+                   },
+                   {
+                       "name":  "FedProx",
+                       "accuracy":  0.15854700854700854,
+                       "accuracySd":  0.040762152443283496,
+                       "macroF1":  0.10205637898514289,
+                       "macroF1Sd":  0.041465955274183765
+                   }
+               ]
+}

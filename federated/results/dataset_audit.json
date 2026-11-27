@@ -1,0 +1,259 @@
+{
+  "dataset_root": "dataset",
+  "class_count": 39,
+  "image_count": 61486,
+  "readable_image_count": null,
+  "sampled_readable_count": 117,
+  "extension_counts": {
+    ".jpeg": 1,
+    ".jpg": 61484,
+    ".png": 1
+  },
+  "dimension_counts": {
+    "256x256": 99,
+    "204x204": 12,
+    "350x350": 3,
+    "256x192": 3
+  },
+  "classes": [
+    {
+      "name": "Apple___Apple_scab",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Apple___Black_rot",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Apple___Cedar_apple_rust",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Apple___healthy",
+      "files": 1645,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Background_without_leaves",
+      "files": 1143,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Blueberry___healthy",
+      "files": 1502,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Cherry___Powdery_mildew",
+      "files": 1052,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Cherry___healthy",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Corn___Common_rust",
+      "files": 1192,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Corn___Northern_Leaf_Blight",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Corn___healthy",
+      "files": 1162,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Grape___Black_rot",
+      "files": 1180,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Grape___Esca_(Black_Measles)",
+      "files": 1383,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "files": 1076,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Grape___healthy",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Orange___Haunglongbing_(Citrus_greening)",
+      "files": 5507,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Peach___Bacterial_spot",
+      "files": 2297,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Peach___healthy",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Pepper,_bell___Bacterial_spot",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Pepper,_bell___healthy",
+      "files": 1478,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Potato___Early_blight",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Potato___Late_blight",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Potato___healthy",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Raspberry___healthy",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Soybean___healthy",
+      "files": 5090,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Squash___Powdery_mildew",
+      "files": 1835,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Strawberry___Leaf_scorch",
+      "files": 1109,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Strawberry___healthy",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Bacterial_spot",
+      "files": 2127,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Early_blight",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Late_blight",
+      "files": 1909,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Leaf_Mold",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Septoria_leaf_spot",
+      "files": 1771,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "files": 1676,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Target_Spot",
+      "files": 1404,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "files": 5357,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___Tomato_mosaic_virus",
+      "files": 1000,
+      "validated": 3,
+      "readable": null
+    },
+    {
+      "name": "Tomato___healthy",
+      "files": 1591,
+      "validated": 3,
+      "readable": null
+    }
+  ],
+  "corrupt_images": [],
+  "exact_duplicate_groups": [],
+  "exact_duplicate_file_count": null,
+  "hashing_performed": false,
+  "validation_scope": "first 3 images per class"
+}

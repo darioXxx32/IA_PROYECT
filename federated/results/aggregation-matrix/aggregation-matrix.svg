@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610">
+<rect width="100%" height="100%" fill="#fff"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:23px;font-weight:bold}.subtitle{font-size:15px}.small{font-size:12px}.grid{stroke:#dce3eb;stroke-width:1}.axis{stroke:#64748b}</style>
+<text x="50" y="38" class="title">Aggregation rules across non-IID farm partitions</text>
+<text x="50" y="62" class="subtitle">Mean and sample SD across three paired seeds; fixed duplicate-safe test split</text>
+<text x="92" y="105" class="subtitle">Test accuracy</text>
+<line x1="92" y1="490.0" x2="507" y2="490.0" class="grid"/>
+<text x="84" y="494.0" text-anchor="end" class="small">0%</text>
+<line x1="92" y1="418.0" x2="507" y2="418.0" class="grid"/>
+<text x="84" y="422.0" text-anchor="end" class="small">5%</text>
+<line x1="92" y1="346.0" x2="507" y2="346.0" class="grid"/>
+<text x="84" y="350.0" text-anchor="end" class="small">10%</text>
+<line x1="92" y1="274.0" x2="507" y2="274.0" class="grid"/>
+<text x="84" y="278.0" text-anchor="end" class="small">15%</text>
+<line x1="92" y1="202.0" x2="507" y2="202.0" class="grid"/>
+<text x="84" y="206.0" text-anchor="end" class="small">20%</text>
+<line x1="92" y1="130.0" x2="507" y2="130.0" class="grid"/>
+<text x="84" y="134.0" text-anchor="end" class="small">25%</text>
+<line x1="92" y1="130" x2="92" y2="490" class="axis"/>
+<line x1="92" y1="490" x2="507" y2="490" class="axis"/>
+<rect x="117.9" y="193.4" width="24" height="296.6" fill="#2563eb" rx="2"/>
+<line x1="129.9" y1="161.9" x2="129.9" y2="224.8" stroke="#111827" stroke-width="1.3"/>
+<line x1="124.9" y1="161.9" x2="134.9" y2="161.9" stroke="#111827"/>
+<line x1="124.9" y1="224.8" x2="134.9" y2="224.8" stroke="#111827"/>
+<rect x="145.9" y="193.4" width="24" height="296.6" fill="#ea580c" rx="2"/>
+<line x1="157.9" y1="161.9" x2="157.9" y2="224.8" stroke="#111827" stroke-width="1.3"/>
+<line x1="152.9" y1="161.9" x2="162.9" y2="161.9" stroke="#111827"/>
+<line x1="152.9" y1="224.8" x2="162.9" y2="224.8" stroke="#111827"/>
+<text x="143.9" y="511" text-anchor="middle" class="small">IID</text>
+<rect x="221.6" y="362.6" width="24" height="127.4" fill="#2563eb" rx="2"/>
+<line x1="233.6" y1="330.4" x2="233.6" y2="394.8" stroke="#111827" stroke-width="1.3"/>
+<line x1="228.6" y1="330.4" x2="238.6" y2="330.4" stroke="#111827"/>
+<line x1="228.6" y1="394.8" x2="238.6" y2="394.8" stroke="#111827"/>
+<rect x="249.6" y="368.8" width="24" height="121.2" fill="#ea580c" rx="2"/>
+<line x1="261.6" y1="329.3" x2="261.6" y2="408.2" stroke="#111827" stroke-width="1.3"/>
+<line x1="256.6" y1="329.3" x2="266.6" y2="329.3" stroke="#111827"/>
+<line x1="256.6" y1="408.2" x2="266.6" y2="408.2" stroke="#111827"/>
+<text x="247.6" y="511" text-anchor="middle" class="small">Dirichlet alpha=1.0</text>
+<rect x="325.4" y="406.9" width="24" height="83.1" fill="#2563eb" rx="2"/>
+<line x1="337.4" y1="351.9" x2="337.4" y2="462.0" stroke="#111827" stroke-width="1.3"/>
+<line x1="332.4" y1="351.9" x2="342.4" y2="351.9" stroke="#111827"/>
+<line x1="332.4" y1="462.0" x2="342.4" y2="462.0" stroke="#111827"/>
+<rect x="353.4" y="395.8" width="24" height="94.2" fill="#ea580c" rx="2"/>
+<line x1="365.4" y1="353.5" x2="365.4" y2="438.1" stroke="#111827" stroke-width="1.3"/>
+<line x1="360.4" y1="353.5" x2="370.4" y2="353.5" stroke="#111827"/>
+<line x1="360.4" y1="438.1" x2="370.4" y2="438.1" stroke="#111827"/>
+<text x="351.4" y="511" text-anchor="middle" class="small">Dirichlet alpha=0.5</text>
+<rect x="429.1" y="418.0" width="24" height="72.0" fill="#2563eb" rx="2"/>
+<line x1="441.1" y1="400.4" x2="441.1" y2="435.6" stroke="#111827" stroke-width="1.3"/>
+<line x1="436.1" y1="400.4" x2="446.1" y2="400.4" stroke="#111827"/>
+<line x1="436.1" y1="435.6" x2="446.1" y2="435.6" stroke="#111827"/>
+<rect x="457.1" y="409.4" width="24" height="80.6" fill="#ea580c" rx="2"/>
+<line x1="469.1" y1="380.7" x2="469.1" y2="438.1" stroke="#111827" stroke-width="1.3"/>
+<line x1="464.1" y1="380.7" x2="474.1" y2="380.7" stroke="#111827"/>
+<line x1="464.1" y1="438.1" x2="474.1" y2="438.1" stroke="#111827"/>
+<text x="455.1" y="511" text-anchor="middle" class="small">Dominant farm</text>
+<text x="632" y="105" class="subtitle">Test macro-F1</text>
+<line x1="632" y1="490.0" x2="1047" y2="490.0" class="grid"/>
+<text x="624" y="494.0" text-anchor="end" class="small">0%</text>
+<line x1="632" y1="418.0" x2="1047" y2="418.0" class="grid"/>
+<text x="624" y="422.0" text-anchor="end" class="small">4%</text>
+<line x1="632" y1="346.0" x2="1047" y2="346.0" class="grid"/>
+<text x="624" y="350.0" text-anchor="end" class="small">8%</text>
+<line x1="632" y1="274.0" x2="1047" y2="274.0" class="grid"/>
+<text x="624" y="278.0" text-anchor="end" class="small">12%</text>
+<line x1="632" y1="202.0" x2="1047" y2="202.0" class="grid"/>
+<text x="624" y="206.0" text-anchor="end" class="small">16%</text>
+<line x1="632" y1="130.0" x2="1047" y2="130.0" class="grid"/>
+<text x="624" y="134.0" text-anchor="end" class="small">20%</text>
+<line x1="632" y1="130" x2="632" y2="490" class="axis"/>
+<line x1="632" y1="490" x2="1047" y2="490" class="axis"/>
+<rect x="657.9" y="205.6" width="24" height="284.4" fill="#2563eb" rx="2"/>
+<line x1="669.9" y1="175.3" x2="669.9" y2="236.0" stroke="#111827" stroke-width="1.3"/>
+<line x1="664.9" y1="175.3" x2="674.9" y2="175.3" stroke="#111827"/>
+<line x1="664.9" y1="236.0" x2="674.9" y2="236.0" stroke="#111827"/>
+<rect x="685.9" y="205.6" width="24" height="284.4" fill="#ea580c" rx="2"/>
+<line x1="697.9" y1="175.3" x2="697.9" y2="236.0" stroke="#111827" stroke-width="1.3"/>
+<line x1="692.9" y1="175.3" x2="702.9" y2="175.3" stroke="#111827"/>
+<line x1="692.9" y1="236.0" x2="702.9" y2="236.0" stroke="#111827"/>
+<text x="683.9" y="511" text-anchor="middle" class="small">IID</text>
+<rect x="761.6" y="416.6" width="24" height="73.4" fill="#2563eb" rx="2"/>
+<line x1="773.6" y1="383.7" x2="773.6" y2="449.5" stroke="#111827" stroke-width="1.3"/>
+<line x1="768.6" y1="383.7" x2="778.6" y2="383.7" stroke="#111827"/>
+<line x1="768.6" y1="449.5" x2="778.6" y2="449.5" stroke="#111827"/>
+<rect x="789.6" y="416.7" width="24" height="73.3" fill="#ea580c" rx="2"/>
+<line x1="801.6" y1="379.3" x2="801.6" y2="454.1" stroke="#111827" stroke-width="1.3"/>
+<line x1="796.6" y1="379.3" x2="806.6" y2="379.3" stroke="#111827"/>
+<line x1="796.6" y1="454.1" x2="806.6" y2="454.1" stroke="#111827"/>
+<text x="787.6" y="511" text-anchor="middle" class="small">Dirichlet alpha=1.0</text>
+<rect x="865.4" y="449.6" width="24" height="40.4" fill="#2563eb" rx="2"/>
+<line x1="877.4" y1="401.1" x2="877.4" y2="498.0" stroke="#111827" stroke-width="1.3"/>
+<line x1="872.4" y1="401.1" x2="882.4" y2="401.1" stroke="#111827"/>
+<line x1="872.4" y1="498.0" x2="882.4" y2="498.0" stroke="#111827"/>
+<rect x="893.4" y="436.3" width="24" height="53.7" fill="#ea580c" rx="2"/>
+<line x1="905.4" y1="402.6" x2="905.4" y2="469.9" stroke="#111827" stroke-width="1.3"/>
+<line x1="900.4" y1="402.6" x2="910.4" y2="402.6" stroke="#111827"/>
+<line x1="900.4" y1="469.9" x2="910.4" y2="469.9" stroke="#111827"/>
+<text x="891.4" y="511" text-anchor="middle" class="small">Dirichlet alpha=0.5</text>
+<rect x="969.1" y="451.0" width="24" height="39.0" fill="#2563eb" rx="2"/>
+<line x1="981.1" y1="434.7" x2="981.1" y2="467.2" stroke="#111827" stroke-width="1.3"/>
+<line x1="976.1" y1="434.7" x2="986.1" y2="434.7" stroke="#111827"/>
+<line x1="976.1" y1="467.2" x2="986.1" y2="467.2" stroke="#111827"/>
+<rect x="997.1" y="450.7" width="24" height="39.3" fill="#ea580c" rx="2"/>
+<line x1="1009.1" y1="424.5" x2="1009.1" y2="476.9" stroke="#111827" stroke-width="1.3"/>
+<line x1="1004.1" y1="424.5" x2="1014.1" y2="424.5" stroke="#111827"/>
+<line x1="1004.1" y1="476.9" x2="1014.1" y2="476.9" stroke="#111827"/>
+<text x="995.1" y="511" text-anchor="middle" class="small">Dominant farm</text>
+<rect x="390" y="555" width="14" height="14" fill="#2563eb"/>
+<text x="411" y="567" class="small">Sample-weighted</text>
+<rect x="555" y="555" width="14" height="14" fill="#ea580c"/>
+<text x="576" y="567" class="small">Equal-client</text>
+<text x="50" y="594" class="small">Error bars show sample standard deviation across seeds; they are descriptive, not confidence intervals.</text>
+</svg>

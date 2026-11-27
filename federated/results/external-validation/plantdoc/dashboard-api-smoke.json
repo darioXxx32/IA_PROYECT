@@ -1,0 +1,36 @@
+﻿{
+    "checkedAt":  "2026-11-22T18:44:17.3454308-05:00",
+    "baseUrl":  "http://127.0.0.1:8771",
+    "endpoints":  {
+                      "/":  200,
+                      "/app.js":  200,
+                      "/styles.css":  200,
+                      "/api/data":  200,
+                      "/api/live":  200,
+                      "/health":  200
+                  },
+    "externalValidation":  {
+                               "dataset":  "PlantDoc official classification test split",
+                               "status":  "complete",
+                               "imageCount":  236,
+                               "categoryCount":  27,
+                               "sourceCommit":  "5467f6012d78d1c446145d5f582da6096f852ae8",
+                               "accuracy":  {
+                                                "n":  3,
+                                                "mean":  0.04096045197740113,
+                                                "population_sd":  0.001997476783012844
+                                            },
+                               "macroF1":  {
+                                               "n":  3,
+                                               "mean":  0.0272403662210708,
+                                               "population_sd":  0.0005017798009652488
+                                           },
+                               "ece":  {
+                                           "n":  3,
+                                           "mean":  0.5934413825451148,
+                                           "population_sd":  0.00912974175291544
+                                       },
+                               "models":  3,
+                               "scopeNote":  "External internet-sourced in-the-wild benchmark; not independently collected farm imagery. Labels are mapped by folder name to 27 of 39 model outputs. No test-time fitting."
+                           }
+}

@@ -1,0 +1,2 @@
+[farm-2] READY samples=172
+[farm-2] sent round=1 loss=3.6824

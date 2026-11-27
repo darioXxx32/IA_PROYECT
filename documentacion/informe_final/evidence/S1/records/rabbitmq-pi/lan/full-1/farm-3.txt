@@ -1,0 +1,5 @@
+[farm-3] READY partition=dirichlet_alpha_0.5 samples=152 local_epochs=from coordinator
+[farm-3] training round=1 local_epochs=10
+[farm-3] sent round=1 loss=3.4738
+[farm-3] training round=2 local_epochs=10
+[farm-3] sent round=2 loss=3.3860

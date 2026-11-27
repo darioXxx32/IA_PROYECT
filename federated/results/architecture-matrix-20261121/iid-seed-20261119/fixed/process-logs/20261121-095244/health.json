@@ -1,0 +1,23 @@
+[
+  {
+    "status": "ready",
+    "farm_id": "farm-1",
+    "partition": "iid",
+    "architecture": "leaf_cnn",
+    "local_train_samples": 351
+  },
+  {
+    "status": "ready",
+    "farm_id": "farm-2",
+    "partition": "iid",
+    "architecture": "leaf_cnn",
+    "local_train_samples": 312
+  },
+  {
+    "status": "ready",
+    "farm_id": "farm-3",
+    "partition": "iid",
+    "architecture": "leaf_cnn",
+    "local_train_samples": 312
+  }
+]

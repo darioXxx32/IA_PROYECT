@@ -1,0 +1,1042 @@
+{
+  "dataset_root": "dataset",
+  "class_count": 39,
+  "image_count": 61486,
+  "readable_image_count": 61486,
+  "sampled_readable_count": 61486,
+  "extension_counts": {
+    ".jpeg": 1,
+    ".jpg": 61484,
+    ".png": 1
+  },
+  "dimension_counts": {
+    "256x256": 55409,
+    "204x204": 4564,
+    "256x192": 1143,
+    "350x350": 370
+  },
+  "classes": [
+    {
+      "name": "Apple___Apple_scab",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Apple___Black_rot",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Apple___Cedar_apple_rust",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Apple___healthy",
+      "files": 1645,
+      "validated": 1645,
+      "readable": 1645
+    },
+    {
+      "name": "Background_without_leaves",
+      "files": 1143,
+      "validated": 1143,
+      "readable": 1143
+    },
+    {
+      "name": "Blueberry___healthy",
+      "files": 1502,
+      "validated": 1502,
+      "readable": 1502
+    },
+    {
+      "name": "Cherry___Powdery_mildew",
+      "files": 1052,
+      "validated": 1052,
+      "readable": 1052
+    },
+    {
+      "name": "Cherry___healthy",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Corn___Common_rust",
+      "files": 1192,
+      "validated": 1192,
+      "readable": 1192
+    },
+    {
+      "name": "Corn___Northern_Leaf_Blight",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Corn___healthy",
+      "files": 1162,
+      "validated": 1162,
+      "readable": 1162
+    },
+    {
+      "name": "Grape___Black_rot",
+      "files": 1180,
+      "validated": 1180,
+      "readable": 1180
+    },
+    {
+      "name": "Grape___Esca_(Black_Measles)",
+      "files": 1383,
+      "validated": 1383,
+      "readable": 1383
+    },
+    {
+      "name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "files": 1076,
+      "validated": 1076,
+      "readable": 1076
+    },
+    {
+      "name": "Grape___healthy",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Orange___Haunglongbing_(Citrus_greening)",
+      "files": 5507,
+      "validated": 5507,
+      "readable": 5507
+    },
+    {
+      "name": "Peach___Bacterial_spot",
+      "files": 2297,
+      "validated": 2297,
+      "readable": 2297
+    },
+    {
+      "name": "Peach___healthy",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Pepper,_bell___Bacterial_spot",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Pepper,_bell___healthy",
+      "files": 1478,
+      "validated": 1478,
+      "readable": 1478
+    },
+    {
+      "name": "Potato___Early_blight",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Potato___Late_blight",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Potato___healthy",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Raspberry___healthy",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Soybean___healthy",
+      "files": 5090,
+      "validated": 5090,
+      "readable": 5090
+    },
+    {
+      "name": "Squash___Powdery_mildew",
+      "files": 1835,
+      "validated": 1835,
+      "readable": 1835
+    },
+    {
+      "name": "Strawberry___Leaf_scorch",
+      "files": 1109,
+      "validated": 1109,
+      "readable": 1109
+    },
+    {
+      "name": "Strawberry___healthy",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Tomato___Bacterial_spot",
+      "files": 2127,
+      "validated": 2127,
+      "readable": 2127
+    },
+    {
+      "name": "Tomato___Early_blight",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Tomato___Late_blight",
+      "files": 1909,
+      "validated": 1909,
+      "readable": 1909
+    },
+    {
+      "name": "Tomato___Leaf_Mold",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Tomato___Septoria_leaf_spot",
+      "files": 1771,
+      "validated": 1771,
+      "readable": 1771
+    },
+    {
+      "name": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "files": 1676,
+      "validated": 1676,
+      "readable": 1676
+    },
+    {
+      "name": "Tomato___Target_Spot",
+      "files": 1404,
+      "validated": 1404,
+      "readable": 1404
+    },
+    {
+      "name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "files": 5357,
+      "validated": 5357,
+      "readable": 5357
+    },
+    {
+      "name": "Tomato___Tomato_mosaic_virus",
+      "files": 1000,
+      "validated": 1000,
+      "readable": 1000
+    },
+    {
+      "name": "Tomato___healthy",
+      "files": 1591,
+      "validated": 1591,
+      "readable": 1591
+    }
+  ],
+  "corrupt_images": [],
+  "exact_duplicate_groups": [
+    [
+      "Apple___Black_rot/image (120).JPG",
+      "Apple___Black_rot/image (491).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (472).JPG",
+      "Apple___Black_rot/image (473).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (494).JPG",
+      "Apple___Black_rot/image (495).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (544).JPG",
+      "Apple___Black_rot/image (545).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (570).JPG",
+      "Apple___Black_rot/image (572).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (578).JPG",
+      "Apple___Black_rot/image (579).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (612).JPG",
+      "Apple___Black_rot/image (613).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (619).JPG",
+      "Apple___Black_rot/image (620).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (621).JPG",
+      "Apple___Black_rot/image (622).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (626).JPG",
+      "Apple___Black_rot/image (627).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (642).JPG",
+      "Apple___Black_rot/image (645).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (676).JPG",
+      "Apple___Black_rot/image (677).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (680).JPG",
+      "Apple___Black_rot/image (681).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (682).JPG",
+      "Apple___Black_rot/image (683).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (693).JPG",
+      "Apple___Black_rot/image (824).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (697).JPG",
+      "Apple___Black_rot/image (699).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (719).JPG",
+      "Apple___Black_rot/image (720).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (739).JPG",
+      "Apple___Black_rot/image (915).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (761).JPG",
+      "Apple___Black_rot/image (762).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (776).JPG",
+      "Apple___Black_rot/image (777).JPG"
+    ],
+    [
+      "Apple___Black_rot/image (799).JPG",
+      "Apple___Black_rot/image (800).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (1).JPG",
+      "Apple___Cedar_apple_rust/image (194).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (101).JPG",
+      "Apple___Cedar_apple_rust/image (458).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (105).JPG",
+      "Apple___Cedar_apple_rust/image (466).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (114).JPG",
+      "Apple___Cedar_apple_rust/image (484).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (119).JPG",
+      "Apple___Cedar_apple_rust/image (497).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (122).JPG",
+      "Apple___Cedar_apple_rust/image (502).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (129).JPG",
+      "Apple___Cedar_apple_rust/image (518).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (144).JPG",
+      "Apple___Cedar_apple_rust/image (557).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (146).JPG",
+      "Apple___Cedar_apple_rust/image (564).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (156).JPG",
+      "Apple___Cedar_apple_rust/image (584).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (159).JPG",
+      "Apple___Cedar_apple_rust/image (592).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (164).JPG",
+      "Apple___Cedar_apple_rust/image (606).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (177).JPG",
+      "Apple___Cedar_apple_rust/image (646).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (181).JPG",
+      "Apple___Cedar_apple_rust/image (660).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (197).JPG",
+      "Apple___Cedar_apple_rust/image (198).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (202).JPG",
+      "Apple___Cedar_apple_rust/image (3).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (208).JPG",
+      "Apple___Cedar_apple_rust/image (209).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (211).JPG",
+      "Apple___Cedar_apple_rust/image (214).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (212).JPG",
+      "Apple___Cedar_apple_rust/image (213).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (217).JPG",
+      "Apple___Cedar_apple_rust/image (218).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (223).JPG",
+      "Apple___Cedar_apple_rust/image (224).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (228).JPG",
+      "Apple___Cedar_apple_rust/image (231).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (229).JPG",
+      "Apple___Cedar_apple_rust/image (230).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (241).JPG",
+      "Apple___Cedar_apple_rust/image (243).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (247).JPG",
+      "Apple___Cedar_apple_rust/image (249).JPG",
+      "Apple___Cedar_apple_rust/image (250).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (253).JPG",
+      "Apple___Cedar_apple_rust/image (254).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (255).JPG",
+      "Apple___Cedar_apple_rust/image (256).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (258).JPG",
+      "Apple___Cedar_apple_rust/image (259).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (267).JPG",
+      "Apple___Cedar_apple_rust/image (268).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (271).JPG",
+      "Apple___Cedar_apple_rust/image (273).JPG",
+      "Apple___Cedar_apple_rust/image (275).JPG",
+      "Apple___Cedar_apple_rust/image (276).JPG",
+      "Apple___Cedar_apple_rust/image (278).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (274).JPG",
+      "Apple___Cedar_apple_rust/image (32).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (285).JPG",
+      "Apple___Cedar_apple_rust/image (37).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (287).JPG",
+      "Apple___Cedar_apple_rust/image (288).JPG",
+      "Apple___Cedar_apple_rust/image (289).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (293).JPG",
+      "Apple___Cedar_apple_rust/image (294).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (298).JPG",
+      "Apple___Cedar_apple_rust/image (299).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (300).JPG",
+      "Apple___Cedar_apple_rust/image (302).JPG",
+      "Apple___Cedar_apple_rust/image (303).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (308).JPG",
+      "Apple___Cedar_apple_rust/image (311).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (312).JPG",
+      "Apple___Cedar_apple_rust/image (313).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (314).JPG",
+      "Apple___Cedar_apple_rust/image (315).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (318).JPG",
+      "Apple___Cedar_apple_rust/image (319).JPG",
+      "Apple___Cedar_apple_rust/image (322).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (324).JPG",
+      "Apple___Cedar_apple_rust/image (325).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (327).JPG",
+      "Apple___Cedar_apple_rust/image (328).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (329).JPG",
+      "Apple___Cedar_apple_rust/image (330).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (332).JPG",
+      "Apple___Cedar_apple_rust/image (334).JPG",
+      "Apple___Cedar_apple_rust/image (336).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (338).JPG",
+      "Apple___Cedar_apple_rust/image (340).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (345).JPG",
+      "Apple___Cedar_apple_rust/image (56).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (368).JPG",
+      "Apple___Cedar_apple_rust/image (370).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (372).JPG",
+      "Apple___Cedar_apple_rust/image (70).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (374).JPG",
+      "Apple___Cedar_apple_rust/image (376).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (382).JPG",
+      "Apple___Cedar_apple_rust/image (384).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (386).JPG",
+      "Apple___Cedar_apple_rust/image (389).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (395).JPG",
+      "Apple___Cedar_apple_rust/image (396).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (404).JPG",
+      "Apple___Cedar_apple_rust/image (83).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (405).JPG",
+      "Apple___Cedar_apple_rust/image (406).JPG",
+      "Apple___Cedar_apple_rust/image (407).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (410).JPG",
+      "Apple___Cedar_apple_rust/image (412).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (413).JPG",
+      "Apple___Cedar_apple_rust/image (414).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (426).JPG",
+      "Apple___Cedar_apple_rust/image (427).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (436).JPG",
+      "Apple___Cedar_apple_rust/image (438).JPG",
+      "Apple___Cedar_apple_rust/image (439).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (443).JPG",
+      "Apple___Cedar_apple_rust/image (444).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (445).JPG",
+      "Apple___Cedar_apple_rust/image (446).JPG",
+      "Apple___Cedar_apple_rust/image (447).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (448).JPG",
+      "Apple___Cedar_apple_rust/image (450).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (452).JPG",
+      "Apple___Cedar_apple_rust/image (453).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (461).JPG",
+      "Apple___Cedar_apple_rust/image (462).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (468).JPG",
+      "Apple___Cedar_apple_rust/image (469).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (471).JPG",
+      "Apple___Cedar_apple_rust/image (472).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (478).JPG",
+      "Apple___Cedar_apple_rust/image (481).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (487).JPG",
+      "Apple___Cedar_apple_rust/image (488).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (490).JPG",
+      "Apple___Cedar_apple_rust/image (491).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (493).JPG",
+      "Apple___Cedar_apple_rust/image (494).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (503).JPG",
+      "Apple___Cedar_apple_rust/image (506).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (508).JPG",
+      "Apple___Cedar_apple_rust/image (509).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (516).JPG",
+      "Apple___Cedar_apple_rust/image (520).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (519).JPG",
+      "Apple___Cedar_apple_rust/image (521).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (532).JPG",
+      "Apple___Cedar_apple_rust/image (533).JPG",
+      "Apple___Cedar_apple_rust/image (534).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (537).JPG",
+      "Apple___Cedar_apple_rust/image (538).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (548).JPG",
+      "Apple___Cedar_apple_rust/image (549).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (554).JPG",
+      "Apple___Cedar_apple_rust/image (556).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (559).JPG",
+      "Apple___Cedar_apple_rust/image (561).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (562).JPG",
+      "Apple___Cedar_apple_rust/image (565).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (572).JPG",
+      "Apple___Cedar_apple_rust/image (573).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (576).JPG",
+      "Apple___Cedar_apple_rust/image (577).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (590).JPG",
+      "Apple___Cedar_apple_rust/image (591).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (599).JPG",
+      "Apple___Cedar_apple_rust/image (600).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (601).JPG",
+      "Apple___Cedar_apple_rust/image (602).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (607).JPG",
+      "Apple___Cedar_apple_rust/image (609).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (608).JPG",
+      "Apple___Cedar_apple_rust/image (610).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (616).JPG",
+      "Apple___Cedar_apple_rust/image (618).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (621).JPG",
+      "Apple___Cedar_apple_rust/image (622).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (624).JPG",
+      "Apple___Cedar_apple_rust/image (625).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (627).JPG",
+      "Apple___Cedar_apple_rust/image (628).JPG",
+      "Apple___Cedar_apple_rust/image (629).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (635).JPG",
+      "Apple___Cedar_apple_rust/image (637).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (640).JPG",
+      "Apple___Cedar_apple_rust/image (643).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (641).JPG",
+      "Apple___Cedar_apple_rust/image (642).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (644).JPG",
+      "Apple___Cedar_apple_rust/image (645).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (648).JPG",
+      "Apple___Cedar_apple_rust/image (649).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (656).JPG",
+      "Apple___Cedar_apple_rust/image (657).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (666).JPG",
+      "Apple___Cedar_apple_rust/image (667).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (668).JPG",
+      "Apple___Cedar_apple_rust/image (669).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (670).JPG",
+      "Apple___Cedar_apple_rust/image (671).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (678).JPG",
+      "Apple___Cedar_apple_rust/image (679).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (680).JPG",
+      "Apple___Cedar_apple_rust/image (681).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (683).JPG",
+      "Apple___Cedar_apple_rust/image (686).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (690).JPG",
+      "Apple___Cedar_apple_rust/image (691).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (698).JPG",
+      "Apple___Cedar_apple_rust/image (699).JPG",
+      "Apple___Cedar_apple_rust/image (704).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (701).JPG",
+      "Apple___Cedar_apple_rust/image (702).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (706).JPG",
+      "Apple___Cedar_apple_rust/image (707).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (712).JPG",
+      "Apple___Cedar_apple_rust/image (715).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (718).JPG",
+      "Apple___Cedar_apple_rust/image (719).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (720).JPG",
+      "Apple___Cedar_apple_rust/image (723).JPG",
+      "Apple___Cedar_apple_rust/image (724).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (721).JPG",
+      "Apple___Cedar_apple_rust/image (722).JPG",
+      "Apple___Cedar_apple_rust/image (928).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (725).JPG",
+      "Apple___Cedar_apple_rust/image (727).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (726).JPG",
+      "Apple___Cedar_apple_rust/image (729).JPG",
+      "Apple___Cedar_apple_rust/image (730).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (736).JPG",
+      "Apple___Cedar_apple_rust/image (738).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (748).JPG",
+      "Apple___Cedar_apple_rust/image (937).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (753).JPG",
+      "Apple___Cedar_apple_rust/image (754).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (755).JPG",
+      "Apple___Cedar_apple_rust/image (757).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (760).JPG",
+      "Apple___Cedar_apple_rust/image (762).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (768).JPG",
+      "Apple___Cedar_apple_rust/image (769).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (771).JPG",
+      "Apple___Cedar_apple_rust/image (945).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (778).JPG",
+      "Apple___Cedar_apple_rust/image (779).JPG",
+      "Apple___Cedar_apple_rust/image (780).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (782).JPG",
+      "Apple___Cedar_apple_rust/image (783).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (785).JPG",
+      "Apple___Cedar_apple_rust/image (788).JPG",
+      "Apple___Cedar_apple_rust/image (789).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (786).JPG",
+      "Apple___Cedar_apple_rust/image (787).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (796).JPG",
+      "Apple___Cedar_apple_rust/image (954).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (800).JPG",
+      "Apple___Cedar_apple_rust/image (801).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (802).JPG",
+      "Apple___Cedar_apple_rust/image (803).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (805).JPG",
+      "Apple___Cedar_apple_rust/image (806).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (814).JPG",
+      "Apple___Cedar_apple_rust/image (961).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (815).JPG",
+      "Apple___Cedar_apple_rust/image (816).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (817).JPG",
+      "Apple___Cedar_apple_rust/image (820).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (824).JPG",
+      "Apple___Cedar_apple_rust/image (827).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (825).JPG",
+      "Apple___Cedar_apple_rust/image (826).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (828).JPG",
+      "Apple___Cedar_apple_rust/image (829).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (831).JPG",
+      "Apple___Cedar_apple_rust/image (836).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (832).JPG",
+      "Apple___Cedar_apple_rust/image (835).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (837).JPG",
+      "Apple___Cedar_apple_rust/image (840).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (838).JPG",
+      "Apple___Cedar_apple_rust/image (841).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (843).JPG",
+      "Apple___Cedar_apple_rust/image (845).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (847).JPG",
+      "Apple___Cedar_apple_rust/image (971).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (851).JPG",
+      "Apple___Cedar_apple_rust/image (854).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (855).JPG",
+      "Apple___Cedar_apple_rust/image (857).JPG",
+      "Apple___Cedar_apple_rust/image (858).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (864).JPG",
+      "Apple___Cedar_apple_rust/image (979).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (866).JPG",
+      "Apple___Cedar_apple_rust/image (868).JPG",
+      "Apple___Cedar_apple_rust/image (869).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (892).JPG",
+      "Apple___Cedar_apple_rust/image (893).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (901).JPG",
+      "Apple___Cedar_apple_rust/image (904).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (902).JPG",
+      "Apple___Cedar_apple_rust/image (905).JPG"
+    ],
+    [
+      "Apple___Cedar_apple_rust/image (907).JPG",
+      "Apple___Cedar_apple_rust/image (995).JPG"
+    ],
+    [
+      "Apple___healthy/image (1120).JPG",
+      "Apple___healthy/image (163).JPG"
+    ],
+    [
+      "Apple___healthy/image (1272).JPG",
+      "Apple___healthy/image (908).JPG"
+    ],
+    [
+      "Apple___healthy/image (1335).JPG",
+      "Apple___healthy/image (1447).JPG"
+    ],
+    [
+      "Apple___healthy/image (1552).JPG",
+      "Apple___healthy/image (1631).JPG"
+    ],
+    [
+      "Apple___healthy/image (375).JPG",
+      "Apple___healthy/image (846).JPG"
+    ],
+    [
+      "Apple___healthy/image (408).JPG",
+      "Apple___healthy/image (904).JPG"
+    ],
+    [
+      "Apple___healthy/image (54).JPG",
+      "Apple___healthy/image (834).JPG"
+    ],
+    [
+      "Background_without_leaves/image (40).jpg",
+      "Background_without_leaves/image (60).jpg",
+      "Background_without_leaves/image (851).jpg"
+    ],
+    [
+      "Tomato___Late_blight/image (109).JPG",
+      "Tomato___Late_blight/image (54).JPG"
+    ],
+    [
+      "Tomato___Late_blight/image (1188).jpg",
+      "Tomato___Late_blight/image (1485).jpg"
+    ],
+    [
+      "Tomato___Late_blight/image (1400).jpg",
+      "Tomato___Late_blight/image (590).jpg"
+    ],
+    [
+      "Tomato___Late_blight/image (1578).JPG",
+      "Tomato___Late_blight/image (1627).JPG"
+    ],
+    [
+      "Tomato___Late_blight/image (1598).jpg",
+      "Tomato___Late_blight/image (882).jpg"
+    ],
+    [
+      "Tomato___Late_blight/image (1704).JPG",
+      "Tomato___Late_blight/image (275).JPG"
+    ],
+    [
+      "Tomato___Late_blight/image (1748).JPG",
+      "Tomato___Late_blight/image (971).JPG"
+    ],
+    [
+      "Tomato___Late_blight/image (182).jpg",
+      "Tomato___Late_blight/image (264).jpg"
+    ],
+    [
+      "Tomato___healthy/image (1027).JPG",
+      "Tomato___healthy/image (682).JPG"
+    ],
+    [
+      "Tomato___healthy/image (1305).JPG",
+      "Tomato___healthy/image (55).JPG"
+    ],
+    [
+      "Tomato___healthy/image (1311).JPG",
+      "Tomato___healthy/image (984).JPG"
+    ],
+    [
+      "Tomato___healthy/image (1457).JPG",
+      "Tomato___healthy/image (477).JPG"
+    ],
+    [
+      "Tomato___healthy/image (474).JPG",
+      "Tomato___healthy/image (553).JPG"
+    ],
+    [
+      "Tomato___healthy/image (943).JPG",
+      "Tomato___healthy/image (992).JPG"
+    ]
+  ],
+  "exact_duplicate_file_count": 402,
+  "hashing_performed": true,
+  "validation_scope": "all files"
+}

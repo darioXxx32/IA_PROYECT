@@ -1,0 +1,41 @@
+[
+  {
+    "status": "ready",
+    "farm_id": "farm-1",
+    "farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "local_train_samples": 290,
+    "role": "farm_and_round_robin_aggregator"
+  },
+  {
+    "status": "ready",
+    "farm_id": "farm-2",
+    "farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "local_train_samples": 323,
+    "role": "farm_and_round_robin_aggregator"
+  },
+  {
+    "status": "ready",
+    "farm_id": "farm-3",
+    "farms": [
+      "farm-1",
+      "farm-2",
+      "farm-3"
+    ],
+    "partition": "dirichlet_alpha_0.5",
+    "architecture": "leaf_cnn",
+    "local_train_samples": 362,
+    "role": "farm_and_round_robin_aggregator"
+  }
+]

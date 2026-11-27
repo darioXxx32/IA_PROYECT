@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <title>Farm FL · Experiment Monitor</title>
+  <link rel="stylesheet" href="/styles.css?v=round-metrics">
+  <script defer src="/app.js?v=live-overview"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Farm FL, overview">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M39 8C23 8 11 15 9 28c-1 7 4 12 11 12 13 0 19-15 19-32Z"/><path class="leaf-vein" d="M11 39c7-11 15-17 26-27"/></svg></span>
+        <span><strong>farm<span>fl</span></strong><small>RESEARCH MONITOR</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span><span>Overview</span></button>
+        <button class="nav-item" data-page="farms"><span class="nav-icon">♧</span><span>Farms</span><span class="nav-count" id="nav-farm-count">3</span></button>
+        <button class="nav-item" data-page="training"><span class="nav-icon">⌁</span><span>Training</span></button>
+        <button class="nav-item" data-page="models"><span class="nav-icon">⎔</span><span>Models</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <a class="nav-item" href="/experiments.html"><span class="nav-icon">▦</span><span>Experiments</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-card"><span class="source-icon">⌂</span><div><strong>Local mode</strong><small>Saved artifacts</small></div><span class="source-dot"></span></div>
+        <div class="sidebar-foot">PLANT DISEASE · FL STUDY<br><span>FedAvg / FedProx</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title"><span class="eyebrow" id="page-eyebrow">OVERVIEW</span><h1 id="page-title">Federated Learning Monitor</h1></div>
+        <div class="topbar-actions">
+          <div class="connection-pill"><span class="connection-dot"></span><span id="connection-label">Local status and results</span></div>
+          <label class="run-select-wrap"><span>EXPERIMENT</span><select id="run-select" aria-label="Select experiment"></select></label>
+          <button class="icon-button" id="refresh-button" title="Refresh results" aria-label="Refresh results">↻</button>
+        </div>
+      </header>
+
+      <section class="notice-bar"><span class="notice-icon">i</span><span id="source-notice">Metrics come from saved experiment results. Live status comes from locally recorded process heartbeats.</span><button id="download-button" class="text-button">Download JSON ↗</button></section>
+
+      <section class="panel live-panel" id="live-panel" aria-live="polite" aria-label="Live run status">
+        <div class="panel-heading live-heading"><div><p class="section-kicker">PROCESSES AND ROUNDS</p><h3>Live status</h3></div><span class="live-pill" id="live-pill"><i></i><span>Checking farms…</span></span></div>
+        <div class="live-summary"><div><span>Coordinator</span><strong id="live-coordinator">Waiting for status</strong></div><div><span id="live-round-label">Current round</span><strong id="live-round">—</strong></div><div><span id="live-quorum-label">Current quorum</span><strong id="live-quorum">—</strong></div><div><span>Event</span><strong id="live-event">Start the farm workers, then the coordinator.</strong></div></div>
+        <div class="live-workers" id="live-workers"></div>
+        <p class="live-footnote" id="live-updated">A green dot means the process sent a recent heartbeat. The phase shows its latest recorded event.</p>
+      </section>
+
+      <section class="panel live-metrics-panel" aria-labelledby="live-metrics-title">
+        <div class="panel-heading"><div><h3 id="live-metrics-title">RabbitMQ training by round</h3><p class="subtle" id="live-metrics-context">Start a coordinator to collect round metrics.</p></div></div>
+        <div class="live-metrics-grid">
+          <article><h4>Global validation accuracy</h4><div id="round-global-accuracy"></div></article>
+          <article><h4>Global validation loss</h4><div id="round-global-loss"></div></article>
+          <article><h4>Farm training accuracy</h4><div id="round-farm-accuracy"></div></article>
+          <article><h4>Round duration</h4><div id="round-duration"></div></article>
+        </div>
+      </section>
+
+      <div id="loading" class="loading-state"><span class="spinner"></span><span>Loading saved experiments…</span></div>
+      <div id="error-state" class="empty-state hidden"><div class="empty-icon">!</div><h2>Could not load results</h2><p id="error-message">Check that the local server is running.</p><button class="button-primary" id="retry-button">Retry</button></div>
+      <div id="no-runs" class="empty-state hidden"><h2>No saved runs yet</h2><p>The live panel shows the coordinator and farm workers. Completed runs will appear in the experiment selector.</p></div>
+
+      <div id="page-overview" class="page-content hidden">
+        <section class="welcome-row"><div><p class="section-kicker">EXPERIMENT TRACKING</p><h2 id="run-heading">Federated learning results</h2><p class="subtle" id="run-subheading">Summary of the selected run.</p></div><div class="run-badge"><span class="badge-dot"></span><span id="run-type-label">SAVED RUN</span></div></section>
+        <section class="kpi-grid" id="kpi-grid" aria-label="Key metrics"></section>
+        <section class="panel external-validation-panel" id="external-validation-panel" aria-label="External PlantDoc evaluation">
+          <div class="panel-heading"><div><p class="section-kicker">EXTERNAL GENERALIZATION</p><h3>PlantDoc · images in uncontrolled settings</h3></div><span class="saved-label"><span></span>EXTERNAL BENCHMARK</span></div>
+          <div id="external-validation-content"></div>
+        </section>
+
+        <div class="dashboard-grid overview-grid" id="overview-grid">
+          <section class="panel farms-panel" id="farm-overview-panel"><div class="panel-heading"><div><p class="section-kicker">PARTICIPATING NODES</p><h3>Farm status</h3></div><button class="link-button" data-goto="farms">View farms <span>→</span></button></div><div class="farm-card-grid" id="overview-farms"></div></section>
+          <section class="panel events-panel" id="events-panel"><div class="panel-heading"><div><p class="section-kicker" id="events-kicker">SAVED ACTIVITY</p><h3 id="events-title">Worker events</h3></div><span class="saved-label"><span></span><b id="events-mode">ARCHIVE</b></span></div><div id="event-list" class="event-list"></div><p class="panel-footnote" id="events-footnote">These logs record events from the saved run.</p></section>
+          <section class="panel chart-panel" id="chart-panel"><div class="panel-heading"><div><p class="section-kicker">ROUND PROGRESS</p><h3 id="chart-title">Training metrics</h3></div><div id="chart-legend" class="chart-legend"></div></div><div id="training-chart" class="chart-wrap"></div><div id="chart-caption" class="chart-caption"></div></section>
+          <section class="panel model-panel" id="model-panel"><div class="panel-heading"><div><p class="section-kicker">ARTIFACTS</p><h3>Global model</h3></div><span class="model-icon">⎔</span></div><div id="model-summary" class="model-summary"></div><button class="button-secondary full-width" data-goto="models">View models and checkpoints <span>→</span></button></section>
+          <section class="panel distribution-panel" id="class-distribution-panel"><div class="panel-heading"><div><p class="section-kicker">TRAINING DATA</p><h3>Class distribution</h3></div></div><div id="class-distribution" class="distribution-content"></div></section>
+          <section class="panel comparison-panel" id="method-comparison-panel"><div class="panel-heading"><div><p class="section-kicker">SAVED EVALUATION</p><h3>Method comparison</h3></div><span class="micro-label">TEST SET</span></div><div class="table-scroll"><table><thead><tr><th>Method</th><th>Accuracy</th><th>Macro-F1</th><th>Samples</th><th>SΔacc</th></tr></thead><tbody id="model-table"></tbody></table></div></section>
+        </div>
+        <section class="panel wide-panel hidden" id="architecture-diagnostics">
+          <div class="panel-heading"><div><p class="section-kicker">EXPERIMENT DIAGNOSTICS</p><h3 id="diagnostics-heading">Stability and farm metrics</h3></div><span class="micro-label" id="diagnostics-seed-count"></span></div>
+          <p class="chart-caption" id="diagnostics-definition"></p>
+          <div class="table-scroll"><table><thead id="farm-diagnostics-head"></thead><tbody id="farm-diagnostics-table"></tbody></table></div>
+          <details class="diagnostics-details"><summary>View per-class recall (39 classes)</summary><div class="table-scroll"><table><thead id="class-diagnostics-head"></thead><tbody id="class-diagnostics-table"></tbody></table></div></details>
+          <p class="panel-footnote" id="diagnostics-footnote">Farm metrics use subsets of the shared test set based on simulated partition proportions.</p>
+        </section>
+      </div>
+
+      <div id="page-farms" class="page-content hidden">
+        <section class="welcome-row"><div><p class="section-kicker">LOCAL DATA BY PARTICIPANT</p><h2>Farms and partitions</h2><p class="subtle">Each worker trains on the samples assigned to its farm.</p></div></section>
+        <div id="farm-detail-grid" class="farm-detail-grid"></div>
+        <section class="panel wide-panel"><div class="panel-heading"><div><p class="section-kicker">COVERAGE</p><h3>Local samples per class</h3></div><span class="micro-label" id="farm-class-caption"></span></div><div id="farm-heatmap" class="heatmap-wrap"></div></section>
+      </div>
+
+      <div id="page-training" class="page-content hidden">
+        <section class="welcome-row"><div><p class="section-kicker">RECORDED METRICS</p><h2>Training by round</h2><p class="subtle" id="training-description">Curves from the saved JSON and logs for this run.</p></div></section>
+        <section class="panel wide-panel"><div class="panel-heading"><div><p class="section-kicker">TRAINING CURVE</p><h3 id="training-page-chart-title">Recorded progress</h3></div><div id="training-page-legend" class="chart-legend"></div></div><div id="training-page-chart" class="chart-wrap chart-large"></div><div id="training-page-caption" class="chart-caption"></div></section>
+        <section class="panel wide-panel"><div class="panel-heading"><div><p class="section-kicker">ROUND HISTORY</p><h3>Coordination details</h3></div></div><div class="table-scroll"><table><thead><tr><th>Round</th><th>Aggregator</th><th>Participants</th><th>Samples</th><th>Status</th><th>Local duration</th><th>Payload</th></tr></thead><tbody id="round-table"></tbody></table></div></section>
+      </div>
+
+      <div id="page-models" class="page-content hidden">
+        <section class="welcome-row"><div><p class="section-kicker">MODEL STATES AND EVALUATION</p><h2>Global models</h2><p class="subtle">Metrics and checkpoints in the results folder.</p></div></section>
+        <div class="model-card-grid" id="model-card-grid"></div>
+        <section class="panel wide-panel"><div class="panel-heading"><div><p class="section-kicker">SAVED VERSIONS</p><h3>Checkpoint inventory</h3></div><span class="micro-label" id="checkpoint-count"></span></div><div id="checkpoint-summary" class="checkpoint-grid"></div></section>
+      </div>
+
+      <div id="page-settings" class="page-content hidden">
+        <section class="welcome-row"><div><p class="section-kicker">DASHBOARD SCOPE</p><h2>Settings and data provenance</h2><p class="subtle">Parameters from the selected run's configuration file.</p></div></section>
+        <section class="settings-layout"><div class="panel settings-panel"><div class="panel-heading"><div><p class="section-kicker">EXPERIMENT CONFIGURATION</p><h3>Recorded parameters</h3></div></div><div id="config-grid" class="config-grid"></div></div><div class="panel limits-panel"><p class="section-kicker">INTERPRETING THE DASHBOARD</p><h3>What the dashboard shows</h3><ul><li>The dashboard reads saved experiment results and locally recorded process heartbeats.</li><li>The RabbitMQ validation used separate worker processes on one computer.</li><li>The proposal's mockup uses illustrative values. The dashboard reads experiment records.</li><li>The dashboard provides read-only access.</li></ul><div class="data-source-box"><span class="source-icon">⌂</span><div><strong>Current source</strong><small id="source-path"></small></div></div></div></section>
+      </div>
+
+      <footer class="page-footer"><span>FEDERATED CROP-DISEASE STUDY</span><span id="footer-generated">Local data · read-only</span></footer>
+    </main>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+test_leader_selection_rejects_invalid_roster_or_round (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_leader_selection_rejects_invalid_roster_or_round) ... ok
+test_round_command_requires_the_selected_node_and_next_version (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_round_command_requires_the_selected_node_and_next_version) ... ok
+test_round_robin_leader_is_deterministic_and_wraps (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_round_robin_leader_is_deterministic_and_wraps) ... ok
+test_version_commit_is_sequential_and_identical_replay_is_idempotent (federated.tests.test_rotating_protocol.RotatingProtocolTests.test_version_commit_is_sequential_and_identical_replay_is_idempotent) ... ok
+test_aggregate_commit_events_and_model_routes (federated.tests.test_rotating_node.RotatingNodeEndpointTests.test_aggregate_commit_events_and_model_routes) ... ok
+test_fit_endpoint_remains_available_on_rotating_node (federated.tests.test_rotating_node.RotatingNodeEndpointTests.test_fit_endpoint_remains_available_on_rotating_node) ... ok
+test_health_includes_roster_and_farm_role (federated.tests.test_rotating_node.RotatingNodeEndpointTests.test_health_includes_roster_and_farm_role) ... ok
+test_compares_matched_runs_and_reports_identical_model_state (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_compares_matched_runs_and_reports_identical_model_state) ... ok
+test_rejects_incomparable_seeds_and_partition (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_rejects_incomparable_seeds_and_partition) ... ok
+test_rejects_wrong_leader_sequence_or_missing_participant (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_rejects_wrong_leader_sequence_or_missing_participant) ... ok
+test_reports_model_difference_without_mislabeling_the_runs (federated.tests.test_architecture_comparison.ArchitectureComparisonTests.test_reports_model_difference_without_mislabeling_the_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.587s
+
+OK

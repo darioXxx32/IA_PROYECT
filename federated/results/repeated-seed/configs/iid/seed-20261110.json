@@ -1,0 +1,41 @@
+{
+  "seed": 20261110,
+  "split_seed": 20261107,
+  "partition_seed": 20261110,
+  "dataset": "dataset",
+  "output_dir": "federated\\results\\repeated-seed\\iid\\seed-20261110",
+  "image_size": 48,
+  "batch_size": 64,
+  "num_clients": 3,
+  "validation_fraction": 0.1,
+  "test_fraction": 0.1,
+  "max_train_per_class": 60,
+  "max_validation_per_class": 20,
+  "max_test_per_class": 20,
+  "rounds": 20,
+  "local_epochs": 1,
+  "learning_rate": 0.001,
+  "fedprox_mu": 0.01,
+  "dirichlet_alpha": 0.5,
+  "num_workers": 0,
+  "device": "cpu",
+  "torch_threads": 2,
+  "optimizer": "Adam",
+  "architecture": "leaf_cnn",
+  "farm_architectures": {
+    "farm-1": "leaf_cnn",
+    "farm-2": "leaf_cnn",
+    "farm-3": "leaf_cnn"
+  },
+  "resume_local_optimizers": true,
+  "models": [
+    "fedavg",
+    "fedprox"
+  ],
+  "fedprox_mu_values": [
+    0.01
+  ],
+  "partition": "iid",
+  "duplicate_groups_file": "federated/results/dataset_audit_full.json",
+  "run_id": "iid-seed-20261110"
+}

@@ -1,0 +1,15 @@
+results/**/checkpoints/
+results/**/*.pt
+results/**/*.ckpt
+results/**/*.log
+!results/evidence/**
+results/live/
+results/live-dropout/
+
+# LaTeX build intermediates; keep source and distributable PDFs.
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc

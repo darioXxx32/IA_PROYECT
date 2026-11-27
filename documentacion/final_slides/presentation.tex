@@ -1,0 +1,354 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,graphicx,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{123038}
+\definecolor{teal}{HTML}{006F64}
+\definecolor{mist}{HTML}{EDF5F3}
+\definecolor{slate}{HTML}{435E66}
+\definecolor{amber}{HTML}{A65516}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=mist}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{block title}{fg=white,bg=teal}
+\setbeamercolor{block body}{fg=ink,bg=mist}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hspace{1em}\color{slate}\scriptsize Yachay Tech University \hfill \insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{0.65em}}
+\newcommand{\captionline}[1]{\par\medskip{\footnotesize\color{slate}#1}}
+\newcommand{\repo}{\href{https://github.com/darioXxx32/IA_PROYECT}{GitHub repository}}
+\tikzset{box/.style={draw=teal,fill=mist,rounded corners=2pt,align=center,inner sep=6pt},flow/.style={-{Latex[length=2mm]},thick,draw=teal}}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\column{.69\textwidth}
+{\small\color{teal}\bfseries FINAL RESEARCH PRESENTATION}\par\medskip
+{\huge\bfseries Federated Crop Disease\\ Classification}\par\medskip
+{\large Comparing pooled training, fixed coordination,\\ and a rotating farm aggregator}\par\bigskip
+Dario Pomasqui\\
+{\small School of Mathematical and Computational Sciences\\Yachay Tech University}\par\medskip
+{\small\color{teal}\repo}
+\column{.27\textwidth}
+\includegraphics[width=\linewidth]{assets/tomato-early-blight.jpg}
+\captionline{Tomato early blight sample}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Can farms train together when their data differ?}
+\begin{block}{Research question}
+How do model quality and round behavior change when simulated farms train on different label distributions and use fixed or rotating coordination?
+\end{block}
+\medskip
+Farms may see different crops and diseases. Each worker fits its local examples, so the updates can differ even when workers start from the same model.
+\medskip
+\begin{itemize}
+\item FedAvg and FedProx provide established learning baselines.
+\item A pooled CNN provides a reference using all training images centrally.
+\item My contribution is to test the learning and coordination choices separately, including what happens when a worker fails to report.
+\end{itemize}
+\captionline{McMahan et al. (2017), Li et al. (2020), Heged\H{u}s et al. (2021).}
+\end{frame}
+
+\begin{frame}{One dataset, three simulated farms}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+{\Large\bfseries 39 labels}\par\medskip
+The local PlantVillage-style collection contains 61,486 readable images. The experiments use capped subsets.
+\medskip
+\begin{itemize}
+\item Keep exact duplicates within one split.
+\item Partition the training split only.
+\item Evaluate on a common held-out test split.
+\end{itemize}
+\column{.51\textwidth}
+\small
+\begin{tabular}{@{}lp{.57\linewidth}@{}}
+\toprule
+Partition & What varies \\
+\midrule
+IID & Similar label proportions \\
+Dirichlet $\alpha=1.0$ & Moderate label skew \\
+Dirichlet $\alpha=0.5$ & Stronger label skew \\
+Dominant farm & One farm receives most of each label \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\captionline{The main model matrices use 780 test images and three seeds per completed condition.}
+\end{frame}
+
+\begin{frame}{A round exchanges weights through RabbitMQ}
+\centering
+\begin{tikzpicture}[font=\small]
+\node[box] (c) at (0,0) {Coordinator\\selects and combines updates};
+\node[box] (q) at (5.2,0) {RabbitMQ\\routes messages};
+\node[box] (a) at (9.4,1.45) {Farm 1\\local images + CNN};
+\node[box] (b) at (9.4,0) {Farm 2\\local images + CNN};
+\node[box] (d) at (9.4,-1.45) {Farm 3\\local images + CNN};
+\draw[flow] ([yshift=2mm]c.east)--node[above]{FitIns}([yshift=2mm]q.west);
+\draw[flow] ([yshift=-2mm]q.west)--node[below]{FitRes}([yshift=-2mm]c.east);
+\foreach \farm in {a,b,d}{\draw[<->,thick,draw=teal] (q.east)--(\farm.west);}
+\end{tikzpicture}
+\captionline{FitIns carries the current model and round ID. FitRes returns updated tensors and a sample count. Photos stay in the assigned farm partition.}
+\end{frame}
+
+\begin{frame}{The HTTP experiment changes who commits each round}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\begin{block}{Fixed coordinator}
+The same process sends the global model, waits for the three replies, then commits the weighted mean.
+\end{block}
+\column{.49\textwidth}
+\begin{block}{Rotating aggregator}
+Farm 1, Farm 2, Farm 3, then Farm 1 lead consecutive rounds. Each leader gathers updates, distributes the new version and hands off the next round.
+\end{block}
+\end{columns}
+\bigskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Held constant & Same CNN, seeds, farm partitions, optimizer and weighted mean \\
+Checked & Exact final tensor equality and last committed model version \\
+Execution & Three farm processes on one Windows workstation via localhost \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Local optimization and aggregation are separate choices}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\begin{block}{What does each farm optimize?}
+\textbf{FedAvg baseline} trains on local cross-entropy.\\[.4em]
+\textbf{FedProx} adds $\frac{\mu}{2}\|w-w^{(t)}\|^2$, which penalizes movement away from the downloaded model. The main comparison uses $\mu=0.01$.
+\end{block}
+\column{.49\textwidth}
+\begin{block}{How are the replies combined?}
+\textbf{Sample weighted} gives larger training partitions greater influence.\\[.4em]
+\textbf{Equal client} gives each accepted farm the same influence.
+\end{block}
+\end{columns}
+\captionline{The FedAvg/FedProx comparison holds the sample weighting rule fixed. The weighting comparison holds local training fixed.}
+\end{frame}
+
+\begin{frame}{Four matched comparisons answer different questions}
+\small
+\begin{tabular}{@{}p{.34\linewidth}p{.31\linewidth}p{.27\linewidth}@{}}
+\toprule
+Comparison & Completed evaluation & Primary measures \\
+\midrule
+Pooled CNN / FedAvg / FedProx & 60 and 100 train images per class, four partitions, three seeds each & Accuracy, macro-F1 \\
+Larger training budget & 150 per class, $\alpha=0.5$, three seeds & Accuracy, macro-F1 \\
+Sample vs.\ equal weighting & 12 matched pairs, four partitions & Accuracy, macro-F1 \\
+Fixed vs.\ rotating HTTP & Nine matched pairs, four rounds each, plus one paired dropout & Model equality, time, payload, committed version \\
+\bottomrule
+\end{tabular}
+\captionline{The four-round systems comparison uses a separate cap of 25 training images per class. PlantDoc is a separate transfer check using existing test images.}
+\end{frame}
+
+\begin{frame}{Label skew reduced federated accuracy in the 100-image matrix}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=4.65cm,ybar,bar width=10pt,ymin=0,ymax=55,
+ ylabel={Test accuracy (\%)},symbolic x coords={IID,Moderate,Stronger,Dominant},
+ xtick=data,xticklabels={IID,$\alpha=1.0$,$\alpha=0.5$,Dominant farm},
+ legend style={at={(.5,1.04)},anchor=south,legend columns=3,draw=none,font=\scriptsize},
+ tick label style={font=\small},ymajorgrids,grid style={gray!20},enlarge x limits=.19]
+\addplot[fill=slate,draw=slate] coordinates {(IID,47.52) (Moderate,47.52) (Stronger,47.52) (Dominant,47.52)};
+\addplot[fill=teal,draw=teal] coordinates {(IID,29.23) (Moderate,12.74) (Stronger,11.75) (Dominant,8.89)};
+\addplot[fill=amber,draw=amber] coordinates {(IID,28.42) (Moderate,10.81) (Stronger,8.55) (Dominant,9.66)};
+\legend{Pooled CNN,FedAvg,FedProx}
+\end{axis}
+\end{tikzpicture}
+\captionline{Three-seed means on the same 780-image holdout. The pooled model uses the same data regardless of how the farms are partitioned.}
+\end{frame}
+
+\begin{frame}{At 150 images per class, the pooled baseline leads}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Method & Accuracy (mean $\pm$ SD) & Macro-F1 (mean $\pm$ SD) \\
+\midrule
+Pooled CNN & $51.54 \pm 2.20\%$ & $0.4955 \pm 0.0257$ \\
+FedAvg & $14.91 \pm 3.23\%$ & $0.0912 \pm 0.0307$ \\
+FedProx & $15.85 \pm 4.08\%$ & $0.1021 \pm 0.0415$ \\
+\bottomrule
+\end{tabular}
+\bigskip
+\begin{block}{How large was the FedProx effect?}
+Its accuracy changed by $+2.05$, $-0.51$, and $+1.28$ percentage points across the three paired seeds. That spread limits the strength of the ranking.
+\end{block}
+\captionline{Dirichlet $\alpha=0.5$ only. Twenty rounds or pooled epochs. SD describes variation across three seeds on one holdout.}
+\end{frame}
+
+\begin{frame}{Equal client weighting had no consistent advantage}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Partition & Weighted & Equal client & Difference (pp) \\
+\midrule
+IID & 20.60\% & 20.60\% & 0.00 \\
+Dirichlet $\alpha=1.0$ & 8.85\% & 8.42\% & $-0.43$ \\
+Dirichlet $\alpha=0.5$ & 5.77\% & 6.54\% & $+0.77$ \\
+Dominant farm & 5.00\% & 5.60\% & $+0.60$ \\
+\bottomrule
+\end{tabular}
+\captionline{Mean test accuracy across three paired seeds at 60 train images per class. Under IID the three farms have the same sample count, so both rules assign the same weights.}
+\end{frame}
+
+\begin{frame}{Fixed and rotating HTTP produced identical final weights}
+\begin{columns}[T,onlytextwidth]
+\column{.42\textwidth}
+{\Huge\color{teal}\bfseries 9 of 9}\par\smallskip
+matched pairs ended with exactly the same tensors.\par\medskip
+When Farm 3 returned HTTP 503 in round 2, both paths aborted the round and kept version 1.
+\column{.54\textwidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Partition & Fixed & Rotating \\
+\midrule
+IID & 23.60 s & 26.35 s \\
+Dirichlet $\alpha=1.0$ & 24.46 s & 26.38 s \\
+Dirichlet $\alpha=0.5$ & 24.42 s & 26.69 s \\
+\bottomrule
+\end{tabular}
+\captionline{Mean elapsed time over the three seeds for each four-round run. The rotating path includes its own orchestration and handoff.}
+\end{columns}
+\captionline{These timings describe localhost runs. The injected failure tests the commit barrier under one worker failure.}
+\end{frame}
+
+\begin{frame}{The coordinator ran on a Raspberry Pi over Wi-Fi}
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\small Raspberry Pi 4 ran RabbitMQ and the coordinator. Three Windows processes trained the local CNNs.
+\medskip
+
+\begin{tabular}{@{}lp{.56\linewidth}@{}}
+\toprule
+Case & Observed outcome \\
+\midrule
+Full quorum & 4 rounds committed with 3/3 farms \\
+Partial quorum & 4 rounds committed with 2/3 farms \\
+Missing farm & Both timeouts saved no model \\
+\bottomrule
+\end{tabular}
+\column{.51\textwidth}
+\includegraphics[width=\linewidth]{assets/dashboard-pi-lan.png}
+\captionline{Pi HDMI capture after a completed 3/3 run.}
+\end{columns}
+\vspace{.35em}
+\captionline{Two physical hosts on one residential LAN. The three farms were separate processes on the Windows host.}
+\end{frame}
+
+\begin{frame}{Ten local epochs reproduced the protocol checks}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Accuracy & Macro-F1 \\
+\midrule
+Pooled CNN & 9.23\% & 0.0508 \\
+FedAvg & 2.56\% & 0.0014 \\
+FedProx & 2.56\% & 0.0013 \\
+\bottomrule
+\end{tabular}
+\captionline{One seed and 195 test images. Two federated rounds of ten local epochs, with twenty pooled epochs.}
+\column{.51\textwidth}
+\begin{block}{Observed system behavior}
+\begin{itemize}
+\item Fixed and rotating HTTP still produced identical tensors.
+\item The injected dropout left version~1 intact.
+\item The Pi committed eight rounds. Neither timeout saved a model.
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The dashboard separates process status and run history}
+\begin{columns}[c,onlytextwidth]
+\column{.66\linewidth}
+\includegraphics[width=.98\linewidth]{assets/dashboard-final-en.png}
+\column{.31\linewidth}
+\small
+\textbf{Live status} uses RabbitMQ process heartbeats.\par\medskip
+\textbf{Run history} shows participants, metrics and saved model versions.\par\medskip
+\textbf{Photo app on Pi 4.} The latest 100 calls took 7.20 ms median and 8.11 ms p95.
+\end{columns}
+\captionline{Saved Wi-Fi run in the English dashboard. LeafLab timings exclude file reads, HTTP and browser rendering.}
+\end{frame}
+
+\begin{frame}{Where the classifier failed}
+\begin{columns}[T,onlytextwidth]
+\column{.35\textwidth}
+{\Huge\color{amber}\bfseries 4.10\%}\par\smallskip
+mean top-1 accuracy on the existing PlantDoc test set.
+\column{.61\textwidth}
+\begin{itemize}
+\item The three pooled checkpoints also averaged macro-F1 of 0.0272 on 236 external images across 27 mapped labels.
+\item The new twenty-epoch pooled checkpoint classified 2 of the same 236 images correctly.
+\item The transfer result limits the app to a research demonstration.
+\item The RabbitMQ test covered two hosts on one Wi-Fi LAN. Recovery and WAN performance remain unmeasured.
+\end{itemize}
+\end{columns}
+\captionline{PlantDoc was used only for external testing. This project uses existing datasets.}
+\end{frame}
+
+\begin{frame}{What the study establishes}
+\begin{enumerate}
+\item The pooled CNN scored higher on the tested image splits. The FedAvg/FedProx ranking depended on the setup.
+\item Rotating the aggregator preserved the weighted result in all nine matched comparisons. Both HTTP paths stopped when a required worker failed.
+\item External transfer was weak. The recommendation from these results is to treat LeafLab as a research prototype.
+\end{enumerate}
+\bigskip
+{\large\color{teal}\bfseries Questions}\par\medskip
+\repo
+\end{frame}
+
+\appendix
+\begin{frame}{Backup: synchronous peer ring}
+\begin{columns}[c,onlytextwidth]
+\column{.44\textwidth}
+\centering
+\begin{tikzpicture}
+\node[box] (one) at (0,2) {Farm 1};
+\node[box] (two) at (2,0) {Farm 2};
+\node[box] (three) at (-2,0) {Farm 3};
+\draw[flow] (one)--(two);
+\draw[flow] (two)--(three);
+\draw[flow] (three)--(one);
+\end{tikzpicture}
+\column{.52\textwidth}
+Each farm averages its trained state with its predecessor's state in a 50/50 mix. The one-process simulation logged 12 transfers in four rounds.
+\medskip
+
+Each farm keeps its own model. Mean farm-model test accuracy was 3.42\%. The payload figure estimates bytes in tensors held in memory.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: evidence and literature}
+\small
+\begin{itemize}
+\item McMahan et al., \href{https://proceedings.mlr.press/v54/mcmahan17a.html}{FedAvg}, AISTATS 2017.
+\item Li et al., \href{https://proceedings.mlsys.org/paper_files/paper/2020/hash/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html}{FedProx}, MLSys 2020.
+\item Heged\H{u}s et al., \href{https://doi.org/10.1016/j.jpdc.2020.10.006}{Gossip vs.\ federated learning}, JPDC 2021.
+\item Mohanty et al., \href{https://doi.org/10.3389/fpls.2016.01419}{Image-based plant disease detection}, Frontiers in Plant Science 2016.
+\item Singh et al., \href{https://doi.org/10.1145/3371158.3371196}{PlantDoc}, CoDS-COMAD 2020.
+\end{itemize}
+\medskip
+The paper and evidence catalog document the model comparisons, the injected failure, the PlantDoc label mapping, and the limits of each claim. \repo
+\end{frame}
+
+\begin{frame}{Backup: what was tested from the proposal}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.66\linewidth}@{}}
+\toprule
+Question & Evidence \\
+\midrule
+Recall and stability & The focused 150-image runs found zero recall in every seed for 12 labels with FedAvg and 9 with FedProx. Round-to-round variation had no consistent winner at 100 images per class. \\
+Proximal coefficient & The main matrix uses $\mu=0.01$. The four-value sweep is incomplete, so the study leaves the optimal coefficient open. \\
+Failure handling & The paired HTTP experiment injected failure in round 2. RabbitMQ tested quorum and timeouts on a two-host Wi-Fi network. \\
+\bottomrule
+\end{tabular}
+\captionline{Recall is measured on a controlled shared holdout. The Pi measurements characterize the tested device and LAN.}
+\end{frame}
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-11-26T22:51:18+00:00",
+  "event_at": "2026-11-26T22:51:18+00:00",
+  "pid": 24364,
+  "status": "complete",
+  "phase": "Results saved",
+  "artifact": "experiment-catalog\\training-2026-11-26_175037-87ece",
+  "mode": "manual_farms",
+  "parameters": "dirichlet_alpha_0.5 · 2 rounds · 10 epochs per round"
+}

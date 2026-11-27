@@ -1,0 +1,6 @@
+﻿Final static review: PASS
+- git diff --check completed successfully; Git emitted only a README line-ending advisory.
+- py_compile passed for all rotating-aggregator implementation and runner modules.
+- Matched comparison JSON validated: fixed and rotating runs; farm-1/farm-2/farm-3 leader sequence; exact final model equality.
+- Shared prepared-data directory contains only the data folder.
+- Three per-farm node event directories are present.

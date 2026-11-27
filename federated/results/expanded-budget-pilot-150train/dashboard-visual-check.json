@@ -1,0 +1,16 @@
+{
+  "selected": "150-image/class pilot · dirichlet_alpha_0.5 · seed 20261111",
+  "badge": "PILOTO · 150 IMÁGENES/CLASE · 1 SEMILLA",
+  "live_title": "Resumen histórico",
+  "live_summary": "CONTEXTO DEL EXPERIMENTO\n\nResumen histórico\nMatriz guardada\nCoordinador\nNo aplica · ejecuciones offline\nRondas por réplica\n20\nModelos comparados\n3 métodos\nEvento\nPiloto de una semilla · dirichlet_alpha_0.5\nCentralized pooled\nAccuracy 44.1% · macro-F1 0.4224\nFedAvg\nAccuracy 16.3% · macro-F1 0.1037\nFedProx μ=0.01\nAccuracy 10.3% · macro-F1 0.0573\n\nEstos son resultados de ejecuciones finalizadas. Esta pantalla no consulta procesos activos, RabbitMQ ni la conectividad de granjas.",
+  "model_table": "Centralized pooled\t44.1%\t0.4224\t780\t-\n\nFedAvg\t16.3%\t0.1037\t780\t-\n\nFedProx μ=0.01\t10.3%\t0.0573\t780\t-",
+  "diagnostics_hidden": true,
+  "visible_error": false,
+  "page_errors": [],
+  "screenshot": "federated/results/expanded-budget-pilot-150train/dashboard-preview.png",
+  "api_run_count": 105,
+  "optimizer_summaries": 8,
+  "architecture_summaries": 3,
+  "pilot_summaries": 1,
+  "api_status": "passed"
+}
