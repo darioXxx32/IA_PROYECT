@@ -104,7 +104,7 @@ FedAvg and FedProx may be included as **local training methods** within an archi
 - [x] Keep the dashboard read-only: saved training/architecture summaries and live process heartbeats are separate, and no run-control action is exposed.
 - [x] Expose the external PlantDoc results as a separate, clearly labeled benchmark panel in the dashboard API and interface.
 - [x] Update the report with the 150-image pilot, its metrics, protocol, artifacts, and single-seed limitation. The pilot is not presented as a replicated result.
-- [x] Compile the [final defense](../documentacion/final_slides/presentation.pdf) with the completed three-seed `alpha=0.5` comparison, the ten-local-epoch validation and the backup slides. The [classroom walkthrough](../documentacion/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md) gives the launch sequence.
+- [x] Compile the [final paper](../documentacion/informe_final/FINAL_RESULTS_REPORT.pdf) for the defense and prepare its [Overleaf source ZIP](../documentacion/informe_final/FINAL_RESULTS_REPORT_Overleaf.zip). The [classroom walkthrough](../documentacion/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md) gives the launch sequence.
 - [x] Implement a loopback-only farm-local photo inference research prototype using the predeclared first-seed pooled model; photo bytes are processed in memory and not stored. It explicitly warns against diagnosis/treatment use.
 - [x] Measure the local inference path on a Raspberry Pi 4 and document cross-dataset failure with PlantDoc. The scope covers an inference prototype and the existing test images.
 - [x] Add a project map and result catalog that distinguish current evidence, historical smoke runs, partial experiments, and future work.

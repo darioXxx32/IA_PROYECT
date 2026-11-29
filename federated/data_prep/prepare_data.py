@@ -61,11 +61,15 @@ def prepare(dataset_root: Path, output_dir: Path, seed: int, clients: int,
             split_seed: int | None = None,
             partition_seed: int | None = None,
             duplicate_groups: list[list[str]] | None = None,
-            extra_dirichlet_alphas: tuple[float, ...] = ()) -> dict:
+            extra_dirichlet_alphas: tuple[float, ...] = (),
+            deduplicate_exact: bool = False, shared_core_fraction: float = 0.0) -> dict:
     if clients < 2:
         raise ValueError("at least two clients are required")
     if validation_fraction <= 0 or test_fraction <= 0 or validation_fraction + test_fraction >= 1:
         raise ValueError("validation/test fractions must be positive and sum to less than one")
+    if not 0 <= shared_core_fraction < 1:
+        raise ValueError("shared_core_fraction must be in [0, 1)")
+    excluded_paths = {path for group in duplicate_groups or [] for path in sorted(group)[1:]} if deduplicate_exact else set()
     split_seed = seed if split_seed is None else split_seed
     partition_seed = seed if partition_seed is None else partition_seed
     py_rng = random.Random(split_seed)
@@ -76,7 +80,8 @@ def prepare(dataset_root: Path, output_dir: Path, seed: int, clients: int,
     candidate_splits: dict[str, list[dict]] = {name: [] for name in ("train", "validation", "test")}
     for label, class_name in enumerate(classes):
         paths = [p for p in (dataset_root / class_name).iterdir()
-                 if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES]
+                 if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES
+                 and p.relative_to(dataset_root).as_posix() not in excluded_paths]
         paths.sort()
         py_rng.shuffle(paths)
         n = len(paths)
@@ -133,6 +138,7 @@ def prepare(dataset_root: Path, output_dir: Path, seed: int, clients: int,
         for label in range(len(classes))
     }
     alphas = {dirichlet_partition_name(alpha): alpha for alpha in (1.0, 0.5, *extra_dirichlet_alphas)}
+    core_name = "shared_core_dirichlet_alpha_0.5"
     partition_names = tuple(dict.fromkeys((*PARTITION_NAMES, *alphas)))
     partitions = {name: [[] for _ in range(clients)] for name in partition_names}
     # Preserve the established partition streams and make custom alpha results independent of CLI order.
@@ -159,6 +165,33 @@ def prepare(dataset_root: Path, output_dir: Path, seed: int, clients: int,
     for name, groups in partitions.items():
         for group in groups:
             rngs[name].shuffle(group)
+    if shared_core_fraction:
+        # Mix the realized allocation of each class with a uniform share. This
+        # uses the same draws and label totals as the unmitigated reference.
+        source = partitions["dirichlet_alpha_0.5"]
+        alphas[core_name] = 0.5
+        rngs[core_name] = np.random.default_rng(partition_seed)
+        core_groups = [[] for _ in range(clients)]
+        label_by_index = [row["label"] for row in flat_train]
+        source_ids = [
+            {label: [index for index in group if label_by_index[index] == label]
+             for label in class_ids_by_label}
+            for group in source
+        ]
+        for label, indices in class_ids_by_label.items():
+            if not indices:
+                continue
+            label_ids = [index for client in source_ids for index in client[label]]
+            rngs[core_name].shuffle(label_ids)
+            raw = np.array([len(client[label]) for client in source_ids], dtype=float) / len(indices)
+            counts = _largest_remainder(len(indices), (1 - shared_core_fraction) * raw + shared_core_fraction / clients)
+            cursor = 0
+            for group, count in zip(core_groups, counts):
+                group.extend(label_ids[cursor:cursor + count])
+                cursor += count
+        for group in core_groups:
+            rngs[core_name].shuffle(group)
+        partitions[core_name] = core_groups
     output_dir.mkdir(parents=True, exist_ok=True)
     for split, rows in splits.items():
         (output_dir / f"{split}.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
@@ -194,6 +227,7 @@ def prepare(dataset_root: Path, output_dir: Path, seed: int, clients: int,
                         "split_seed": split_seed,
                         "partition_seed": partition_seed,
                         "alpha": alphas.get(name),
+                        **({"shared_core_fraction": shared_core_fraction} if name == core_name else {}),
                         "design": "class-owner receives 85%; each other client receives 7.5%"
                                   if name == "dominant_85_7.5" else name,
                         "clients": counts}, indent=2), encoding="utf-8")
@@ -206,8 +240,11 @@ def prepare(dataset_root: Path, output_dir: Path, seed: int, clients: int,
             "partition_counts": {name: [len(group) for group in groups]
                                  for name, groups in partitions.items()},
             "duplicate_groups_considered": len(duplicate_groups or []),
-            "duplicate_split_policy": ("Exact-hash duplicate groups remain within one split."
-                                       if duplicate_groups else "No exact-hash duplicate manifest supplied."),
+            "duplicate_split_policy": (
+                "Keep the lexicographically first path from each audited exact-hash group."
+                if deduplicate_exact else "Exact-hash duplicate groups remain within one split."
+                if duplicate_groups else "No exact-hash duplicate manifest supplied."),
+            **({"audited_duplicate_paths_excluded": len(excluded_paths)} if deduplicate_exact else {}),
             "split_manifest_directory": str(output_dir)}
 
 
@@ -233,7 +270,9 @@ def main() -> None:
                      config.get("max_test_per_class"),
                      config.get("split_seed"), config.get("partition_seed"),
                      duplicate_groups=duplicate_groups,
-                     extra_dirichlet_alphas=tuple(args.dirichlet_alpha))
+                     extra_dirichlet_alphas=tuple(args.dirichlet_alpha),
+                     deduplicate_exact=config.get("deduplicate_exact", False),
+                     shared_core_fraction=config.get("shared_core_fraction", 0.0))
     (output / "summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
 

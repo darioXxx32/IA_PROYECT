@@ -6,13 +6,13 @@ Revisión de entrega actualizada el **26 de noviembre de 2026**. Una casilla mar
 
 | Criterio | Puntos | Evidencia en la defensa |
 |---|---:|---|
-| Problema, motivación y contribución | 2 | Las diapositivas 2 y 16 plantean la pregunta de investigación y explican la contribución de comparar calidad del modelo y coordinación bajo condiciones controladas. |
-| Metodología y diseño | 2 | Las diapositivas 3–7 explican la división de datos, las topologías AMQP y HTTP, las reglas de agregación y las variables controladas. |
-| Experimentos y resultados | 2 | Las diapositivas 7–15 cubren referencias centralizadas, matrices federadas, reglas de ponderación, HTTP, RabbitMQ, PlantDoc y la validación de diez épocas. El anillo se muestra en el respaldo 17. |
-| Análisis y conclusiones | 2 | Las diapositivas 9, 11–13 y 15–16 interpretan diferencias por semilla, fallos, versiones confirmadas y límites de la transferencia externa. El respaldo 19 delimita el alcance frente a la propuesta. |
-| Comunicación y preguntas | 2 | La presentación tiene una secuencia principal de 16 diapositivas y tres de respaldo. El guion incluye preguntas con respuestas verificables y el arranque en PowerShell tiene una guía independiente. La claridad oral se evalúa durante la defensa. |
+| Problema, motivación y contribución | 2 | El abstract y la introducción plantean las preguntas y el aporte de comparar aprendizaje y coordinación bajo condiciones controladas. |
+| Metodología y diseño | 2 | Materials and Methods explica la división de datos, las topologías, las reglas de agregación y las variables controladas. |
+| Experimentos y resultados | 2 | Results cubre referencias centralizadas, matrices federadas, HTTP, RabbitMQ, jerarquía, anillo, PlantDoc y la validación de diez épocas. |
+| Análisis y conclusiones | 2 | Discussion y Conclusions interpretan diferencias por semilla, fallos, versiones confirmadas y límites de transferencia. |
+| Comunicación y preguntas | 2 | La exposición sigue el artículo. La guía bilingüe contiene preguntas de defensa, rutas de código y enlaces a la evidencia. |
 
-[Presentación final](final_slides/presentation.pdf) · [Guion y preguntas](final_slides/README.md) · [Informe MDPI](informe_final/FINAL_RESULTS_REPORT.pdf) · [Comandos de clase](guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
+[Informe MDPI](informe_final/FINAL_RESULTS_REPORT.pdf) · [ZIP para Overleaf](informe_final/FINAL_RESULTS_REPORT_Overleaf.zip) · [Guion y preguntas](guia_defensa_bilingue/guia_defensa_bilingue.pdf) · [Comandos de clase](guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
 
 ## Trazabilidad de la propuesta al artículo final
 

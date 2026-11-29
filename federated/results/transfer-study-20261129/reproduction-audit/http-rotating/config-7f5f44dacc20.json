@@ -1,0 +1,44 @@
+{
+  "seed": 20261118,
+  "split_seed": 20261107,
+  "partition_seed": 20261118,
+  "dataset": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\dataset",
+  "output_dir": "C:\\Users\\User\\Desktop\\8vo\\Sistemas-Distribuidos\\Proyect-Machine-Distributed\\federated\\results\\transfer-study-20261129\\reproduction-audit\\http-data",
+  "image_size": 48,
+  "batch_size": 64,
+  "num_clients": 3,
+  "validation_fraction": 0.1,
+  "test_fraction": 0.1,
+  "max_train_per_class": 12,
+  "max_validation_per_class": 5,
+  "max_test_per_class": 5,
+  "rounds": 2,
+  "local_epochs": 1,
+  "learning_rate": 0.001,
+  "fedprox_mu": 0.01,
+  "dirichlet_alpha": 0.5,
+  "num_workers": 0,
+  "device": "cpu",
+  "torch_threads": 1,
+  "optimizer": "Adam",
+  "architecture": "leaf_cnn",
+  "farm_architectures": {
+    "farm-1": "leaf_cnn",
+    "farm-2": "leaf_cnn",
+    "farm-3": "leaf_cnn"
+  },
+  "resume_local_optimizers": true,
+  "models": [
+    "fedavg"
+  ],
+  "partition": "dirichlet_alpha_0.5",
+  "duplicate_groups_file": "federated/results/dataset_audit_full.json",
+  "run_id": "7f5f44dacc20",
+  "algorithm": "fedprox",
+  "aggregation_rule": "sample_weighted",
+  "peer_urls": {
+    "farm-1": "http://127.0.0.1:40210",
+    "farm-2": "http://127.0.0.1:40211",
+    "farm-3": "http://127.0.0.1:40212"
+  }
+}

@@ -1,0 +1,57 @@
+% Generated from the audited training-improvement summary.
+\newcommand{\LearningAbstract}{With a longer LeafCNN recipe, FedAvg and FedProx reached 69.19\% and 70.19\% internally. With DINOv2, their mean PlantDoc accuracies were 32.06\% and 33.47\%, respectively.}
+\newcommand{\LeafExtensionTable}{
+\begin{table}[H]
+\caption{Internal test accuracy (\%) and macro-F1 for LeafCNN trained from scratch on the same data and seed. The final column gives the selected and completed step, in epochs for pooled training and rounds for federated training.}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Method & 20-step reference & Extended schedule & Selected / completed\\\midrule
+Pooled & 52.44 / 0.5141 & 84.54 / 0.8437 & 92 / 96\\
+FedAvg & 15.63 / 0.1146 & 69.19 / 0.6744 & 92 / 96\\
+FedProx & 13.22 / 0.0808 & 70.19 / 0.6877 & 92 / 96\\
+\bottomrule\end{tabular}
+\end{table}
+}
+\newcommand{\LeafExtensionCurve}{
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.03mm,y=.46mm]
+  \node[anchor=west,font=\scriptsize] at (1,109) {Validation accuracy (\%)};
+  \foreach \y in {0,20,...,100} {
+    \draw[black!15] (1,\y) -- (96,\y);
+    \node[anchor=east,font=\scriptsize] at (0,\y) {\y};
+  }
+  \foreach \x in {1,20,40,60,80,96}
+   \node[anchor=north,font=\scriptsize] at (\x,-1){\x};
+  \node[anchor=north,font=\scriptsize] at (48,-8) {Pooled epoch or federated round};
+  \draw[thick,black] plot coordinates {(1,18.790) (4,51.562) (8,58.814) (12,63.982) (16,69.471) (20,70.873) (24,70.433) (28,73.438) (32,76.923) (36,77.284) (40,78.205) (44,77.804) (48,80.769) (52,82.212) (56,80.929) (60,82.252) (64,83.213) (68,83.534) (72,84.375) (76,84.014) (80,84.776) (84,84.776) (88,85.056) (92,85.577) (96,84.776)};
+\draw[thick,black] (2,99) -- (8,99) node[right,font=\scriptsize,text=black] {Pooled};
+\draw[thick,navy] plot coordinates {(1,2.885) (4,8.534) (8,26.082) (12,38.702) (16,44.832) (20,49.760) (24,53.726) (28,55.769) (32,59.615) (36,61.338) (40,61.979) (44,63.301) (48,64.503) (52,66.707) (56,67.308) (60,67.107) (64,68.189) (68,68.790) (72,69.671) (76,69.271) (80,69.952) (84,69.591) (88,70.032) (92,70.433) (96,70.232)};
+\draw[thick,navy] (2,93) -- (8,93) node[right,font=\scriptsize,text=black] {FedAvg};
+\draw[thick,orange!75!black] plot coordinates {(1,5.288) (4,10.457) (8,23.237) (12,35.777) (16,45.072) (20,49.720) (24,53.405) (28,55.329) (32,59.014) (36,61.138) (40,61.619) (44,62.780) (48,64.343) (52,65.505) (56,66.426) (60,67.388) (64,67.668) (68,68.309) (72,69.912) (76,69.712) (80,70.192) (84,70.713) (88,71.154) (92,71.795) (96,71.394)};
+\draw[thick,orange!75!black] (2,87) -- (8,87) node[right,font=\scriptsize,text=black] {FedProx};
+\end{tikzpicture}
+\caption{Validation accuracy for the longer LeafCNN recipe. Both federated methods use one local epoch per round. Checkpoint selection uses validation macro-F1.}
+\label{fig:extended-leaf-validation}
+\end{figure}
+}
+\newcommand{\LeafExtensionFinding}{FedAvg changed by +53.57 percentage points, and FedProx by +56.97. The number of zero-recall labels changed from 16 to 1 for FedAvg and from 22 to 0 for FedProx. From round 20 to the selected checkpoint, validation macro-F1 moved from 0.471 to 0.689 for FedAvg and from 0.464 to 0.704 for FedProx. The reference comparison changes training schedule, pixel scaling and augmentation jointly.}
+\newcommand{\DinoComparisonTable}{
+\begin{table}[H]
+\caption{Three-seed means for the shared-encoder experiments. The PlantDoc set has 236 images. Both encoders were evaluated through all 39 output labels.}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Training & \multicolumn{1}{c}{DINOv2 internal} & \multicolumn{2}{c}{PlantDoc accuracy (\%)} & PlantDoc F1\\
+& acc. (\%) & MobileNetV3 & DINOv2 & DINOv2\\\midrule
+Pooled & 98.70 & 15.82 & 33.62 & 0.346\\
+FedAvg, $\alpha=0.5$ & 98.34 & 16.10 & 32.06 & 0.324\\
+FedProx, $\alpha=0.5$ & 98.36 & 15.11 & 33.47 & 0.339\\
+FedAvg, class quota & 98.48 & 17.37 & 33.76 & 0.339\\
+FedProx, class quota & 98.64 & 17.23 & 33.62 & 0.337\\
+FedAvg, equal farm weights & 98.26 & 16.24 & 32.20 & 0.324\\
+\bottomrule\end{tabular}
+\end{table}
+}
+\newcommand{\DinoTuning}{The selected head used 192 hidden units, learning rate 0.001, weight decay 0.0001, dropout 0.15, and $\mu=0.001$ for FedProx. The comparison includes 18 final fits over three seeds. Extracting the training features took 66.8 minutes on the CPU under the recorded workload. The cache was reused across fits. Validation independently selected the same head hyperparameters and proximal coefficient for both encoders.}
+\newcommand{\DinoFinding}{At $\alpha=0.5$, the changes on PlantDoc were +15.96 and +18.36 percentage points for FedAvg and FedProx. For skewed FedAvg, the three paired changes were +14.41, +16.10, +17.37 points. Its DINOv2 classifier assigned 83.62\% of predictions to labels represented on PlantDoc. Predictions outside the mapped label set count as errors in accuracy.}
+\newcommand{\LearningConclusion}{Under skew, the extended LeafCNN recipe moved FedAvg from 15.63\% to 69.19\% and FedProx from 13.22\% to 70.19\% on the common internal test. The frozen DINOv2 comparison measured 32.06\% for skewed FedAvg and 33.47\% for skewed FedProx on PlantDoc. These results bound the observed improvement to the evaluated data and support further work on transfer between image collections.}
+\newcommand{\LearningDiscussion}{The training changes to LeafCNN narrowed the pooled--FedAvg accuracy gap from 36.82 to 15.34 percentage points on the same holdout. Comparing encoders is a separate question about representation and external transfer. The full-model rerun and the shared-encoder study differ in the weights optimized on each farm.}

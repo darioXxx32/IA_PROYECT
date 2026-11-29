@@ -2,3 +2,6 @@
 /documentacion/informe_final/evidence/S1/** -text
 /documentacion/informe_final/evidence/round-traces/*.json -text
 /federated/results/**/*.json -text
+*.pdf binary
+*.zip binary
+*.pptx binary

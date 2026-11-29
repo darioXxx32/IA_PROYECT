@@ -1,3 +1,4 @@
+
 # Raspberry Pi coordinator over Wi-Fi
 
 I ran this systems experiment on November 23, 2026, to check whether our fixed RabbitMQ coordinator could train a shared CNN across two physical hosts and handle a missing farm without committing an incomplete model.

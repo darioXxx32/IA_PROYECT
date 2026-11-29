@@ -1,0 +1,30 @@
+{
+  "dirichlet_alpha_0.5": {
+    "sample_counts": [
+      5824,
+      6085,
+      7591
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.3862432354703378,
+    "mean_normalized_client_entropy": 0.9000192842374917,
+    "classes_present": [
+      37,
+      39,
+      39
+    ]
+  },
+  "shared_core_dirichlet_alpha_0.5": {
+    "sample_counts": [
+      6028,
+      6207,
+      7265
+    ],
+    "mean_pairwise_jensen_shannon_bits": 0.16887430816776572,
+    "mean_normalized_client_entropy": 0.9560993884104674,
+    "classes_present": [
+      39,
+      39,
+      39
+    ]
+  }
+}

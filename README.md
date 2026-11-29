@@ -14,8 +14,14 @@ Second semester of 2026 · Yachay Tech University
 
 ## Deliverables and results
 
+The longer LeafCNN experiment keeps the full CNN, the original skewed allocation, and the same held-out test. Accuracy increased from 15.63% to 69.19% for FedAvg and from 13.22% to 70.19% for FedProx. The pooled comparison reached 84.54% with the same 96-step budget. [Training configuration and checkpoint audit](federated/results/transfer-study-20261129/leafcnn-extension/README.md)
+
+The expanded learning study uses 500 training images per class, validation-based hyperparameter selection, and early stopping. With a shared MobileNetV3 representation, internal accuracy averaged 96.67% pooled, 96.46% for skewed FedAvg, and 96.47% for skewed FedProx over three seeds. The same models averaged 15.82%, 16.10%, and 15.11% on PlantDoc. [Results, protocol, and reproduction commands](federated/results/transfer-study-20261129/README.md)
+
+The paired DINOv2 experiment on the same images and seeds averaged 98.34% and 98.36% internally for skewed FedAvg and FedProx. On PlantDoc, the means were 32.06% and 33.47%. [Results and reproduction commands](federated/results/dinov2-study-20261129/README.md)
+
 - [MDPI paper](documentacion/informe_final/FINAL_RESULTS_REPORT.pdf) · [LaTeX source and resources](documentacion/informe_final/README.md)
-- [Final presentation](documentacion/final_slides/presentation.pdf) · [Speaker guide](documentacion/final_slides/README.md)
+- [LaTeX project ZIP for Overleaf](documentacion/informe_final/FINAL_RESULTS_REPORT_Overleaf.zip) · [Bilingual defense guide](documentacion/guia_defensa_bilingue/guia_defensa_bilingue.pdf)
 - [Technical guide](documentacion/guia_tecnica/guia_tecnica.pdf) · [Reproduction commands](documentacion/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
 - [Experiment and results catalog](federated/results/README.md) · [Ten-local-epoch validation records](documentacion/informe_final/evidence/S1/README.md)
 
@@ -57,20 +63,40 @@ The [Python file, class, and function reference](documentacion/guia_tecnica/REFE
 
 ## Run after cloning
 
-Open PowerShell in the repository root and install the dependencies.
+Clone this repository and run the commands from its root. The CPU setup below was verified on Windows with 64-bit Python 3.14. Install PyTorch and torchvision together so the wheel versions match. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
 
 ```powershell
+git clone https://github.com/darioXxx32/IA_PROYECT.git
+Set-Location IA_PROYECT
 python -m venv venv
 $py = '.\venv\Scripts\python.exe'
+& $py -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.8,<3' 'torchvision>=0.23,<1'
 & $py -m pip install -r requirements.txt
+& $py -m pip check
 & $py -m unittest discover -s federated/tests -v
 ```
 
-Start the [saved results dashboard](http://127.0.0.1:8769/) and [LeafLab](http://127.0.0.1:8780/) in separate terminals.
+On Linux, create the environment with `python3 -m venv venv`, activate it with `. venv/bin/activate`, and run the same Python commands with `python` in place of `& $py`. On macOS, install directly from `requirements.txt` in the activated environment.
+
+### Run federated training with generated images
+
+This example needs only the installed Python packages. It generates 108 images with colored squares and runs three rounds each with fixed and rotating HTTP coordination. Both setups launch three independent farm processes and train a CNN on farm-local partitions. The generated results are a protocol check. The paper reports research results from leaf images.
+
+```powershell
+& $py -m federated.experiments.prepare_quickstart
+& $py -m federated.experiments.run_architecture_comparison --config outputs/quickstart/config.json --output-dir outputs/quickstart/http
+& $py -m federated.monitoring.dashboard_server --results outputs/quickstart/http --port 8769
+```
+
+Open the [quickstart dashboard](http://127.0.0.1:8769/) and select the fixed or rotating run. The comparison files, logs, and model checkpoints are under `outputs/quickstart/http/`. Stop the dashboard with Ctrl+C before starting another one on port 8769.
+
+### View the research results and try LeafLab
+
+Start the [saved results dashboard](http://127.0.0.1:8769/) and [LeafLab](http://127.0.0.1:8780/) in separate terminals from the repository root.
 
 ```powershell
 & .\venv\Scripts\python.exe -m federated.monitoring.dashboard_server --results federated/results --port 8769
 & .\venv\Scripts\python.exe -m federated.edge.farm_app
 ```
 
-The repository includes the LeafLab model package, source code, configurations, data manifests, and reference results. To retrain, place your copy of the image collection in `dataset/` and follow the [data preparation instructions](federated/README.md). The [RabbitMQ instructions](servidor/README.md) cover Docker, the coordinator, and the three farm terminals. Each new run writes its results and intermediate checkpoints to the machine where it executes.
+The repository includes the LeafLab model package, source code, configurations, data manifests, and reference results. Full reproduction of the paper's PlantVillage-style training requires the original image collection under `dataset/`, with the same class folders and filenames as in the saved manifests. See the [data preparation instructions](federated/README.md). The [external validation instructions](federated/external_validation/README.md) cover downloading PlantDoc. The [RabbitMQ instructions](servidor/README.md) cover Docker, the coordinator, and the three farm terminals. Each new run writes its results and intermediate checkpoints locally.

@@ -12,6 +12,7 @@ import urllib.request
 from pathlib import Path
 
 REPO = "pratikkayal/PlantDoc-Dataset"
+TEST_COMMIT = "5467f6012d78d1c446145d5f582da6096f852ae8"
 API = f"https://api.github.com/repos/{REPO}"
 RAW = f"https://raw.githubusercontent.com/{REPO}"
 
@@ -67,7 +68,7 @@ def main() -> None:
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    commit = get_json(f"{API}/commits/master")["sha"]
+    commit = TEST_COMMIT
     tree = get_json(f"{API}/git/trees/{commit}?recursive=1")
     files = [dict(item, commit=commit) for item in tree["tree"]
              if item.get("type") == "blob" and item.get("path", "").startswith("test/")]

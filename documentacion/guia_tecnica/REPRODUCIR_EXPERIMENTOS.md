@@ -200,7 +200,7 @@ En [PlantDoc external evaluation](http://127.0.0.1:8769/experiments.html?id=plan
 
 ## 9. LeafLab e inferencia en la Raspberry Pi
 
-**Terminal A · Aplicación.** Inicia el servicio con el modelo empaquetado y abre [LeafLab](http://127.0.0.1:8780/). Pulsa **Use sample image** o selecciona `documentacion/final_slides/assets/tomato-early-blight.jpg`. Luego pulsa **Analyze image**.
+**Terminal A · Aplicación.** Inicia el servicio con el modelo empaquetado y abre [LeafLab](http://127.0.0.1:8780/). Pulsa **Use sample image** o selecciona `federated/edge/farm_app_web/sample-leaf.jpg`. Luego pulsa **Analyze image**.
 
 ```powershell
 & $py -m federated.edge.farm_app --port 8780

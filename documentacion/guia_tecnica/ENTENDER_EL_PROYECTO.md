@@ -35,7 +35,7 @@ LeafLab sigue otro camino: foto elegida → modelo empaquetado → tres etiqueta
 | [`servidor/operacion/`](../../servidor/operacion/README.md) | Configuraciones de ejecución, preparación, inicio de RabbitMQ, pruebas y reproducción LAN. Sus resultados históricos de operación están en `results/`. |
 | [`clientes/`](../../clientes/README.md) | Punto de entrada para iniciar una granja. El parámetro `--farm` identifica qué índices debe leer y qué cola debe escuchar. |
 | [`federated/`](../../federated/PROJECT_MAP.md) | Código que hace el trabajo. Se divide por función en la tabla de abajo. |
-| [`documentacion/`](../README.md) | `informe_final/` guarda el artículo y la plantilla MDPI, `final_slides/` guarda las diapositivas y sus capturas, y `guia_tecnica/` guarda la guía operativa y este material de estudio. |
+| [`documentacion/`](../README.md) | `informe_final/` guarda el artículo, el ZIP y la plantilla MDPI. `guia_defensa_bilingue/` prepara la exposición desde el artículo. `guia_tecnica/` guarda la guía operativa y este material de estudio. |
 | `venv/` y `requirements.txt` | El entorno local de Python y la lista de dependencias. El archivo de requisitos de la raíz incluye el de `federated/`. |
 | `.git/` y `.gitignore` | Historial local de Git y reglas para excluir salidas generadas, cachés y entornos. |
 
@@ -62,7 +62,7 @@ En el directorio base, `PROJECT_MAP.md` orienta sobre el código. `README.md` re
 
 En `servidor/operacion/results/` encontrarás `local/` para la verificación secuencial, `rabbitmq/` para los manifiestos y la corrida con tres granjas, `rabbitmq-dropout/` para la corrida parcial y `evidence/` para los logs y el resumen de ambas. En investigación, el [catálogo de resultados](../../federated/results/README.md) identifica las carpetas por propósito. Dentro de una matriz, `configs/` guarda los ajustes de cada réplica, y los directorios `<partición>/seed-<número>/` guardan datos y resultados de una combinación.
 
-En documentación, cada `.tex` es el archivo editable y cada `.pdf` es el documento compilado. `informe_final/Definitions/` contiene la clase `mdpi.cls`, estilos de bibliografía y recursos de la plantilla. `final_slides/assets/` contiene las fotos y capturas que abre Beamer. `guia_tecnica/figures/` guarda la figura que inserta la guía técnica.
+En documentación, cada `.tex` es el archivo editable y cada `.pdf` es el documento compilado. `informe_final/Definitions/` contiene la clase `mdpi.cls`, estilos de bibliografía y recursos de la plantilla. Las capturas se guardan en `informe_final/evidence/dashboard-captures/`. `guia_tecnica/figures/` guarda la figura que inserta la guía técnica.
 
 ### Configuraciones y scripts que se ven en el explorador
 

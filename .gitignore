@@ -35,6 +35,7 @@ federated/results/**/*.pt
 # Runtime heartbeats are local process state, not reusable result artifacts.
 federated/results/live/
 servidor/results/
+/outputs/quickstart/
 
 # Downloaded third-party validation images; manifest, scripts, and aggregate metrics remain trackable.
 federated/external_validation/plantdoc_test_data/

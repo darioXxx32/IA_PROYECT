@@ -1,0 +1,35 @@
+{
+  "procedure": "SHA-256 of width, height and decoded RGB values without resizing.",
+  "unique_counts": {
+    "train": 19499,
+    "validation": 2496,
+    "test": 2496,
+    "plantdoc": 236
+  },
+  "cross_split": {
+    "train/validation": {
+      "count": 0,
+      "matches": []
+    },
+    "train/test": {
+      "count": 0,
+      "matches": []
+    },
+    "train/plantdoc": {
+      "count": 0,
+      "matches": []
+    },
+    "validation/test": {
+      "count": 0,
+      "matches": []
+    },
+    "validation/plantdoc": {
+      "count": 0,
+      "matches": []
+    },
+    "test/plantdoc": {
+      "count": 0,
+      "matches": []
+    }
+  }
+}

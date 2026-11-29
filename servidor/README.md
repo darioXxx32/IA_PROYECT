@@ -37,6 +37,28 @@ El contador **farms online** se actualiza cada segundo, incluso si el selector t
 
 `servidor/results/rabbitmq/` guarda los JSON, los modelos globales y los checkpoints. `servidor/results/live/` contiene el estado temporal del dashboard. Cada invocación del servidor crea una corrida. Después de guardar el modelo final, el coordinador avisa a sus granjas para que salgan. Para reutilizar una granja en varias corridas, arráncala con `--keep-waiting`. Ejecuta un solo coordinador a la vez por host virtual de RabbitMQ.
 
+### Probar RabbitMQ sin el dataset de hojas
+
+En la raíz del repositorio, con las [dependencias instaladas](../README.md#run-after-cloning) y Docker en ejecución, prepara la configuración con imágenes sintéticas. Hazlo antes de abrir las cuatro terminales de entrenamiento.
+
+```powershell
+$py = '.\venv\Scripts\python.exe'
+& $py -m federated.experiments.prepare_quickstart
+& $py -m federated.data_prep.prepare_data --config outputs/quickstart/config.json
+powershell -ExecutionPolicy Bypass -File .\servidor\operacion\start_broker.ps1
+```
+
+En cada terminal, desde la raíz, define `$py = '.\venv\Scripts\python.exe'` y `$env:RABBITMQ_PORT = '5673'`. Ejecuta una de las líneas siguientes por terminal.
+
+```powershell
+& $py -m clientes --farm farm-1 --config outputs/quickstart/config.json
+& $py -m clientes --farm farm-2 --config outputs/quickstart/config.json
+& $py -m clientes --farm farm-3 --config outputs/quickstart/config.json
+& $py -m servidor --config outputs/quickstart/config.json --rounds 2 --quorum 3 --worker-wait-timeout 60
+```
+
+El coordinador guarda dos rondas con tres actualizaciones cada una. El [dashboard](http://127.0.0.1:8769/) las muestra con `--results servidor/results`. Usa los valores resultantes para comprobar mensajes, participación y checkpoints. Las imágenes representan cuadrados de colores.
+
 ## Comandos por escenario en una PC
 
 Con el broker y el dashboard abiertos, copia este bloque al comienzo de **cada terminal** de PowerShell. Si ya hay clientes en ejecución, detén cada uno en su terminal antes de volver a iniciarlo con el mismo identificador.

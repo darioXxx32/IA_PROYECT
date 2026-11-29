@@ -1,0 +1,73 @@
+% Generated from the completed 30-run evidence ledger.
+\newcommand{\TransferAbstract}{Average accuracy across three seeds was 96.67\% for pooled learning, 96.46\% for FedAvg, and 96.47\% for FedProx in the main skewed condition. Pooled accuracy fell to 15.82\% on PlantDoc.}
+\newcommand{\TransferTuning}{Validation selected a 192-unit head, dropout 0.15, learning rate 0.001, weight decay 0.0001, and $\mu=0.001$. FedProx validation macro-F1 ranged from 0.9396 to 0.9555 in the sweep.}
+\newcommand{\TransferTables}{
+\begin{table}[H]
+\caption{Training allocation across the three simulated farms. Every row distributes the same 19,500 images. JSD is the mean pairwise divergence in bits.}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Partition & Photos per farm & Classes per farm & JSD\\\midrule
+IID & 6,513 / 6,513 / 6,474 & 39 / 39 / 39 & 0.000\\
+Dirichlet $\alpha=1.0$ & 5,646 / 6,978 / 6,876 & 39 / 39 / 39 & 0.259\\
+Dirichlet $\alpha=0.5$ & 5,824 / 6,085 / 7,591 & 37 / 39 / 39 & 0.386\\
+Shared quota & 6,028 / 6,207 / 7,265 & 39 / 39 / 39 & 0.169\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[H]
+\caption{Three seeds per row. Internal accuracy and macro-F1 are mean $\pm$ population SD. PlantDoc shows mean accuracy. Best step is a pooled epoch or a federated round.}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Learning method & Internal acc. (\%) & Internal macro-F1 & PlantDoc (\%) & Best step\\\midrule
+Pooled, all images & $96.67\pm0.09$ & $0.967\pm0.001$ & 15.82 & 25--32\\
+FedAvg, IID & $97.05\pm0.11$ & $0.970\pm0.001$ & 16.67 & 26--46\\
+FedProx, IID & $97.00\pm0.06$ & $0.970\pm0.001$ & 15.68 & 26--46\\
+FedAvg, Dirichlet $\alpha=1.0$ & $96.38\pm0.24$ & $0.964\pm0.002$ & 16.95 & 32--45\\
+FedProx, Dirichlet $\alpha=1.0$ & $96.37\pm0.12$ & $0.963\pm0.001$ & 16.67 & 37--60\\
+FedAvg, Dirichlet $\alpha=0.5$ & $96.46\pm0.15$ & $0.964\pm0.002$ & 16.10 & 42--49\\
+FedProx, Dirichlet $\alpha=0.5$ & $96.47\pm0.17$ & $0.965\pm0.002$ & 15.11 & 42--61\\
+FedAvg, Shared quota & $96.55\pm0.09$ & $0.966\pm0.001$ & 17.37 & 35--54\\
+FedProx, Shared quota & $96.63\pm0.18$ & $0.966\pm0.002$ & 17.23 & 27--58\\
+Equal farms, $\alpha=0.5$ & $96.53\pm0.24$ & $0.965\pm0.002$ & 16.24 & 53--63\\
+\bottomrule\end{tabular}
+\end{table}
+}
+\newcommand{\TransferCurve}{
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.13mm,y=1.150mm]
+\node[anchor=west,font=\scriptsize] at (1,104) {Validation macro-F1 (\%)};
+\foreach \yy in {60,70,80,90,100} {
+  \draw[black!15] (1,\yy) -- (80,\yy);
+  \node[anchor=east,font=\scriptsize] at (0,\yy) {\yy};
+}
+\foreach \xx in {1,20,40,60,80}
+  \node[anchor=north,font=\scriptsize] at (\xx,59) {\xx};
+\node[anchor=north,font=\scriptsize] at (40,55) {Federated round};
+\draw[thick,navy] plot coordinates {(1,70.138) (2,83.998) (3,88.124) (4,90.750) (5,91.613) (6,91.790) (7,92.872) (8,93.098) (9,93.092) (10,93.797) (11,93.677) (12,94.197) (13,93.942) (14,93.967) (15,94.106) (16,94.501) (17,94.611) (18,94.693) (19,94.594) (20,94.918) (21,95.299) (22,95.121) (23,94.705) (24,95.096) (25,95.055) (26,95.031) (27,95.216) (28,95.389) (29,95.076) (30,95.511) (31,95.341) (32,95.450) (33,95.200) (34,95.315) (35,95.414) (36,95.522) (37,95.871) (38,95.365) (39,95.499) (40,95.678) (41,95.847) (42,95.517) (43,95.502) (44,95.877) (45,95.887) (46,95.797) (47,95.783) (48,95.837) (49,95.913) (50,95.881) (51,95.840)};
+\fill[navy] (49,95.913) circle (2.4pt);
+\draw[thick,orange!76!black,dashed] plot coordinates {(1,70.109) (2,83.990) (3,88.006) (4,90.663) (5,91.627) (6,91.824) (7,92.830) (8,93.138) (9,93.007) (10,93.797) (11,93.582) (12,94.170) (13,93.944) (14,93.877) (15,94.184) (16,94.493) (17,94.481) (18,94.774) (19,94.553) (20,94.789) (21,95.382) (22,95.013) (23,94.834) (24,95.049) (25,95.055) (26,94.948) (27,95.175) (28,95.297) (29,95.036) (30,95.456) (31,95.376) (32,95.486) (33,95.110) (34,95.228) (35,95.491) (36,95.565) (37,95.838) (38,95.198) (39,95.330) (40,95.517) (41,95.770) (42,95.378) (43,95.661) (44,95.702) (45,95.718) (46,95.708) (47,95.668) (48,95.679) (49,95.999) (50,95.872) (51,95.653) (52,95.692) (53,95.910) (54,95.731) (55,95.656) (56,95.531) (57,95.508) (58,96.048) (59,95.490) (60,95.572) (61,96.161) (62,95.647) (63,96.099) (64,95.910) (65,95.960) (66,95.939) (67,95.513) (68,95.781) (69,95.739) (70,95.721) (71,95.693) (72,95.864) (73,95.895) (74,95.603) (75,95.806)};
+\fill[orange!76!black] (61,96.161) circle (2.4pt);
+\end{tikzpicture}
+\caption{Validation macro-F1 for seed 20261130 at $\alpha=0.5$. Blue is FedAvg and orange is FedProx. Circles indicate the validation-selected checkpoints. The curves end when training stops.}
+\label{fig:transfer-early-stop}
+\end{figure}
+}
+\newcommand{\TransferInterpretation}{\textbf{Checkpoint selection.} Early stopping occurred in 30 of the 30 fits. For Figure~\ref{fig:transfer-early-stop}, FedAvg selected round 49 and stopped after 51 rounds and FedProx selected round 61 and stopped after 75 rounds. Feature extraction from the training set took 202.9~s on an Intel Core i7-1255U CPU with four PyTorch threads. Skewed FedAvg averaged 78.6~s per fit, including validation and checkpoint writing. Other jobs shared the CPU during parts of the campaign, so elapsed times describe the recorded run.
+
+\textbf{Common-test recipe check.} I repeated the 150-image LeafCNN recipe with all three training methods. Pooled training ran for 20 epochs. The federated fits used 20 rounds of one local epoch at $\alpha=0.5$. Table~\ref{tab:matched-recipes} uses the same seed and 2,496 test images for both recipes. The original and expanded training pools differ, and the comparison changes data volume, representation and optimization jointly.
+
+\begin{table}[H]
+\caption{Test accuracy (\%) and macro-F1 for both recipes on a common holdout, seed 20261130.}
+\label{tab:matched-recipes}
+\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Method & LeafCNN (150 per class) & Frozen encoder (500 per class)\\\midrule
+Pooled & 52.44 / 0.5141 & 96.59 / 0.9659\\
+FedAvg & 15.63 / 0.1146 & 96.39 / 0.9636\\
+FedProx & 13.22 / 0.0808 & 96.59 / 0.9657\\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{Class-level and external errors.} At $\alpha=0.5$, the weakest mean FedAvg internal recall was 78.65\% (Tomato / Early blight). On 236 PlantDoc images the pooled accuracy was 15.82\% (macro-F1 0.176). Skewed FedAvg and FedProx reached 16.10\% and 15.11\%. The pooled models assigned 37.15\% of PlantDoc predictions to labels absent from its mapped test set. All 39 scores were eligible to win. External macro-F1 averages over the represented labels.}
+\newcommand{\TransferDiscussion}{Moving from IID to $\alpha=0.5$ changed accuracy by -0.59 percentage points for FedAvg and -0.52 for FedProx. The shared quota reduced JSD from 0.386 to 0.169 bits and changed accuracy relative to the skewed case by +0.09 percentage points for FedAvg and +0.16 for FedProx. Equal farm weighting changed skewed FedAvg by +0.07 points. These shifts describe this fixed allocation and the three model seeds.}
+\newcommand{\TransferConclusion}{the expanded recipe reached 96.67\% internal accuracy for pooled training and 96.46\% and 96.47\% for FedAvg and FedProx at $\alpha=0.5$. Pooled accuracy on PlantDoc was 15.82\%, confirming that the internal result does not establish robust field performance.}

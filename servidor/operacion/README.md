@@ -134,7 +134,7 @@ The research dashboard started with `--results federated/results` discovers save
 
 ## Live demo guide and final defense
 
-- The [final defense deck](../../documentacion/final_slides/presentation.pdf) presents the completed study and its evidence. Its editable source and speaker guide are under [final_slides](../../documentacion/final_slides/README.md).
+- Present the completed study directly from the [final paper](../../documentacion/informe_final/FINAL_RESULTS_REPORT.pdf). The [bilingual defense guide](../../documentacion/guia_defensa_bilingue/guia_defensa_bilingue.pdf) provides questions and evidence links.
 - [Technical guide and speaker notes](../../documentacion/guia_tecnica/guia_tecnica.tex) and [compiled guide](../../documentacion/guia_tecnica/guia_tecnica.pdf).
 - [Run evidence and screenshots](results/evidence/run-summary.md).
 - [Current implementation report](../../federated/REPORT.md).

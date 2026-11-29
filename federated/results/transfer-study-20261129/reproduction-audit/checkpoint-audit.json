@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "train": 19500,
+    "validation": 2496,
+    "test": 2496,
+    "plantdoc": 236
+  },
+  "exact_overlap": {
+    "train/validation": 0,
+    "train/test": 0,
+    "train/plantdoc": 0,
+    "validation/test": 0,
+    "validation/plantdoc": 0,
+    "test/plantdoc": 0
+  },
+  "farm_sample_counts": {
+    "iid": [
+      6513,
+      6513,
+      6474
+    ],
+    "dirichlet_alpha_1.0": [
+      5646,
+      6978,
+      6876
+    ],
+    "dirichlet_alpha_0.5": [
+      5824,
+      6085,
+      7591
+    ],
+    "shared_core_dirichlet_alpha_0.5": [
+      6028,
+      6207,
+      7265
+    ]
+  },
+  "checkpoints_rescored": 30,
+  "early_stops_verified": 30,
+  "training_replayed": false,
+  "exact_tensor_matches": 0,
+  "head_parameter_count": 118311
+}

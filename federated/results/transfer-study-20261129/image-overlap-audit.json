@@ -1,0 +1,18 @@
+{
+  "hash": "SHA-256 of selected image bytes",
+  "unique_exact_file_hashes": {
+    "train": 19500,
+    "validation": 2496,
+    "test": 2496,
+    "plantdoc": 236
+  },
+  "cross_split_exact_hash_overlap": {
+    "train/validation": 0,
+    "train/test": 0,
+    "train/plantdoc": 0,
+    "validation/test": 0,
+    "validation/plantdoc": 0,
+    "test/plantdoc": 0
+  },
+  "scope": "Identical encoded file bytes only. Other views, crops and near-duplicates may differ."
+}

@@ -39,6 +39,32 @@ class MetricTests(unittest.TestCase):
 
 
 class PartitionTests(unittest.TestCase):
+    def test_shared_core_reallocates_examples_and_excludes_audited_copies(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, output = Path(tmp) / "images", Path(tmp) / "manifests"
+            for label in ("healthy", "rust"):
+                folder = root / label
+                folder.mkdir(parents=True)
+                for index in range(64):
+                    Image.new("RGB", (7, 7), color=(index, 40, 90)).save(folder / f"{index:02}.png")
+            duplicate = ["healthy/00.png", "healthy/z-copy.png"]
+            shutil.copyfile(root / duplicate[0], root / duplicate[1])
+            summary = prepare(root, output, 7, 3, 0.15, 0.15,
+                              duplicate_groups=[duplicate], deduplicate_exact=True,
+                              shared_core_fraction=0.30)
+            names = ("train", "validation", "test")
+            paths = [row["path"] for name in names
+                     for row in json.loads((output / f"{name}.json").read_text())]
+            self.assertIn(duplicate[0], paths)
+            self.assertNotIn(duplicate[1], paths)
+            self.assertEqual(summary["audited_duplicate_paths_excluded"], 1)
+            core = json.loads((output / "partition-shared_core_dirichlet_alpha_0.5.json").read_text())
+            clients = core["clients"]
+            self.assertEqual(sorted(index for client in clients for index in client["train_indices"]),
+                             list(range(summary["split_counts"]["train"])))
+            for client in clients:
+                self.assertEqual(set(client["class_counts"]), {"healthy", "rust"})
+
     def test_exact_duplicate_images_remain_in_one_split(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "data"

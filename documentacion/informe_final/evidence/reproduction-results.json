@@ -265,7 +265,7 @@
         }
       ],
       "browser": {
-        "sample": "documentacion/final_slides/assets/tomato-early-blight.jpg",
+        "sample": "federated/edge/farm_app_web/sample-leaf.jpg",
         "returned_top_predictions": 3
       }
     }

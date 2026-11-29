@@ -1,0 +1,185 @@
+% Vector diagrams sized for the two-column figure panels in the MDPI appendix.
+\section{Execution Diagrams for the Experiments}
+\label{app:experiment-architectures}
+
+These diagrams show the execution paths for the eleven cases. Figures~\ref{fig:architecture-runners} and~\ref{fig:architecture-deployment} identify the process boundaries, communication links, and entry points used for each case.
+
+\begingroup
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{B\arabic{figure}}
+\renewcommand{\theHfigure}{appendix.B.\arabic{figure}}
+\tikzset{
+  exp box/.style={draw=navy!70, fill=pale, rounded corners=2pt,
+    align=center, font=\scriptsize, minimum height=8mm, text width=17mm,
+    inner xsep=2pt, inner ysep=2pt},
+  exp farm/.style={exp box, draw=green!50!black, fill=green!75},
+  exp data/.style={exp box, draw=black!38, fill=black!4},
+  exp action/.style={exp box, draw=orange!62!black, fill=orange!12},
+  exp failure/.style={exp box, draw=red!65!black, fill=red!8},
+  exp arrow/.style={-Latex, semithick, draw=navy},
+  exp exchange/.style={Latex-Latex, semithick, draw=navy},
+  exp boundary/.style={draw=black!55, dashed, rounded corners=3pt, inner sep=4pt},
+  exp label/.style={font=\scriptsize, text=navy, align=center}
+}
+\newcommand{\ExperimentPanel}[4]{%
+  \begin{minipage}[t]{.477\linewidth}
+  \raggedright\small\textbf{#1}\par
+  {\scriptsize\texttt{#2}\par}
+  \vbox to 2.65cm{\vfil\hbox to \linewidth{\hfil#3\hfil}\vfil}%
+  {\footnotesize #4\par}
+  \end{minipage}%
+}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\ExperimentPanel{(a) FedAvg and FedProx matrices}{run\_replicates.py}{%
+  \begin{tikzpicture}
+  \node[exp data] (start) at (0,0) {Initial round\\weights};
+  \node[exp farm,text width=22mm] (local) at (2.32,0) {Train locally\\Farm 1, then 2, then 3};
+  \node[exp action] (reduce) at (4.64,0) {Weighted\\average};
+  \node[exp box] (next) at (6.75,0) {Next global\\model};
+  \draw[exp arrow] (start) -- (local);
+  \draw[exp arrow] (local) -- (reduce);
+  \draw[exp arrow] (reduce) -- (next);
+  \draw[exp arrow] (next.south) |- (3.4,-.78) node[below,exp label] {next round} -| (start.south);
+  \end{tikzpicture}%
+}{One process visits the three farm partitions in sequence. FedProx adds the penalty inside local training.}
+\hfill
+\ExperimentPanel{(b) Pooled CNN baseline}{run\_pooled\_replicate\_baseline.py}{%
+  \begin{tikzpicture}
+  \node[exp data,text width=18mm] (data) at (0,.54) {Pooled train\\split};
+  \node[exp data,text width=18mm] (test) at (0,-.54) {Shared test\\split};
+  \node[exp action,text width=20mm] (cnn) at (2.45,.54) {Train one CNN};
+  \node[exp box,text width=20mm] (eval) at (4.62,-.54) {Evaluate\\trained CNN};
+  \node[exp box] (out) at (6.78,-.54) {Test metrics};
+  \draw[exp arrow] (data) -- (cnn);
+  \draw[exp arrow] (cnn) -| (eval);
+  \draw[exp arrow] (test) -- (eval);
+  \draw[exp arrow] (eval) -- (out);
+  \end{tikzpicture}%
+}{The pooled reference uses the matched train and test splits for each baseline run.}
+
+\medskip
+\ExperimentPanel{(c) Sample weighting and equal weighting}{run\_aggregation\_matrix.py}{%
+  \begin{tikzpicture}
+  \node[exp data,text width=19mm] (split) at (0,0) {Matched split\\and settings};
+  \node[exp box,text width=27mm] (weighted) at (3.55,.6) {Existing FedAvg\\weights $n_k/\sum_j n_j$};
+  \node[exp action,text width=27mm] (equal) at (3.55,-.6) {New equal-client run\\weights $1/K$};
+  \node[exp box,text width=18mm] (cmp) at (6.65,0) {Pair test\\metrics};
+  \draw[exp arrow] (split.east) -- (weighted.west);
+  \draw[exp arrow] (split.east) -- (equal.west);
+  \draw[exp arrow] (weighted.east) -- (cmp.west);
+  \draw[exp arrow] (equal.east) -- (cmp.west);
+  \end{tikzpicture}%
+}{The matrix reuses the sample-weighted run and trains a matching equal-client run.}
+\hfill
+\ExperimentPanel{(d) Fixed and rotating HTTP coordination}{run\_architecture\_matrix.py}{%
+  \begin{tikzpicture}
+  \node[exp action,text width=24mm] (fixed) at (0,.78) {Fixed coordinator};
+  \node[exp farm,text width=27mm] (workers) at (4.78,.78) {Farm workers 1--3};
+  \draw[exp exchange] (fixed) -- node[above,exp label]{HTTP} (workers);
+  \node[exp farm,text width=24mm] (leader) at (0,-.47) {Farm 1\\leader in round 1};
+  \node[exp farm,text width=27mm] (peers) at (4.78,-.47) {Farms 2 and 3\\train locally};
+  \draw[exp exchange] (leader) -- node[above,exp label]{Peer HTTP} (peers);
+  \end{tikzpicture}%
+}{Fixed above, rotating below. The leader trains and aggregates, then passes the model in the order $1\to2\to3\to1$.}
+
+\medskip
+\ExperimentPanel{(e) HTTP farm dropout}{run\_dropout\_comparison.py}{%
+  \begin{tikzpicture}
+  \node[exp data,text width=22mm] (first) at (0,.6) {Round 1\\version 1 saved};
+  \node[exp failure,text width=22mm] (fail) at (0,-.6) {Round 2\\Farm 3 sends 503};
+  \node[exp action,text width=22mm] (barrier) at (3.12,-.6) {All-farm barrier\\round 2 aborts};
+  \node[exp box,text width=21mm] (keep) at (6.13,.6) {Version 1\\retained};
+  \draw[exp arrow] (first) -- (keep);
+  \draw[exp arrow] (fail) -- (barrier);
+  \draw[exp arrow] (barrier) -| (keep);
+  \end{tikzpicture}%
+}{The launcher injects the same failure in separate fixed and rotating runs.}
+\hfill
+\ExperimentPanel{(f) RabbitMQ on one computer}{python -m servidor / python -m clientes}{%
+  \begin{tikzpicture}
+  \node[exp action,text width=18mm] (coord) at (0,0) {Coordinator};
+  \node[exp box] (broker) at (2.93,0) {RabbitMQ\\broker};
+  \node[exp farm,text width=18mm] (farms) at (5.86,0) {Three farm\\processes};
+  \draw[exp exchange] (coord) -- (broker);
+  \draw[exp exchange] (broker) -- (farms);
+  \node[exp boundary,fit=(coord)(broker)(farms),label={[exp label]above:One computer}] {};
+  \end{tikzpicture}%
+}{After data preparation and broker startup, separate processes exchange instructions and weights through AMQP.}
+\end{adjustwidth}
+\caption{Training, aggregation and local communication. Green boxes represent farms or local farm training. Orange boxes mark training, aggregation or round control. The dashed enclosure identifies the shared computer in panel (f).}
+\label{fig:architecture-runners}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering
+\ExperimentPanel{(g) RabbitMQ on Pi and Windows}{run\_pi\_lan\_experiment.py}{%
+  \begin{tikzpicture}
+  \node[exp action] (coord) at (0,0) {Coordinator};
+  \node[exp box] (broker) at (2.17,0) {RabbitMQ\\broker};
+  \node[exp farm,text width=20mm] (farms) at (6.37,0) {Three farm\\processes};
+  \node[exp boundary,fit=(coord)(broker),label={[exp label]above:Raspberry Pi}] {};
+  \node[exp boundary,fit=(farms),label={[exp label]above:Windows}] {};
+  \draw[exp exchange] (coord) -- (broker);
+  \draw[exp exchange] (broker) -- node[above,exp label]{AMQP over Wi-Fi} (farms);
+  \end{tikzpicture}%
+}{The Pi coordinates and hosts the broker. Windows trains each farm on its assigned data.}
+\hfill
+\ExperimentPanel{(h) Hierarchical averaging}{prepare\_data.py then run\_experiment.py}{%
+  \begin{tikzpicture}
+  \node[exp farm] (northfarms) at (0,.61) {Farms 1 and 2};
+  \node[exp farm] (southfarm) at (0,-.61) {Farm 3};
+  \node[exp action,text width=18mm] (north) at (2.75,.61) {North\\regional model};
+  \node[exp action,text width=18mm] (south) at (2.75,-.61) {South\\regional model};
+  \node[exp box,text width=21mm] (global) at (5.95,0) {Sample-weighted\\global model};
+  \draw[exp arrow] (northfarms) -- (north);
+  \draw[exp arrow] (southfarm) -- (south);
+  \draw[exp arrow] (north.east) -- (global.west);
+  \draw[exp arrow] (south.east) -- (global.west);
+  \end{tikzpicture}%
+}{Two levels of sample weighting are simulated in memory. Each region passes its total sample count.}
+
+\medskip
+\ExperimentPanel{(i) Directed farm ring}{run\_gossip\_ring.py}{%
+  \begin{tikzpicture}
+  \node[exp farm,minimum height=6mm] (a) at (0,.48) {Farm 1};
+  \node[exp farm,minimum height=6mm] (b) at (4.85,.48) {Farm 2};
+  \node[exp farm,minimum height=6mm] (c) at (2.42,-.8) {Farm 3};
+  \draw[exp arrow] (a) -- node[above,exp label]{trained weights} (b);
+  \draw[exp arrow] (b) -- (c);
+  \draw[exp arrow] (c) -- (a);
+  \end{tikzpicture}%
+}{After local training, each farm mixes its own and its predecessor's weights equally. Exchange is simulated in memory.}
+\hfill
+\ExperimentPanel{(j) PlantDoc external evaluation}{download\_plantdoc\_test.py then evaluate\_plantdoc.py}{%
+  \begin{tikzpicture}
+  \node[exp data,text width=21mm] (images) at (0,.6) {PlantDoc images\\and label map};
+  \node[exp data,text width=21mm] (weights) at (0,-.6) {Frozen pooled\\checkpoints};
+  \node[exp action,text width=22mm] (eval) at (3.26,0) {Classify external\\images};
+  \node[exp box,text width=18mm] (out) at (6.13,0) {Accuracy,\\macro-F1, ECE};
+  \draw[exp arrow] (images.east) -- (eval.west);
+  \draw[exp arrow] (weights.east) -- (eval.west);
+  \draw[exp arrow] (eval) -- (out);
+  \end{tikzpicture}%
+}{The evaluation includes three archived pooled models and the additional pooled checkpoint.}
+
+\medskip
+\ExperimentPanel{(k) LeafLab on the Raspberry Pi}{package\_farm\_model.py then benchmark\_farm\_device.py}{%
+  \begin{tikzpicture}
+  \node[exp data,text width=20mm] (package) at (0,.56) {Calibrated model\\package};
+  \node[exp data,text width=20mm] (image) at (0,-.56) {Local test\\image bytes};
+  \node[exp action,text width=24mm] (infer) at (3.32,0) {Pi CPU\\decode, resize, infer};
+  \node[exp box,text width=20mm] (timing) at (6.32,0) {Median and p95\\inference time};
+  \draw[exp arrow] (package.east) -- (infer.west);
+  \draw[exp arrow] (image.east) -- (infer.west);
+  \draw[exp arrow] (infer) -- (timing);
+  \end{tikzpicture}%
+}{The device verifies the package and times 100 predictions after warm-up.}
+\end{adjustwidth}
+\caption{Two-host deployment, in-memory simulations, and evaluation. The dashed enclosures in panel (g) identify the separate machines joined by Wi-Fi. Panels (j) and (k) use trained models.}
+\label{fig:architecture-deployment}
+\end{figure}
+\endgroup

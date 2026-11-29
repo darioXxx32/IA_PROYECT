@@ -30,7 +30,7 @@ The [beginner's walkthrough in Spanish](../documentacion/guia_tecnica/ENTENDER_E
 | `federated/results/dropout-comparison-20261121/` | Paired worker-dropout records | Process-level failure behavior on one workstation |
 | `federated/results/README.md` | Catalog of run families and evidence boundaries | Find results and avoid mixing pilots |
 | [Final results report](../documentacion/informe_final/README.md) | MDPI course manuscript, PDF and template files | Read the results and reproducibility protocol |
-| [Final defense](../documentacion/final_slides/README.md) | Beamer source, compiled deck, and speaker guide | Present the research |
+| [Bilingual defense guide](../documentacion/guia_defensa_bilingue/guia_defensa_bilingue.pdf) | Walkthrough, questions, and source map | Prepare to present from the paper |
 | [Live demo](../servidor/operacion/README.md) | RabbitMQ setup, configs, guide, and run records | Reproduce the one-workstation demonstration |
 
 ## Source of truth by topic
