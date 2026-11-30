@@ -1,0 +1,14 @@
+{
+  "train": {
+    "samples": 19500,
+    "sha256": "f5c77119456107e20e31cf85aa62c6d2a818124926504d68efd8b76588b7a098"
+  },
+  "validation": {
+    "samples": 2496,
+    "sha256": "8956cee56c9bf5d02d5be25bd42424db756f1765cc8cbaeaf51bc95f43ed5f3e"
+  },
+  "test": {
+    "samples": 2496,
+    "sha256": "c2a6623b2ebfdb6eb41807dff2bbd532831ec28b320ad1671d8a6110f167cf46"
+  }
+}

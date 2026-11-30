@@ -1,6 +1,29 @@
 # Checklist de entrega y funcionamiento
 
-Revisión de entrega actualizada el **26 de noviembre de 2026**. Una casilla marcada indica una comprobación ejecutada o una revisión de los archivos guardados, según lo que diga cada punto.
+Revisión final del **29 de noviembre de 2026**. El informe se evalúa como investigación aplicada en IA. Las comprobaciones siguientes distinguen el contenido del artículo de lo que se puede repetir desde GitHub.
+
+## Checklist del artículo y de la retroalimentación
+
+| Requisito | Estado y evidencia |
+|---|---|
+| Problema, relevancia, objetivo y pregunta de IA | Verificado. La introducción prioriza la clasificación de enfermedades bajo sesgo de etiquetas. Identifica el objetivo, las tres preguntas y la comparación con una CNN centralizada. |
+| Literatura, aporte y benchmark | Verificado. **Literature Review and Contribution** contiene una tabla con seis publicaciones, sus modelos, datos, métricas, resultados y limitaciones para este estudio. La CNN centralizada es la referencia principal, FedAvg es la referencia federada y PlantDoc es la prueba externa. |
+| Diseño y evaluación | Verificado en contenido. **Materials and Methods** detalla entrada RGB, clases de salida, preprocesamiento, particiones, entrenamiento, métricas, validación y recursos. La Figura 1 muestra el flujo de datos. La Figura 2 muestra las tres rutas del Experimento 1. La autoría personal exigida para el diagrama queda por confirmar. |
+| Sesgo de etiquetas y Tabla de particiones | Verificado. El texto explica qué cambia en las proporciones por granja, qué significa α y cómo IID, Dirichlet y el reparto dominante asignan las imágenes. El Experimento 1 mantiene fijos validación y test al cambiar la asignación. CNN centralizada, FedAvg y FedProx son tres procedimientos de entrenamiento con LeafCNN. |
+| Duplicados y SHA-256 | Verificado. SHA-256 detecta archivos con bytes idénticos. La separación usa grupos completos o un representante por grupo. La segunda revisión comparó también píxeles RGB decodificados. Otros recortes o vistas de la misma hoja siguen siendo una limitación. |
+| Resultados preliminares y evaluación final | Verificado. El Experimento 1 conserva las corridas iniciales con datos reales. Los experimentos 12–14 amplían el conjunto, ajustan el clasificador y μ con validación y prueban un entrenamiento de 96 pasos. FedAvg y FedProx llegaron a 69,19 % y 70,19 % con LeafCNN completa. |
+| Discusión, fallos y límites | Verificado. Se discuten las clases sin aciertos, el rendimiento en PlantDoc, la retención de versiones ante fallos y el alcance de la evaluación de red. |
+| Factibilidad y formato | Verificado. El artículo declara etapas y tiempos medidos, usa MDPI e incluye el enlace al repositorio al final del resumen. El PDF y el ZIP de fuentes se entregan juntos. La exposición se puede hacer desde el artículo. |
+| Cursos e instructores | Identificados en **Course integration**. Falta confirmar el permiso de los otros docentes exigido por la consigna. |
+| Reproducibilidad desde un clon | Verificados las dependencias, 86 pruebas, el inicio rápido federado, RabbitMQ, el dashboard y LeafLab. La auditoría vuelve a calcular las métricas guardadas de 48 corridas con codificador, además de la comparación LeafCNN. Reentrenar con las mismas imágenes requiere acceso autorizado a la colección original. |
+
+### Confirmaciones para la entrega
+
+- [ ] Confirmar que el diagrama principal fue diseñado por Darío conforme a la consigna. Si corresponde, incorporar su versión personal. La revisión técnica del contenido del diagrama está hecha.
+- [ ] Confirmar el permiso de los demás docentes para integrar sus asignaturas.
+- [ ] Acordar con el docente cómo acceder a la copia original de entrenamiento si solicita reproducir el aprendizaje desde los archivos de imagen. Las huellas permiten confirmar la misma selección de entrenamiento, validación y test sin publicar las fotos.
+
+Consulta los [comandos desde un clon limpio](../README.md#run-after-cloning) y la [auditoría de resultados publicados](../README.md#audit-or-retrain-the-reported-experiments).
 
 ## Cobertura de la rúbrica de presentación
 
@@ -25,13 +48,13 @@ Revisión de entrega actualizada el **26 de noviembre de 2026**. Una casilla mar
 | Reproducibilidad | La guía y el suplemento S1 incluyen comandos, configuraciones, registros por ronda, manifiestos, el checkpoint central evaluado en PlantDoc y 212 huellas verificadas. La procedencia y los derechos de redistribución de la copia local de entrenamiento siguen sin confirmarse. |
 | Contribución identificada | El estudio separa la calidad de clasificación del comportamiento del coordinador y compara el agregador fijo y rotativo con los mismos pesos iniciales, datos y reglas de agregación. |
 
-La propuesta contemplaba un barrido de cuatro coeficientes μ y una intervención de caída en la ronda 5. El barrido quedó parcial. La prueba emparejada principal inyectó la caída en la ronda 2. El artículo documenta ambos alcances. Las demás particiones de la matriz de 150 imágenes quedaron fuera del análisis por falta de pares completos.
+En la etapa inicial, el barrido μ con LeafCNN quedó parcial. Los experimentos con codificadores congelados completaron su propio barrido de cuatro coeficientes y seleccionaron μ con validación. La prueba emparejada principal de caída usa la ronda 2. La matriz de 150 imágenes informa el reparto α = 0,5, que cuenta con tres pares completos.
 
 [Suplemento técnico S1](informe_final/evidence/S1/README.md) · [Resultados verificables](informe_final/evidence/S1/summary.json)
 
 ## Aplicaciones y pruebas de software
 
-- [x] **Suite federada.** Pasaron las 82 pruebas automatizadas. Cubren particiones, agregación, serialización, comunicación HTTP, reportes de caída, importación de corridas de la Pi al dashboard y comportamiento de la app.
+- [x] **Suite federada.** Pasaron las 86 pruebas automatizadas en un clon limpio con Python 3.14 y dependencias de CPU. Cubren particiones, agregación, serialización, comunicación, reanudación del entrenamiento y comportamiento de la app.
 - [x] **Dashboard en inglés.** Chrome mostró las ocho fichas de la validación, las épocas de cada granja, los seis casos de la Pi y las dos evaluaciones en PlantDoc.
 - [x] **Interfaz en Chrome.** En la revisión del dashboard en inglés pasaron las cinco pestañas, la selección de corrida, la recarga, la descarga JSON y la comprobación del ancho móvil. El panel en vivo se revisó con un heartbeat simulado.
 - [x] **App local de fotos.** LeafLab cargó el modelo empaquetado y verificó su SHA-256. En Chrome se comprobaron la foto de ejemplo, la carga de un archivo, tres predicciones por HTTP, el manejo de una imagen inválida y el diseño móvil. Al abrir el HTML desde el explorador, se muestran los pasos para iniciar el servidor. En la Raspberry Pi se midieron 100 inferencias con 7.26 ms de mediana y 8.01 ms de p95. La app sigue siendo una demostración de investigación.
@@ -61,7 +84,7 @@ La propuesta contemplaba un barrido de cuatro coeficientes μ y una intervenció
 
 - [x] **Cifras y archivos revisados.** Comprobé las cinco familias de resultados, el registro de las seis pruebas en red local, los datos de inferencia y las 7.410 rutas de imágenes del experimento ampliado. [Resumen verificable](../federated/results/final-verification.json)
 
-- [x] **Documentos organizados.** El informe, la presentación y la guía tienen sus fuentes LaTeX, PDF y recursos en carpetas separadas. El [índice de documentación](README.md) enlaza los tres.
+- [x] **Documentos organizados.** El artículo y las guías tienen sus fuentes LaTeX, PDF y recursos en carpetas separadas. El [índice de documentación](README.md) enlaza los materiales.
 
 ## Secuencia para la prueba en clase
 

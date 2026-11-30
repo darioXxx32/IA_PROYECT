@@ -8,6 +8,7 @@
 - [Experimento 13, entrenamiento completo de LeafCNN](../../federated/results/transfer-study-20261129/leafcnn-extension/README.md)
 - [Experimento 14, evaluación con DINOv2](../../federated/results/dinov2-study-20261129/README.md)
 - [Auditoría de datos, checkpoints y comparaciones emparejadas](../../federated/results/learning-improvements-20261129.json)
+- [Checklist final de la consigna y de reproducción](../CHECKLIST_ENTREGA.md)
 
 ## Revisión a partir de la retroalimentación
 
@@ -16,7 +17,7 @@
 | Definir el problema y explicar qué significa el sesgo | La introducción formula las preguntas. La metodología define el sesgo de etiquetas y el Experimento 12 muestra el reparto real de la sarna del manzano antes y después de la cuota. |
 | Sustentar la contribución con literatura | **Literature Review and Contribution** conecta FedAvg, FedProx, la deriva local, la fuga de datos y la evaluación en PlantDoc con el diseño de los experimentos. |
 | Explicar qué hace SHA-256 | **Dataset and split order** distingue la huella del archivo de la regla que separa los conjuntos. La auditoría complementaria compara también los píxeles RGB decodificados. |
-| Mostrar los tres flujos y aclarar las particiones de la Tabla 1 | El Experimento 1 incluye los carriles de CNN centralizada, FedAvg y FedProx. La Tabla 1 indica qué conjuntos se mantienen fijos y qué reparto cambia por fila. |
+| Mostrar los tres flujos y aclarar las particiones de la tabla original | El Experimento 1 incluye los carriles de CNN centralizada, FedAvg y FedProx. Su tabla de particiones indica qué conjuntos se mantienen fijos y qué reparto cambia por fila. |
 | Mejorar el entrenamiento y medir el efecto | El Experimento 12 amplía a 500 imágenes por clase y ajusta hiperparámetros por validación. El Experimento 13 extiende LeafCNN a 96 pasos con selección por macro-F1 y compara las tres configuraciones sobre la misma prueba. El Experimento 14 mide la transferencia a PlantDoc con un segundo codificador y las mismas imágenes y semillas. |
 | Facilitar la reproducción | El artículo en MDPI, los registros S1 y S2 y la guía de reproducción documentan las configuraciones, los checkpoints y los resultados por corrida. El enlace al repositorio aparece al final del resumen. |
 

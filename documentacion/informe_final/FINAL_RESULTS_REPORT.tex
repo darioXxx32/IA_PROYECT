@@ -63,6 +63,8 @@
 
 Farms can observe different crops and diseases, so each farm's labels cover only part of the classification problem \cite{hughes2015,mohanty2016}. A pooled CNN accesses all selected images. Federated learning instead keeps the images with the workers and combines their model updates \cite{mcmahan2017}. This design raises questions about how to weight updates, when to save a round with missing workers, and whether the model transfers to a new image collection.
 
+This is an applied AI study. Its primary objective is to measure how training across farms affects disease-classification performance relative to a pooled CNN evaluated on the same test images. The controlled comparisons vary the local training objective, the distribution of labels and the feature extractor. The systems experiments test how the resulting model updates can be coordinated and saved under different failure policies.
+
 \subsection{Research questions}
 
 \begin{enumerate}
@@ -80,16 +82,51 @@ Mohanty et al. reported 99.35\% accuracy on their held-out PlantVillage images a
 
 The proximal term addresses local optimization. The shared class quota tests a separate question about coverage of diseases across farms. A frozen MobileNetV3 provides a CPU-oriented reference, and DINOv2 supplies an alternative self-supervised representation \cite{howard2019,oquab2024}. Validation-based stopping controls checkpoint selection \cite{prechelt2012}. I compare local loss, class coverage, training budget and visual representation on shared evaluation sets. Following prior comparisons of coordination topologies \cite{hegedus2021}, I run separate protocol trials to measure whether model versions agree under matched schedules and which version survives a worker failure.
 
+\begin{table}[H]
+\caption{Selected literature and its scope. The reported results use each cited study's own data and evaluation protocol.}
+\label{tab:related-work}
+\begin{adjustwidth}{-\extralength}{0pt}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{20mm}
+  >{\raggedright\arraybackslash}p{19mm}>{\raggedright\arraybackslash}p{19mm}
+  >{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{18mm}
+  >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Reference & Problem & Method & Dataset & Measure & Main result & Scope for this study\\
+\midrule
+McMahan et al.~\cite{mcmahan2017} & Training with local data & FedAvg & MNIST, CIFAR-10 and text tasks & Rounds to target & Reduced rounds by a factor of 10--100 relative to synchronous SGD. & Provides the federated baseline. Crop disease and our transports were outside its evaluation.\\
+Li et al.~\cite{li2020} & Client hetero\-geneity & FedProx & Federated image and text tasks & Test accuracy and stability & Reported a 22-point average accuracy gain under high heterogeneity. & The proximal term leaves label coverage unchanged. I measure its effect on our farm assignments.\\
+Hsu et al.~\cite{hsu2019} & Label skew & FedAvg with server momentum & CIFAR-10 & Accuracy & In the most skewed setting, server momentum raised accuracy from 30.1\% to 76.9\%. & Supports varying skew. I use the Dirichlet design with leaf images and evaluate a class quota.\\
+Mohanty et al.~\cite{mohanty2016} & Image-based plant diagnosis & AlexNet and GoogLeNet & PlantVillage and external images & Accuracy & Reported 99.35\% internally and 31.40\% on the first external collection. & Motivates external testing. Their external set and labels differ from this study.\\
+Singh et al.~\cite{singh2020plantdoc} & Classification in varied scenes & CNN classifiers & PlantDoc & Accuracy & Training with PlantDoc improved accuracy in their comparisons. & I use the published test snapshot as an external benchmark and reserve it for scoring.\\
+Oquab et al.~\cite{oquab2024} & General visual features & Self-supervised ViT & LVD-142M and downstream tasks & Accuracy and task scores & Frozen features performed strongly across image- and pixel-level tasks. & Motivates the frozen encoder comparison. Transfer to our leaf labels is measured here.\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\clearpage
 \section{Materials and Methods}
 \subsection{Dataset and split order}
 
-The audit found 61,486 readable images and 39 PlantVillage-style labels, including healthy crops and one background class. SHA-256 identified 190 groups comprising 402 byte-identical files. The original study kept each group in one split. In the expanded study I kept one representative per group, excluding 212 redundant paths. I found zero cross-split matches by file bytes and by decoded RGB pixels at native resolution, including comparisons with PlantDoc. One RGB-identical pair remained within training. Resized copies and other views of one plant can still have different hashes. Physical leaf IDs are unavailable.
+The audit found 61,486 readable images and 39 PlantVillage-style labels, including healthy crops and one background class. SHA-256 gives each file a fingerprint of its bytes. It identified 190 groups comprising 402 byte-identical files. Split membership controls leakage. The original study assigned each duplicate group to one split. The expanded study first kept one representative per group, excluding 212 redundant paths, then formed the splits. I found zero cross-split matches by file bytes and by decoded RGB pixels at native resolution, including comparisons with PlantDoc. One RGB-identical pair remained within training. Resized copies and other views of one plant can still have different hashes. Physical leaf IDs are unavailable.
 
 I formed train, validation and test splits, applied the per-class caps, and assigned only the training indices to farms. Equal caps prevent common labels from dominating the global benchmark. Each simulated farm can still have imbalanced labels. The balanced holdout lets me compare classification across all 39 labels under the same test conditions.
 
 \subsection{What label skew means}
 
 Label skew means a class represents different shares of different farms' images. Apple scab could account for 40\% of one farm's photos and 5\% of another's. The difference changes which errors dominate each local objective and can pull updates in different directions \cite{hsu2019,karimireddy2020}. Lighting and background can also vary within a class. IID approximates equal class proportions. Dirichlet draws three shares per class that sum to one. A smaller $\alpha$ favors stronger concentration. In the original dominant case, 85\% went to a designated farm, changing by class, with 7.5\% each for the others before rounding.
+
+\subsection{Evaluation sequence and resources}
+
+The initial comparison used 60 and 100 training images per class under all four allocations and 150 per class under Dirichlet $\alpha=0.5$. I then tested protocol behavior with independent processes and a small data budget before expanding model training. I extended full LeafCNN training on a fixed 5,850-image pool and trained classifier heads on frozen visual features from 19,500 training images. PlantDoc was reserved for external evaluation in both shared-encoder studies.
+
+The experiments use Python, PyTorch, torchvision, NumPy and Pillow. Pika connects the independent processes to RabbitMQ. I executed the main learning runs on a Windows CPU workstation and used a Raspberry Pi for coordination and inference trials. The 96-step LeafCNN runs each took about 20 minutes under the recorded workload. Extracting the DINOv2 training features took about 67 minutes on the CPU. The later fits reused those features.
+
+\subsection{Course integration}
+
+The Artificial Intelligence component (ECMC1010, Manuel Eugenio Morocho Cayamcela) studies recognition under label skew and transfer to another image collection. Machine Learning (ECMC-COM-1110, Juan Pablo Astudillo Le\'on) contributes the training, hyperparameter selection and evaluation protocol. Distributed Systems (ECMC1019, Francisco Javier Hidrobo Torres) contributes the model-update transports, coordination policies and failure tests.
 
 \clearpage
 \subsection{Model, training, and round policy}
@@ -109,7 +146,7 @@ HTTP uses direct requests and requires all invited farms to reply \cite{rfc9110}
 
 \subsection{Measures and experimental records}
 
-Accuracy counts correct predictions and macro-F1 gives each label equal weight. Per-class recall gives the correct fraction within a true label. Validation stability is the population SD of successive changes in validation accuracy. Each experiment states its training budget. Supplementary Data S1 identifies the later validation runs and preserves their configurations, split hashes, round records, and outcomes.
+Accuracy is the fraction of correct predictions and permits comparison on matched holdouts. Macro-F1 averages the F1 of labels represented in the true test set, giving each label equal weight \cite{narasimhan2024}. Per-class recall shows which diseases the model misses. Validation stability is the population SD of successive changes in validation accuracy. Each experiment states its training budget. Supplementary Data S1 preserves configurations, split hashes, round records and outcomes.
 
 \begin{figure}[H]
 \centering
@@ -164,7 +201,7 @@ Accuracy counts correct predictions and macro-F1 gives each label equal weight. 
 \end{figure}
 
 \begin{table}[H]
-\caption{Mean test accuracy and macro-F1 over three seeds. Each row assigns the selected training pool differently across farms. The pooled reference trains on the entire pool. Both budgets use the same 780-image test split and the same 780-image validation split.}
+\caption{Mean test accuracy and macro-F1 over three seeds. At each budget, rows change the farm assignment of the same training pool. The pooled CNN sees the union. All rows use the same 780 validation and 780 test images.}
 \label{tab:learning-matrix}
 \centering\small
 \begin{tabular}{@{}lrrrr@{}}
@@ -687,11 +724,11 @@ Rotating the HTTP aggregator preserved the final LeafCNN model in matched trials
 \acknowledgments{This project was completed at Yachay Tech University for Machine Learning (ECMC-COM-1110), Distributed Systems (ECMC1019), and Artificial Intelligence (ECMC1010) in the second semester of 2026.}
 \institutionalreview{Not applicable.}
 \informedconsent{Not applicable.}
-\dataavailability{The \href{https://github.com/darioXxx32/IA_PROYECT}{project repository} identifies the implementation. The local PlantVillage-style collection has unverified provenance and redistribution terms. The PlantDoc records pin the source commit, labels, and file hashes.}
+\dataavailability{The \href{https://github.com/darioXxx32/IA_PROYECT}{project repository} provides code, configuration, split manifests and results. Exact retraining requires access to the original local collection with the paths and bytes in the recorded snapshot. The provenance and redistribution terms of that copy remain unverified. PlantDoc can be downloaded from the public revision pinned in the repository. The synthetic quickstart and the audit of saved metrics run independently of the original training images.}
 \conflictsofinterest{The author declares no conflicts of interest.}
 
 \reftitle{References}
-\begin{thebibliography}{16}
+\begin{thebibliography}{17}
 \small
 \setlength{\itemsep}{0pt}
 \setlength{\parskip}{0pt}
@@ -711,5 +748,6 @@ Rotating the HTTP aggregator preserved the final LeafCNN model in matched trials
 \bibitem{rfc9110} R. Fielding, M. Nottingham, and J. Reschke, ``HTTP Semantics,'' IETF RFC 9110, Jun. 2022, doi: 10.17487/RFC9110. Available: \url{https://www.rfc-editor.org/rfc/rfc9110.html}.
 \bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On Calibration of Modern Neural Networks,'' in \emph{Proc. ICML}, PMLR, vol. 70, pp. 1321--1330, 2017. Available: \url{https://proceedings.mlr.press/v70/guo17a.html}.
 \bibitem{oquab2024} M. Oquab et al., \emph{DINOv2: Learning Robust Visual Features without Supervision}, Transactions on Machine Learning Research, 2024. \url{https://openreview.net/forum?id=a68SUt6zFt}.
+\bibitem{narasimhan2024} H. Narasimhan et al., \emph{Consistent Multiclass Algorithms for Complex Metrics and Constraints}, Journal of Machine Learning Research, vol. 25, no. 367, pp. 1--81, 2024. \url{https://jmlr.org/papers/v25/22-1137.html}.
 \end{thebibliography}
 \end{document}

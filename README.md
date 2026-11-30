@@ -63,6 +63,8 @@ The [Python file, class, and function reference](documentacion/guia_tecnica/REFE
 
 ## Run after cloning
 
+For the instructor's review, see the [final requirements checklist](documentacion/CHECKLIST_ENTREGA.md).
+
 Clone this repository and run the commands from its root. The CPU setup below was verified on Windows with 64-bit Python 3.14. Install PyTorch and torchvision together so the wheel versions match. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
 
 ```powershell
@@ -99,4 +101,18 @@ Start the [saved results dashboard](http://127.0.0.1:8769/) and [LeafLab](http:/
 & .\venv\Scripts\python.exe -m federated.edge.farm_app
 ```
 
-The repository includes the LeafLab model package, source code, configurations, data manifests, and reference results. Full reproduction of the paper's PlantVillage-style training requires the original image collection under `dataset/`, with the same class folders and filenames as in the saved manifests. See the [data preparation instructions](federated/README.md). The [external validation instructions](federated/external_validation/README.md) cover downloading PlantDoc. The [RabbitMQ instructions](servidor/README.md) cover Docker, the coordinator, and the three farm terminals. Each new run writes its results and intermediate checkpoints locally.
+### Audit or retrain the reported experiments
+
+Recompute the paper's main accuracy and macro-F1 results from the saved confusion matrices. This command runs with Python's standard library immediately after cloning.
+
+```powershell
+python -m federated.analysis.verify_released_results
+```
+
+Full retraining requires the exact original PlantVillage-style image collection. Its public download and redistribution terms are unverified. Request access from the project author through the course channel, and place an authorized copy under `dataset/` with the original filenames and class folders. The following command checks that the original internal images used for the expanded MobileNetV3 and DINOv2 studies match the published fingerprints.
+
+```powershell
+python -m federated.analysis.verify_released_results --dataset dataset
+```
+
+Follow the [data preparation and training instructions](federated/README.md) for the archived configurations. The [external validation instructions](federated/external_validation/README.md) cover downloading the pinned PlantDoc revision. The [RabbitMQ instructions](servidor/README.md) cover Docker, the coordinator, and the three farm terminals. Each new run writes its results and intermediate checkpoints locally.
