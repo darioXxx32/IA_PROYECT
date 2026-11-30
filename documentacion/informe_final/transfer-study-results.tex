@@ -3,6 +3,26 @@
 \newcommand{\TransferTuning}{Validation selected a 192-unit head, dropout 0.15, learning rate 0.001, weight decay 0.0001, and $\mu=0.001$. FedProx validation macro-F1 ranged from 0.9396 to 0.9555 in the sweep.}
 \newcommand{\TransferTables}{
 \begin{table}[H]
+\caption{Main MobileNetV3 comparison with 19,500 training images and a common 2,496-image internal test. Accuracy and macro-F1 are mean $\pm$ population SD across three seeds. Best step is a pooled epoch or federated round.}
+\label{tab:expanded-test}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Learning method & Internal acc. (\%) & Internal macro-F1 & Best step\\\midrule
+Pooled, all images & $96.67\pm0.09$ & $0.967\pm0.001$ & 25--32\\
+FedAvg, IID & $97.05\pm0.11$ & $0.970\pm0.001$ & 26--46\\
+FedProx, IID & $97.00\pm0.06$ & $0.970\pm0.001$ & 26--46\\
+FedAvg, Dirichlet $\alpha=1.0$ & $96.38\pm0.24$ & $0.964\pm0.002$ & 32--45\\
+FedProx, Dirichlet $\alpha=1.0$ & $96.37\pm0.12$ & $0.963\pm0.001$ & 37--60\\
+FedAvg, Dirichlet $\alpha=0.5$ & $\mathbf{96.46}\pm0.15$ & $0.964\pm0.002$ & 42--49\\
+FedProx, Dirichlet $\alpha=0.5$ & $\mathbf{96.47}\pm0.17$ & $0.965\pm0.002$ & 42--61\\
+FedAvg, Shared quota & $96.55\pm0.09$ & $0.966\pm0.001$ & 35--54\\
+FedProx, Shared quota & $96.63\pm0.18$ & $0.966\pm0.002$ & 27--58\\
+Equal farms, $\alpha=0.5$ & $96.53\pm0.24$ & $0.965\pm0.002$ & 53--63\\
+\bottomrule\end{tabular}
+\end{table}
+}
+\newcommand{\TransferPartitionTable}{
+\begin{table}[H]
 \caption{Training allocation across the three simulated farms. Every row distributes the same 19,500 images. JSD is the mean pairwise divergence in bits.}
 \centering\small
 \begin{tabular}{@{}lrrr@{}}\toprule
@@ -11,23 +31,6 @@ IID & 6,513 / 6,513 / 6,474 & 39 / 39 / 39 & 0.000\\
 Dirichlet $\alpha=1.0$ & 5,646 / 6,978 / 6,876 & 39 / 39 / 39 & 0.259\\
 Dirichlet $\alpha=0.5$ & 5,824 / 6,085 / 7,591 & 37 / 39 / 39 & 0.386\\
 Shared quota & 6,028 / 6,207 / 7,265 & 39 / 39 / 39 & 0.169\\
-\bottomrule\end{tabular}
-\end{table}
-\begin{table}[H]
-\caption{Three seeds per row. Internal accuracy and macro-F1 are mean $\pm$ population SD. PlantDoc shows mean accuracy. Best step is a pooled epoch or a federated round.}
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Learning method & Internal acc. (\%) & Internal macro-F1 & PlantDoc (\%) & Best step\\\midrule
-Pooled, all images & $96.67\pm0.09$ & $0.967\pm0.001$ & 15.82 & 25--32\\
-FedAvg, IID & $97.05\pm0.11$ & $0.970\pm0.001$ & 16.67 & 26--46\\
-FedProx, IID & $97.00\pm0.06$ & $0.970\pm0.001$ & 15.68 & 26--46\\
-FedAvg, Dirichlet $\alpha=1.0$ & $96.38\pm0.24$ & $0.964\pm0.002$ & 16.95 & 32--45\\
-FedProx, Dirichlet $\alpha=1.0$ & $96.37\pm0.12$ & $0.963\pm0.001$ & 16.67 & 37--60\\
-FedAvg, Dirichlet $\alpha=0.5$ & $96.46\pm0.15$ & $0.964\pm0.002$ & 16.10 & 42--49\\
-FedProx, Dirichlet $\alpha=0.5$ & $96.47\pm0.17$ & $0.965\pm0.002$ & 15.11 & 42--61\\
-FedAvg, Shared quota & $96.55\pm0.09$ & $0.966\pm0.001$ & 17.37 & 35--54\\
-FedProx, Shared quota & $96.63\pm0.18$ & $0.966\pm0.002$ & 17.23 & 27--58\\
-Equal farms, $\alpha=0.5$ & $96.53\pm0.24$ & $0.965\pm0.002$ & 16.24 & 53--63\\
 \bottomrule\end{tabular}
 \end{table}
 }
@@ -52,8 +55,10 @@ Equal farms, $\alpha=0.5$ & $96.53\pm0.24$ & $0.965\pm0.002$ & 16.24 & 53--63\\
 \label{fig:transfer-early-stop}
 \end{figure}
 }
-\newcommand{\TransferInterpretation}{\textbf{Checkpoint selection.} Early stopping occurred in 30 of the 30 fits. For Figure~\ref{fig:transfer-early-stop}, FedAvg selected round 49 and stopped after 51 rounds and FedProx selected round 61 and stopped after 75 rounds. Feature extraction from the training set took 202.9~s on an Intel Core i7-1255U CPU with four PyTorch threads. Skewed FedAvg averaged 78.6~s per fit, including validation and checkpoint writing. Other jobs shared the CPU during parts of the campaign, so elapsed times describe the recorded run.
+\newcommand{\TransferValidation}{\textbf{Checkpoint selection.} Early stopping occurred in 30 of the 30 fits. For Figure~\ref{fig:transfer-early-stop}, FedAvg selected round 49 and stopped after 51 rounds and FedProx selected round 61 and stopped after 75 rounds. Feature extraction from the training set took 202.9~s on an Intel Core i7-1255U CPU with four PyTorch threads. Skewed FedAvg averaged 78.6~s per fit, including validation and checkpoint writing. Other jobs shared the CPU during parts of the campaign, so elapsed times describe the recorded run.
 
+\textbf{Result.} At $\alpha=0.5$, pooled training reached 96.67\% internal accuracy. FedAvg and FedProx reached 96.46\% and 96.47\%, respectively. The weakest mean FedAvg class recall was 78.65\% for tomato early blight. The matched short-recipe check is in Appendix~\ref{app:matched-recipes}. Experiment~3 reports the external scores for both encoders.}
+\newcommand{\TransferMatchedRecipes}{
 \textbf{Common-test recipe check.} I repeated the 150-image LeafCNN recipe with all three training methods. Pooled training ran for 20 epochs. The federated fits used 20 rounds of one local epoch at $\alpha=0.5$. Table~\ref{tab:matched-recipes} uses the same seed and 2,496 test images for both recipes. The original and expanded training pools differ, and the comparison changes data volume, representation and optimization jointly.
 
 \begin{table}[H]
@@ -67,7 +72,6 @@ FedAvg & 15.63 / 0.1146 & 96.39 / 0.9636\\
 FedProx & 13.22 / 0.0808 & 96.59 / 0.9657\\
 \bottomrule\end{tabular}
 \end{table}
-
-\textbf{Class-level and external errors.} At $\alpha=0.5$, the weakest mean FedAvg internal recall was 78.65\% (Tomato / Early blight). On 236 PlantDoc images the pooled accuracy was 15.82\% (macro-F1 0.176). Skewed FedAvg and FedProx reached 16.10\% and 15.11\%. The pooled models assigned 37.15\% of PlantDoc predictions to labels absent from its mapped test set. All 39 scores were eligible to win. External macro-F1 averages over the represented labels.}
+}
 \newcommand{\TransferDiscussion}{Moving from IID to $\alpha=0.5$ changed accuracy by -0.59 percentage points for FedAvg and -0.52 for FedProx. The shared quota reduced JSD from 0.386 to 0.169 bits and changed accuracy relative to the skewed case by +0.09 percentage points for FedAvg and +0.16 for FedProx. Equal farm weighting changed skewed FedAvg by +0.07 points. These shifts describe this fixed allocation and the three model seeds.}
 \newcommand{\TransferConclusion}{the expanded recipe reached 96.67\% internal accuracy for pooled training and 96.46\% and 96.47\% for FedAvg and FedProx at $\alpha=0.5$. Pooled accuracy on PlantDoc was 15.82\%, confirming that the internal result does not establish robust field performance.}

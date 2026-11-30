@@ -24,13 +24,13 @@ Both recipes use the same 2,496 test images and seed 20261130. The two federated
 | FedAvg | 15.63% | 96.39% |
 | FedProx | 13.22% | 96.59% |
 
-This single-seed recipe check uses the expanded study's holdout. The archived Experiment 1 reports its original 780-image holdout and three seeds. Changes in image count, representation, optimization, and training schedule all contribute to the recipe difference.
+This single-seed recipe check uses the expanded study's holdout. Appendix A of the paper reports the historical pilot's original 780-image holdout and three seeds. Changes in image count, representation, optimization, and training schedule all contribute to the recipe difference.
 
 [Full metrics](summary.json) · [Per-run records](runs/) · [Tuning selection](tuning/selection.json) · [Exact-image overlap audit](image-overlap-audit.json) · [Matched LeafCNN reference](reference-leafcnn/experiment_results.json)
 
 ## Protocol
 
-Experiments 1 and 12 use the same federated round structure. Each participant starts from the global model, trains on its assigned rows, and contributes a state to the weighted average. Experiment 1 fits the full LeafCNN using local RGB inputs. Experiment 12 trains only the head of a frozen MobileNetV3-Small encoder. It fits a 118,311-parameter head with two local epochs per round. Each farm restarts AdamW every round and FedProx anchors the head to the round's starting parameters. Pooled training fits the same head with all selected training examples and keeps its AdamW state across epochs.
+The historical pilot and the 500-image Experiment 1 use the same federated round structure. Each participant starts from the global model, trains on its assigned rows, and contributes a state to the weighted average. The pilot fits the full LeafCNN using local RGB inputs. The expanded experiment trains the head of a frozen MobileNetV3-Small encoder. It fits a 118,311-parameter head with two local epochs per round. Each farm restarts AdamW every round and FedProx anchors the head to the round's starting parameters. Pooled training fits the same head with all selected training examples and keeps its AdamW state across epochs.
 
 The expanded runner computes the features centrally for the simulation. The farm updates and averaging run in memory in one process. The HTTP and RabbitMQ results in the paper use LeafCNN and come from separate process-level experiments.
 

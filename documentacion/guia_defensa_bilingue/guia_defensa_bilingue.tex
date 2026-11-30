@@ -229,8 +229,14 @@ Anillo / Ring & Intercambio simulado con la vecina y tres modelos al final. & Si
 
 \section{Experimentos y resultados / Experiments and results}
 \label{sec:experiments}
-\B{\textbf{Rúbrica (2 puntos).} Para cada flujo explico la pregunta, el control, la secuencia de archivos, lo observado y el lugar donde puedo verificarlo. En el artículo, el Experimento 1 incluye las matrices FedAvg/FedProx y su referencia centralizada. El Experimento 2 muestra las curvas de 15 rondas.}
-{\textbf{Rubric (2 points).} For each workflow I explain the question, control, sequence of files, observed outcome, and where to verify it. In the paper, Experiment 1 includes the FedAvg/FedProx matrices and the pooled CNN baseline. Experiment 2 shows the 15-round trajectories.}
+\B{\textbf{Rúbrica (2 puntos).} Para cada flujo explico el control, lo observado y dónde verificarlo. Empiezo la defensa con los experimentos 1–3 del artículo. Las matrices de presupuestos pequeños pertenecen al piloto del Apéndice A.}
+{\textbf{Rubric (2 points).} For each workflow I explain the control, what happened and where to verify it. I open the defense with Experiments 1–3 of the paper. The smaller training budgets belong to the pilot in Appendix A.}
+
+\Topic{Resultados que presento primero}{Results I present first}
+\B{Con 500 imágenes por clase, 19.500 de entrenamiento y tres semillas, MobileNetV3 congelado alcanzó 96,46\,\% con FedAvg y 96,47\,\% con FedProx frente a 96,67\,\% centralizado. En los tres casos se entrenó el clasificador y se eligió el checkpoint con validación. Con el mismo test, DINOv2 obtuvo 98,34\,\% y 98,36\,\% en las dos variantes federadas. En PlantDoc bajaron a 32,06\,\% y 33,47\,\%, respectivamente.}
+{With 500 images per class, 19,500 training images and three seeds, frozen MobileNetV3 reached 96.46\% with FedAvg and 96.47\% with FedProx, compared with 96.67\% for pooled training. Each method trained the classifier and selected its checkpoint using validation. On the same internal test, DINOv2 reached 98.34\% and 98.36\% with the federated methods. On PlantDoc, they reached 32.06\% and 33.47\%, respectively.}
+\B{También repetí LeafCNN completa con las mismas imágenes y semilla de la referencia corta. El entrenamiento de 96 rondas alcanzó 69,19\,\% para FedAvg y 70,19\,\% para FedProx. Los valores de 14,91\,\% y 15,85\,\% del piloto usan otro test de 780 imágenes. Para cuantificar la mejora uso las comparaciones de la misma prueba.}
+{I also repeated full LeafCNN on the same images and seed as the short reference. The 96-round schedule reached 69.19\% for FedAvg and 70.19\% for FedProx. The 14.91\% and 15.85\% pilot values use a different 780-image test. I quantify improvements using paired comparisons on the same test.}
 
 \Topic{Qué campañas estoy comparando}{Which experimental campaigns I compare}
 \B{Uso tres tipos de evidencia. Las matrices de semillas responden preguntas de calidad y comparan modelos en el mismo test. La validación de diez épocas por granja y ronda comprueba que los caminos de ejecución, guardado y fallo siguen funcionando con una carga mayor por mensaje. PlantDoc y LeafLab usan modelos congelados para probar transferencia o inferencia. En esta guía enumero once flujos porque separo sus entradas, artefactos y tipos de ejecución. Algunas fichas del dashboard reúnen varios flujos.}
@@ -495,8 +501,8 @@ $matrix = 'servidor/results/rebuild-100'
 \B{A 100 imágenes por clase, el descenso de FedAvg de IID a $\alpha=0.5$ es de 17.48 puntos porcentuales con el mismo test. A 150 por clase, FedProx supera a FedAvg en 0.94 puntos porcentuales de media, con una semilla en sentido contrario. Las desviaciones de la tabla describen variación entre tres casos. Para hablar de una etiqueta concreta abro su recall y cuento los aciertos sobre su soporte.}
 {At 100 images per class, FedAvg loses 17.48 percentage points from IID to $\alpha=0.5$ on the same test set. At 150 images per class, FedProx leads FedAvg by 0.94 percentage points on average, with one seed going the other way. The table's standard deviations describe variation across three runs. To discuss a specific label, I show its recall and count correct predictions against that label's support.}
 \item[Fallo en mitad de la ronda / Mid-round failure]
-\B{En la gráfica del Experimento 5 señalo que la ronda 1 deja una versión confirmada y la ronda 2 no pasa la barrera cuando Farm 3 devuelve el error inyectado. Las pruebas AMQP distinguen esperar granjas antes del envío y esperar FitRes después del envío. En el caso parcial invité dos granjas y configuré quórum dos. En los casos de plazo mantuve el requisito de tres, con dos disponibles.}
-{In the plot for Experiment 5, I show that round 1 leaves a committed version and round 2 falls short of the barrier after Farm 3 returns the injected error. The AMQP trials distinguish waiting for farms before dispatch from waiting for FitRes afterward. The partial scenario invites two farms and sets quorum to two. The timeout scenarios retain a three-farm requirement with two available.}
+\B{En la gráfica del Experimento 7 señalo que la ronda 1 deja una versión confirmada y la ronda 2 no pasa la barrera cuando Farm 3 devuelve el error inyectado. Las pruebas AMQP distinguen esperar granjas antes del envío y esperar FitRes después del envío. En el caso parcial invité dos granjas y configuré quórum dos. En los casos de plazo mantuve el requisito de tres, con dos disponibles.}
+{In the plot for Experiment 7, I show that round 1 leaves a committed version and round 2 falls short of the barrier after Farm 3 returns the injected error. The AMQP trials distinguish waiting for farms before dispatch from waiting for FitRes afterward. The partial scenario invites two farms and sets quorum to two. The timeout scenarios retain a three-farm requirement with two available.}
 \item[Transferencia y confianza / Transfer and confidence]
 \B{En PlantDoc se evalúan 27 etiquetas mapeadas, pero el clasificador todavía produce 39 logits. Una predicción puede salir de las clases mapeadas y contar como incorrecta. En las tres semillas de 150, la cobertura media de las etiquetas mapeadas fue 64.55\,\%, con 4.10\,\% de acierto total. El tamaño, las clases y las condiciones de captura cambian frente al test interno. Ajustar una temperatura en validación cambia las puntuaciones de confianza sin cambiar su orden para una temperatura positiva.}
 {PlantDoc evaluates 27 mapped labels, but the classifier still produces 39 logits. A prediction can fall outside the mapped labels and count as incorrect. Across the three 150-image seeds, mean coverage of mapped labels was 64.55 percent, with 4.10 percent overall accuracy. Dataset size, label coverage, and capture conditions differ from the internal test. A positive temperature fitted on validation changes confidence scores while preserving their ranking.}
@@ -540,18 +546,18 @@ Artículo / Paper & Qué señalo & What I point to\\
 P. 1. Resumen e introducción / Abstract and Introduction
 & Explico qué problema crea un reparto desigual y qué preguntas separé. El enlace al repositorio está al final del resumen.
 & I explain what uneven label splits change and which questions I separated. The repository link is at the end of the abstract.\\
-Metodología y Experimento 6 / Methods and Experiment 6
+Metodología y Experimento 8 / Methods and Experiment 8
 & Sigo una clase del dataset a su partición. El diagrama de RabbitMQ muestra la ruta de FitIns y FitRes.
 & I trace one label to its partition. The RabbitMQ diagram shows the path of FitIns and FitRes.\\
 Experimentos 1–3 / Experiments 1–3
-& Comparo métodos con el mismo test en el Experimento 1. El 2 distingue las curvas de validación global y entrenamiento local. El 3 compara ponderaciones.
-& I compare methods on the same test in Experiment 1. Experiment 2 distinguishes global validation and local training curves. Experiment 3 compares weighting rules.\\
+& Presento el estudio de 500 imágenes por clase, la comparación de 96 rondas de LeafCNN y la prueba interna y externa con DINOv2.
+& I present the 500-image-per-class study, the 96-round LeafCNN comparison and the internal and external DINOv2 evaluation.\\
 Experimentos 4–9 / Experiments 4–9
-& Muestro la rotación y la conservación de versión HTTP. Paso a los plazos AMQP y explico qué se simuló en la jerarquía y el anillo.
-& I show rotation and retained HTTP versions, then the AMQP deadlines. I explain what was simulated in the hierarchy and ring.\\
-Experimentos 10–12 y conclusiones / Experiments 10–12 and conclusions
-& Distingo la latencia en la Pi, la prueba externa y la ampliación con 500 fotos por clase. Cierro con el alcance de cada cifra.
-& I distinguish Pi latency, external testing and the expanded trial at 500 photos per class. I close with the scope of each measurement.\\
+& Señalo las curvas, las ponderaciones, la rotación HTTP y las pruebas de fallo y quórum.
+& I point to training curves, weighting schemes, HTTP rotation and the failure and quorum trials.\\
+Experimentos 10–13 y conclusiones / Experiments 10–13 and conclusions
+& Explico jerarquía, anillo, transferencia inicial y latencia en la Pi. El Apéndice A documenta el piloto.
+& I explain hierarchy, the ring, early transfer and Pi latency. Appendix A records the pilot.\\
 \bottomrule
 \end{tabularx}}
 
@@ -574,8 +580,8 @@ Experimentos 10–12 y conclusiones / Experiments 10–12 and conclusions
 \B{Registré macro-F1 en un conjunto de validación después de cada época centralizada o ronda federada. Después de 14 observaciones sin una mejora mayor a 0.0005 sobre la última mejora aceptada, terminé el ajuste y guardé la versión con mayor macro-F1 observado. La prueba se consultó después de seleccionar las versiones.}
 {I recorded validation macro-F1 after each pooled epoch or federated round. After 14 checks without an improvement above 0.0005 over the last accepted improvement, training ended and the checkpoint with the highest observed macro-F1 was retained. Test scoring followed selection.}
 \item[¿La ampliación sigue siendo federada? / Is the expanded run still federated?]
-\B{Sí. Cada granja parte del mismo clasificador global, ajusta sus pesos con sus propios ejemplos y devuelve los pesos para el promedio. El Experimento 1 ajusta toda LeafCNN. El Experimento 12 conserva fijo el extractor MobileNetV3 y ajusta solo el clasificador. Las granjas del Experimento 12 se simulan en un proceso. El tráfico HTTP y RabbitMQ se midió aparte con LeafCNN.}
-{Yes. Each farm starts with the same global classifier, updates its weights using its own examples and returns the weights for averaging. Experiment 1 fits all LeafCNN layers. Experiment 12 keeps the MobileNetV3 encoder fixed and fits the classifier head. Experiment 12 simulates the farms in one process. HTTP and RabbitMQ traffic was measured separately using LeafCNN.}
+\B{Sí. Cada granja parte del mismo clasificador global, ajusta sus pesos con sus propios ejemplos y devuelve los pesos para el promedio. El Experimento 1 conserva fijo MobileNetV3 y ajusta solo el clasificador en una simulación. El Experimento 2 ajusta toda LeafCNN. El tráfico HTTP y RabbitMQ se midió aparte con LeafCNN.}
+{Yes. Each farm starts with the same global classifier, updates its weights using its own examples and returns the weights for averaging. Experiment 1 keeps MobileNetV3 frozen and trains the classifier in a simulation. Experiment 2 fits all LeafCNN layers. HTTP and RabbitMQ traffic was measured separately using LeafCNN.}
 \item[¿Qué queda en cada granja? / What stays at each farm?]
 \B{Sus índices, fotos disponibles, instancia de la CNN, tensores locales y estado de entrenamiento. En la ronda recibe el estado global y devuelve pesos entrenados y metadatos.}
 {Its indices, available photos, CNN instance, local tensors, and training state. In a round it receives global weights and returns trained weights and metadata.}

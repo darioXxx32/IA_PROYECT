@@ -1,14 +1,14 @@
 % Generated from the audited training-improvement summary.
-\newcommand{\LearningAbstract}{With a longer LeafCNN recipe, FedAvg and FedProx reached 69.19\% and 70.19\% internally. With DINOv2, their mean PlantDoc accuracies were 32.06\% and 33.47\%, respectively.}
+\newcommand{\LearningAbstract}{With 19,500 training images and frozen DINOv2 features, FedAvg and FedProx averaged 98.34\% and 98.36\% accuracy on the internal test across three seeds. Their PlantDoc accuracies were 32.06\% and 33.47\%. Extending full LeafCNN training to 96 rounds yielded 69.19\% and 70.19\% internally.}
 \newcommand{\LeafExtensionTable}{
 \begin{table}[H]
-\caption{Internal test accuracy (\%) and macro-F1 for LeafCNN trained from scratch on the same data and seed. The final column gives the selected and completed step, in epochs for pooled training and rounds for federated training.}
+\caption{Internal test accuracy (\%) and macro-F1 for full LeafCNN on the same 5,850 training images and 2,496 test images. The final column gives the selected and completed step, in epochs for pooled training and rounds for federated training.}
 \centering\small
 \begin{tabular}{@{}lrrr@{}}\toprule
 Method & 20-step reference & Extended schedule & Selected / completed\\\midrule
 Pooled & 52.44 / 0.5141 & 84.54 / 0.8437 & 92 / 96\\
-FedAvg & 15.63 / 0.1146 & 69.19 / 0.6744 & 92 / 96\\
-FedProx & 13.22 / 0.0808 & 70.19 / 0.6877 & 92 / 96\\
+FedAvg & 15.63 / 0.1146 & \textbf{69.19} / 0.6744 & 92 / 96\\
+FedProx & 13.22 / 0.0808 & \textbf{70.19} / 0.6877 & 92 / 96\\
 \bottomrule\end{tabular}
 \end{table}
 }
@@ -53,5 +53,5 @@ FedAvg, equal farm weights & 98.26 & 16.24 & 32.20 & 0.324\\
 }
 \newcommand{\DinoTuning}{The selected head used 192 hidden units, learning rate 0.001, weight decay 0.0001, dropout 0.15, and $\mu=0.001$ for FedProx. The comparison includes 18 final fits over three seeds. Extracting the training features took 66.8 minutes on the CPU under the recorded workload. The cache was reused across fits. Validation independently selected the same head hyperparameters and proximal coefficient for both encoders.}
 \newcommand{\DinoFinding}{At $\alpha=0.5$, the changes on PlantDoc were +15.96 and +18.36 percentage points for FedAvg and FedProx. For skewed FedAvg, the three paired changes were +14.41, +16.10, +17.37 points. Its DINOv2 classifier assigned 83.62\% of predictions to labels represented on PlantDoc. Predictions outside the mapped label set count as errors in accuracy.}
-\newcommand{\LearningConclusion}{Under skew, the extended LeafCNN recipe moved FedAvg from 15.63\% to 69.19\% and FedProx from 13.22\% to 70.19\% on the common internal test. The frozen DINOv2 comparison measured 32.06\% for skewed FedAvg and 33.47\% for skewed FedProx on PlantDoc. These results bound the observed improvement to the evaluated data and support further work on transfer between image collections.}
+\newcommand{\LearningConclusion}{With 500 training images per class under label skew, mean internal accuracy over three seeds reached 96.46\% for FedAvg and 96.47\% for FedProx with MobileNetV3 features, and 98.34\% and 98.36\% with DINOv2 features. The extended full LeafCNN runs reached 69.19\% and 70.19\% on the common internal test with 150 training images per class. With DINOv2, PlantDoc accuracy remained 32.06\% for FedAvg and 33.47\% for FedProx. This external gap limits the evidence for deployment on field images.}
 \newcommand{\LearningDiscussion}{The training changes to LeafCNN narrowed the pooled--FedAvg accuracy gap from 36.82 to 15.34 percentage points on the same holdout. Comparing encoders is a separate question about representation and external transfer. The full-model rerun and the shared-encoder study differ in the weights optimized on each farm.}

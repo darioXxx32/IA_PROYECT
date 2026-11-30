@@ -3,10 +3,10 @@
 - [Informe compilado](FINAL_RESULTS_REPORT.pdf)
 - [Fuente LaTeX](FINAL_RESULTS_REPORT.tex)
 - [ZIP del proyecto para importar a Overleaf](FINAL_RESULTS_REPORT_Overleaf.zip)
-- La sección **Experimental Results** presenta cada experimento con su pregunta, configuración y evidencia. **S1** identifica la validación con diez épocas locales. **S2** registra la ampliación a 500 imágenes por clase y la selección por validación. Los puntos de entrada están en el [README general](../../README.md#experiment-entry-points).
+- La sección **Experimental Results** comienza con la evaluación ampliada. Los experimentos 1–3 cubren 500 imágenes por clase con MobileNetV3, 96 rondas con LeafCNN completa y la comparación con DINOv2 en el test interno y PlantDoc. Los apéndices conservan el piloto y la comparación con la receta corta. **S1** identifica la validación de diez épocas locales. **S2** registra la ampliación y selección por validación. Los puntos de entrada están en el [README general](../../README.md#experiment-entry-points).
 - [Protocolo y comandos del experimento ampliado](../../federated/results/transfer-study-20261129/README.md)
-- [Experimento 13, entrenamiento completo de LeafCNN](../../federated/results/transfer-study-20261129/leafcnn-extension/README.md)
-- [Experimento 14, evaluación con DINOv2](../../federated/results/dinov2-study-20261129/README.md)
+- [Experimento 2, entrenamiento completo de LeafCNN](../../federated/results/transfer-study-20261129/leafcnn-extension/README.md)
+- [Experimento 3, evaluación con DINOv2](../../federated/results/dinov2-study-20261129/README.md)
 - [Auditoría de datos, checkpoints y comparaciones emparejadas](../../federated/results/learning-improvements-20261129.json)
 - [Checklist final de la consigna y de reproducción](../CHECKLIST_ENTREGA.md)
 
@@ -14,11 +14,11 @@
 
 | Observación del profesor | Dónde se responde |
 |---|---|
-| Definir el problema y explicar qué significa el sesgo | La introducción formula las preguntas. La metodología define el sesgo de etiquetas y el Experimento 12 muestra el reparto real de la sarna del manzano antes y después de la cuota. |
+| Definir el problema y explicar qué significa el sesgo | La introducción formula las preguntas. La metodología define el sesgo de etiquetas y el Experimento 1 muestra el reparto real de la sarna del manzano antes y después de la cuota. |
 | Sustentar la contribución con literatura | **Literature Review and Contribution** conecta FedAvg, FedProx, la deriva local, la fuga de datos y la evaluación en PlantDoc con el diseño de los experimentos. |
 | Explicar qué hace SHA-256 | **Dataset and split order** distingue la huella del archivo de la regla que separa los conjuntos. La auditoría complementaria compara también los píxeles RGB decodificados. |
-| Mostrar los tres flujos y aclarar las particiones de la tabla original | El Experimento 1 incluye los carriles de CNN centralizada, FedAvg y FedProx. Su tabla de particiones indica qué conjuntos se mantienen fijos y qué reparto cambia por fila. |
-| Mejorar el entrenamiento y medir el efecto | El Experimento 12 amplía a 500 imágenes por clase y ajusta hiperparámetros por validación. El Experimento 13 extiende LeafCNN a 96 pasos con selección por macro-F1 y compara las tres configuraciones sobre la misma prueba. El Experimento 14 mide la transferencia a PlantDoc con un segundo codificador y las mismas imágenes y semillas. |
+| Mostrar los tres flujos y aclarar las particiones de la tabla original | La Figura 2 incluye los carriles de CNN centralizada, FedAvg y FedProx. Las tablas del apéndice detallan el piloto. El Experimento 1 muestra la asignación de las 19.500 imágenes del estudio ampliado. |
+| Mejorar el entrenamiento y medir el efecto | El Experimento 1 amplía a 500 imágenes por clase y ajusta hiperparámetros por validación. El Experimento 2 extiende LeafCNN a 96 pasos con selección por macro-F1 y compara las tres configuraciones sobre la misma prueba. El Experimento 3 mide la transferencia a PlantDoc con un segundo codificador y las mismas imágenes y semillas. |
 | Facilitar la reproducción | El artículo en MDPI, los registros S1 y S2 y la guía de reproducción documentan las configuraciones, los checkpoints y los resultados por corrida. El enlace al repositorio aparece al final del resumen. |
 
 ## Recursos de compilación y evidencia

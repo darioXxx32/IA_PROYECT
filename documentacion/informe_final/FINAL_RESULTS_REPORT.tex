@@ -169,14 +169,6 @@ Accuracy is the fraction of correct predictions and permits comparison on matche
 \label{fig:data-lifecycle}
 \end{figure}
 
-\clearpage
-\section{Experimental Results}
-
-\subsection{Experiment 1. Original LeafCNN Comparison under Label Skew}
-\label{exp:learning}
-
-\textbf{Question and setup.} How do label allocation and the local objective affect classification? Each federated fit used \textbf{20 rounds with one local epoch per round}. The pooled CNN used \textbf{20 epochs}. Each simulated farm trained all LeafCNN layers on its local $48\times48$ images and kept its Adam state across rounds. FedAvg and FedProx averaged the full model by sample count, with $\mu=0.01$ for FedProx. Validation and test used 780 images each. The 60- and 100-image conditions used four partitions and three seeds each. The 150-image condition used three seeds at Dirichlet $\alpha=0.5$ and 5,850 training images.
-
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[lane/.style={exp box, text width=27mm, minimum height=8mm},
@@ -200,43 +192,55 @@ Accuracy is the fraction of correct predictions and permits comparison on matche
 \label{fig:exec-learning}
 \end{figure}
 
-\begin{table}[H]
-\caption{Mean test accuracy and macro-F1 over three seeds. At each budget, rows change the farm assignment of the same training pool. The pooled CNN sees the union. All rows use the same 780 validation and 780 test images.}
-\label{tab:learning-matrix}
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{60 images per class} & \multicolumn{2}{c}{100 images per class}\\
-Partition or baseline & FedAvg & FedProx & FedAvg & FedProx\\
-\midrule
-IID & 20.60\% / .1580 & 18.46\% / .1370 & 29.23\% / .2506 & 28.42\% / .2371\\
-Dirichlet $\alpha=1.0$ & 8.85\% / .0408 & 7.39\% / .0276 & 12.74\% / .0761 & 10.81\% / .0637\\
-Dirichlet $\alpha=0.5$ & 5.77\% / .0225 & 4.79\% / .0129 & 11.75\% / .0737 & 8.55\% / .0482\\
-Class-dominant & 5.00\% / .0217 & 3.76\% / .0111 & 8.89\% / .0493 & 9.66\% / .0517\\
-Pooled CNN & \multicolumn{2}{c}{37.48\% / .3452} & \multicolumn{2}{c}{47.52\% / .4525}\\
-\bottomrule
-\end{tabular}
-\end{table}
+\clearpage
+\section{Experimental Results}
 
-\begin{table}[H]
-\caption{Test metrics at 150 training images per class and Dirichlet $\alpha=0.5$. Mean $\pm$ population SD across three seeds.}
-\label{tab:150}
-\centering\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Method & Accuracy (\%) & Macro-F1\\
-\midrule
-Pooled CNN & $51.54\pm2.20$ & $0.4955\pm0.0257$\\
-FedAvg & $14.91\pm3.23$ & $0.0912\pm0.0307$\\
-FedProx & $15.85\pm4.08$ & $0.1021\pm0.0415$\\
-\bottomrule
-\end{tabular}
-\end{table}
+The first three experiments report the final learning evaluation. Experiment~1 tests 500 training images per class against the pooled baseline. Experiment~2 varies the training recipe while keeping the original LeafCNN and data. Experiment~3 evaluates external transfer on PlantDoc. Appendix~\ref{exp:learning} preserves the preliminary results.
 
-\textbf{Interpretation.} At 100 images per class, moving from IID to $\alpha=0.5$ reduced FedAvg accuracy by 17.48 percentage points. At 150 images per class, the paired FedProx changes were $+2.05$, $-0.51$, and $+1.28$ points. FedAvg and FedProx had 12 and 9 labels with zero recall in all three seeds, respectively, including apple scab in both cases. Mean validation stability at 150 was 1.26 and 1.24 percentage points, respectively. At 100, the corresponding values were 1.46 and 1.68 at $\alpha=1.0$, and 1.17 and 1.08 at $\alpha=0.5$. Small changes between rounds can accompany low test accuracy. At 150, mean elapsed time was 193.5\,s per pooled run and 698.3\,s per run containing both federated methods, including evaluation and output.
+\subsection{Experiment 1. Main Comparison with 500 Training Images per Class}
+\label{exp:transfer}
+
+\textbf{Question and setup.} Can a larger training set, pretrained features and tuned training reduce the classification gap? I use 19,500 training images (500 per class) and 2,496 each for validation and test. Three seeds vary initialization and minibatch order on fixed splits. A frozen ImageNet-pretrained MobileNetV3-Small maps each $160\times160$ image to 576 features. One process precomputes the features. All methods start from an equivalently seeded, untrained head. Pooled training uses all training features. In FedAvg and FedProx, each farm starts the round from the common global head and trains it on its assigned features and labels. The main paths average head weights by sample count. The equal-farm control changes only the averaging rule. FedProx applies its penalty to the head. The network trials use the earlier LeafCNN.
+
+\textbf{Tuning and stopping.} Four head and optimizer configurations were ranked by mean validation macro-F1 across pooled training and skewed FedAvg. The FedProx sweep tested $\mu\in\{0.001,0.01,0.05,0.1\}$. Pooled training kept its AdamW state across epochs. Each farm started with a fresh AdamW optimizer every round. The caps were 160 pooled epochs or 80 rounds of two local epochs. Training stopped after 14 validation checks without a macro-F1 improvement above 0.0005 over the last qualifying score. I selected the checkpoint with highest validation macro-F1, using lower loss to break ties, then scored the internal test and PlantDoc. \TransferTuning{}
+
+\TransferTables
 
 \clearpage
-\subsection{Experiment 2. Round-by-Round Training over RabbitMQ}
+\subsubsection{Experiment 1 continued. Label Coverage and Checkpoint Selection}
+\textbf{Shared class quota.} I mix 70\% of the realized $\alpha=0.5$ shares with 30\% uniform assignment. For apple scab, the counts change from $0/166/334$ to $50/166/284$. The same 500 examples are assigned once. Mean pairwise Jensen--Shannon divergence (JSD) measures how different the farms' label proportions are across all classes.
+
+\TransferPartitionTable
+\TransferCurve
+\TransferValidation
+
+\clearpage
+\subsection{Experiment 2. Extended Training of Full LeafCNN}
+\label{exp:full-leaf-extension}
+
+\textbf{Question and setup.} Can training the full CNN longer improve FedAvg and FedProx with the same skewed farm assignment? I fixed the architecture, 5,850 training images, $48\times48$ input size, Dirichlet $\alpha=0.5$ assignment, validation and test manifests, and seed 20261130 from the 20-step reference in Appendix~\ref{app:matched-recipes}. Each federated farm trained all LeafCNN layers on its assigned images. Both methods kept Adam state per farm and averaged complete model states by sample count. FedProx used $\mu=0.01$, as in the reference.
+
+\textbf{Training changes.} The limit was 96 pooled epochs or 96 federated rounds. I kept one local epoch per round to limit the number of consecutive updates on a skewed partition \cite{karimireddy2020}. The learning rate followed a cosine decay from 0.003 toward 0.0003. Images were scaled to $[-1,1]$. Local training applied random horizontal flips, brightness and contrast variation. Validation ran after the first step and every four steps. Patience was six checks with a minimum macro-F1 gain of 0.0005. I scored the best validation checkpoint on the test set.
+
+\LeafExtensionTable
+\LeafExtensionCurve
+
+\textbf{Interpretation.} \LeafExtensionFinding{}
+
+\clearpage
+\subsection{Experiment 3. External Transfer with Frozen DINOv2}
+\label{exp:dinov2}
+
+\textbf{Question and setup.} Can a different frozen representation improve external classification with the same source and test examples? I used DINOv2 ViT-S/14, a self-supervised pretrained encoder \cite{oquab2024}, with $140\times140$ RGB input. A 384-element class token and the mean of the 384-element patch vectors form a 768-element feature vector. Each simulated farm trained only the classifier on its assigned features. The MobileNetV3 reference and the new study use the same 19,500 training images, three seeds, and the same internal and PlantDoc holdouts. The same skew and shared-quota farm assignments were checked by manifest hash. Training and tuning used only the local collection.
+
+\textbf{Training and selection.} I reused the four candidate heads and a four-value FedProx sweep. I allowed 200 pooled epochs or 100 rounds with two local epochs, with the same validation-based patience of 14 checks. \DinoTuning{} The paired comparison changes the encoder, input size and fitted optimization schedule together.
+
+\DinoComparisonTable
+
+\textbf{Result and scope.} \DinoFinding{} PlantDoc is a small external benchmark. Its results estimate transfer to the recorded collection and label mapping.
+
+\clearpage
+\subsection{Experiment 4. Round-by-Round Training over RabbitMQ}
 \label{exp:traces}
 
 \textbf{Question and setup.} What progress does the dashboard record during a RabbitMQ training run? The two saved trajectories used \textbf{15 rounds with ten local epochs per round}, Dirichlet $\alpha=0.5$, and 468 training, 195 validation, and 195 test images. FedAvg and FedProx used sample weighting. The dashboard recorded global validation accuracy and loss after aggregation. Farm curves use the local models evaluated on their own training images.
@@ -256,7 +260,7 @@ FedProx & $15.85\pm4.08$ & $0.1021\pm0.0415$\\
 
 
 \clearpage
-\subsection{Experiment 3. Weighting by Sample Count versus Equal Farm Weight}
+\subsection{Experiment 5. Weighting by Sample Count versus Equal Farm Weight}
 \label{exp:weighting}
 
 \textbf{Question and setup.} Does giving each farm equal weight change the FedAvg result? The main comparison used \textbf{20 rounds with one local epoch per round}, 60 training images per class (2,340 total), and 780 images each for validation and test. I held the local loss, model, starting weights, and farm assignment fixed within each pair. The twelve pairs covered three seeds for each of four partitions.
@@ -305,7 +309,7 @@ Class-dominant & 5.00\% & 5.60\%\\
 \end{figure}
 
 \clearpage
-\subsection{Experiment 4. Fixed versus Rotating HTTP Aggregator}
+\subsection{Experiment 6. Fixed versus Rotating HTTP Aggregator}
 \label{exp:rotation}
 
 \textbf{Question and setup.} Does moving the aggregator between farms change the final model? Both paths used direct HTTP, sample-weighted FedAvg, identical starting weights within each pair, and all three replies per round. The main matrix used \textbf{four rounds with two local epochs per round}, 975 training images, 312 validation images, and 312 test images. It paired three seeds with IID, Dirichlet $\alpha=1.0$, and Dirichlet $\alpha=0.5$.
@@ -353,7 +357,7 @@ Dirichlet $\alpha=0.5$ & 3.31\% & 3.31\% & 3/3\\
 \end{figure}
 
 \clearpage
-\subsection{Experiment 5. Worker Failure during an HTTP Round}
+\subsection{Experiment 7. Worker Failure during an HTTP Round}
 \label{exp:dropout}
 
 \textbf{Question and setup.} Which model survives when an invited worker fails? On one workstation, I used the same injected HTTP 503 in the fixed and rotating FedAvg paths. They shared the $\alpha=0.5$ allocation (390 training images) and required all three invited workers. The plan allowed \textbf{three rounds}. The original test configured \textbf{one local epoch per round}. The separate S1 validation configured \textbf{ten}.
@@ -397,7 +401,7 @@ S1 validation & 10 & 2 & 1\\
 \textbf{Interpretation.} Both paths saved round 1 and kept that checkpoint when Farm 3 failed during round 2. This establishes the behavior of the all-worker barrier for the tested failure. State recovery and election after a leader failure remain outside the trial.
 
 \clearpage
-\subsection{Experiment 6. Local RabbitMQ Quorum on Windows}
+\subsection{Experiment 8. Local RabbitMQ Quorum on Windows}
 \label{exp:rabbit-local}
 
 \textbf{Question and setup.} Can the broker and coordinator complete a round with the declared number of workers on one computer? The S1 Windows validation ran separate farm processes with a local broker, sample-weighted FedAvg and Dirichlet $\alpha=0.5$. The full split contained 468 training images. Successful trials used a \textbf{two-round budget with ten local epochs per round}. RabbitMQ delivered instructions and replies. The coordinator counted valid updates and saved checkpoints.
@@ -449,7 +453,7 @@ Startup deadline (two ready) & 3 & 0 & -- & Absent\\
 
 
 \clearpage
-\subsection{Experiment 7. RabbitMQ Quorum over Raspberry Pi Wi-Fi}
+\subsection{Experiment 9. RabbitMQ Quorum over Raspberry Pi Wi-Fi}
 \label{exp:rabbit-pi}
 
 \textbf{Question and setup.} Can the coordinator apply the same commit policies across two physical hosts? The Raspberry Pi 4 hosted the broker and coordinator, and one Windows host ran all farm workers over Wi-Fi. The workers used sample-weighted FedAvg on Dirichlet $\alpha=0.5$. I checked matching configuration and manifest hashes. Successful trials planned two rounds each under two separate campaigns.
@@ -489,7 +493,7 @@ S1 Wi-Fi validation & 10 & 4 & 4 & 0\\
 \textbf{Interpretation.} The policies behaved as configured on the two-host LAN. Round times include local training and coordination under the observed workload. Both trials relied on one coordinator, with all farm processes sharing the Windows computer.
 
 \clearpage
-\subsection{Experiment 8. Hierarchical Aggregation Simulation}
+\subsection{Experiment 10. Hierarchical Aggregation Simulation}
 \label{exp:hierarchy}
 
 \textbf{Question and setup.} How does a two-level average combine model updates? The S1 simulation used \textbf{four rounds with ten local epochs per round}. The IID split assigned 468 training images across three farms. Validation and test each used 195 images. One Python process trained on each farm's partition and computed regional and global models in memory.
@@ -534,7 +538,7 @@ Validation accuracy (\%) & 2.05 & 4.62 & 6.67 & 11.79\\
 \textbf{Result and scope.} After round 4, the global model achieved 10.26\% test accuracy and 0.0571 macro-F1. This trial verifies the two-level aggregation path in memory. The simulation's payload estimates are tensor sizes.
 
 \clearpage
-\subsection{Experiment 9. Directed Ring Gossip Simulation}
+\subsection{Experiment 11. Directed Ring Gossip Simulation}
 \label{exp:ring}
 
 \textbf{Question and setup.} Can three farms exchange updates without a central aggregator? After local training, each farm keeps half of its own update and half of the update from its predecessor in the direction $1\to2\to3\to1$ \cite{hegedus2021}. The process takes all three snapshots before mixing. The original trial used IID and \textbf{four rounds with two local epochs per round}. The S1 run used IID and \textbf{four rounds with ten local epochs per round}, with 468 training and 195 test images.
@@ -570,7 +574,7 @@ S1 validation & 12 & 8.38\% & 0.0417 & 0.005281\\
 \textbf{Result and scope.} Both runs exchanged three states per round in memory. The original trial counted 1,001,808 estimated tensor bytes. Mean edge RMS averages, over directed edges, the root mean square difference between corresponding floating-point parameters of the two endpoint models. Each farm retains its own model. The campaigns used different configurations, and their endpoint differences are descriptive. Network latency, worker absence and recovery were outside the simulation.
 
 \clearpage
-\subsection{Experiment 10. External Generalization on PlantDoc}
+\subsection{Experiment 12. Early LeafCNN Transfer to PlantDoc}
 \label{exp:plantdoc}
 
 \textbf{Question and setup.} How well do frozen pooled CNN checkpoints classify a separate image collection? I pinned the PlantDoc test commit and verified the downloaded files by hash \cite{singh2020plantdoc,plantdocrepo}. Each checkpoint saw the same 236 images, with 4 to 12 examples per mapped class. I mapped the 27 test labels to the original 39 outputs and retained the model's full output space. The evaluation trained zero epochs on PlantDoc.
@@ -609,7 +613,7 @@ ECE (15 bins) & $0.5934\pm0.0091$ & 0.1556\\
 \textbf{Interpretation.} The archived models predicted within the 27 mapped labels on 64.55\% of images on average, but few predictions matched the true label. The S1 model classified 2 of 236 correctly. Both outcomes show weak transfer for the sampled images. ECE measures the gap between confidence and observed accuracy in bins. A smaller ECE can accompany low accuracy, as the S1 result shows.
 
 \clearpage
-\subsection{Experiment 11. LeafLab Local Inference on Raspberry Pi}
+\subsection{Experiment 13. LeafLab Local Inference on Raspberry Pi}
 \label{exp:leaflab}
 
 \textbf{Question and setup.} How long does the packaged CNN take to make a local prediction? The Raspberry Pi and Windows benchmark used the same checksum-verified pooled checkpoint, two CPU threads and 100 measured calls across 39 controlled images after warm-up. No training took place during timing. The package uses temperature scaling fitted on validation data \cite{guo2017}. The timer covers image decoding, resizing, model inference and scoring. Browser rendering and network transfer are outside the timed interval.
@@ -654,48 +658,6 @@ Raspberry Pi 4 Model B & 100 & 7.20 & 8.11\\
 
 \clearpage
 
-\subsection{Experiment 12. Expanded Training with a Shared Visual Encoder}
-\label{exp:transfer}
-
-\textbf{Question and setup.} Can a larger training set, pretrained features and tuned training reduce the classification gap? I use 19,500 training images (500 per class) and 2,496 each for validation and test. Three seeds vary initialization and minibatch order on fixed splits. A frozen ImageNet-pretrained MobileNetV3-Small maps each $160\times160$ image to 576 features. One process precomputes the features. All methods start from an equivalently seeded, untrained head. Pooled training uses all training features. In FedAvg and FedProx, each farm starts the round from the common global head and trains it on its assigned features and labels. The main paths average head weights by sample count. The equal-farm control changes only the averaging rule. FedProx applies its penalty to the head. The network trials use the earlier LeafCNN.
-
-\textbf{Tuning and stopping.} Four head and optimizer configurations were ranked by mean validation macro-F1 across pooled training and skewed FedAvg. The FedProx sweep tested $\mu\in\{0.001,0.01,0.05,0.1\}$. Pooled training kept its AdamW state across epochs. Each farm started with a fresh AdamW optimizer every round. The caps were 160 pooled epochs or 80 rounds of two local epochs. Training stopped after 14 validation checks without a macro-F1 improvement above 0.0005 over the last qualifying score. I selected the checkpoint with highest validation macro-F1, using lower loss to break ties, then scored the internal test and PlantDoc. \TransferTuning{}
-
-\textbf{Shared class quota.} I mix 70\% of the realized $\alpha=0.5$ shares with 30\% uniform assignment. For apple scab, the counts change from $0/166/334$ to $50/166/284$. The same 500 examples are assigned once. Mean pairwise Jensen--Shannon divergence (JSD) measures how different the farms' label proportions are across all classes.
-
-\TransferTables
-
-\clearpage
-\subsubsection{Experiment 12 continued. Checkpoint Selection and External Transfer}
-\TransferCurve
-\TransferInterpretation
-
-\clearpage
-\subsection{Experiment 13. Extended Training of Full LeafCNN}
-\label{exp:full-leaf-extension}
-
-\textbf{Question and setup.} Can training the full CNN longer improve FedAvg and FedProx with the same skewed farm assignment? I fixed the architecture, 5,850 training images, $48\times48$ input size, Dirichlet $\alpha=0.5$ assignment, validation and test manifests, and seed 20261130 from the 20-step reference in Table~\ref{tab:matched-recipes}. Each federated farm trained all LeafCNN layers on its assigned images. Both methods kept Adam state per farm and averaged complete model states by sample count. FedProx used $\mu=0.01$, as in the reference.
-
-\textbf{Training changes.} The limit was 96 pooled epochs or 96 federated rounds. I kept one local epoch per round to limit the number of consecutive updates on a skewed partition \cite{karimireddy2020}. The learning rate followed a cosine decay from 0.003 toward 0.0003. Images were scaled to $[-1,1]$. Local training applied random horizontal flips, brightness and contrast variation. Validation ran after the first step and every four steps. Patience was six checks with a minimum macro-F1 gain of 0.0005. I scored the best validation checkpoint on the test set.
-
-\LeafExtensionTable
-\LeafExtensionCurve
-
-\textbf{Interpretation.} \LeafExtensionFinding{}
-
-\clearpage
-\subsection{Experiment 14. External Transfer with Frozen DINOv2}
-\label{exp:dinov2}
-
-\textbf{Question and setup.} Can a different frozen representation improve external classification with the same source and test examples? I used DINOv2 ViT-S/14, a self-supervised pretrained encoder \cite{oquab2024}, with $140\times140$ RGB input. A 384-element class token and the mean of the 384-element patch vectors form a 768-element feature vector. Each simulated farm trained only the classifier on its assigned features. The MobileNetV3 reference and the new study use the same 19,500 training images, three seeds, and the same internal and PlantDoc holdouts. The same skew and shared-quota farm assignments were checked by manifest hash. Training and tuning used only the local collection.
-
-\textbf{Training and selection.} I reused the four candidate heads and a four-value FedProx sweep. I allowed 200 pooled epochs or 100 rounds with two local epochs, with the same validation-based patience of 14 checks. \DinoTuning{} The paired comparison changes the encoder, input size and fitted optimization schedule together.
-
-\DinoComparisonTable
-
-\textbf{Result and scope.} \DinoFinding{} PlantDoc is a small external benchmark. Its results estimate transfer to the recorded collection and label mapping.
-
-\clearpage
 \section{Discussion}
 
 \subsection{Implications for learning and deployment}
@@ -727,6 +689,57 @@ Rotating the HTTP aggregator preserved the final LeafCNN model in matched trials
 \dataavailability{The \href{https://github.com/darioXxx32/IA_PROYECT}{project repository} provides code, configuration, split manifests and results. Exact retraining requires access to the original local collection with the paths and bytes in the recorded snapshot. The provenance and redistribution terms of that copy remain unverified. PlantDoc can be downloaded from the public revision pinned in the repository. The synthetic quickstart and the audit of saved metrics run independently of the original training images.}
 \conflictsofinterest{The author declares no conflicts of interest.}
 
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\section{Historical LeafCNN Pilot under Label Skew}
+\label{exp:learning}
+
+\textbf{Pilot design.} These early runs established feasibility and measured sensitivity to label allocation before the training extensions. Each federated fit used \textbf{20 rounds with one local epoch per round}. The pooled CNN used \textbf{20 epochs}. Each simulated farm trained all LeafCNN layers on its local $48\times48$ images and kept its Adam state across rounds. FedAvg and FedProx averaged the full model by sample count, with $\mu=0.01$ for FedProx. Validation and test used 780 images each. The 60- and 100-image conditions used four partitions and three seeds each. The 150-image condition used three seeds at Dirichlet $\alpha=0.5$ and 5,850 training images.
+
+\begin{table}[H]
+\caption{Mean test accuracy and macro-F1 over three seeds. At each budget, rows change the farm assignment of the same training pool. The pooled CNN sees the union. All rows use the same 780 validation and 780 test images.}
+\label{tab:learning-matrix}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{60 images per class} & \multicolumn{2}{c}{100 images per class}\\
+Partition or baseline & FedAvg & FedProx & FedAvg & FedProx\\
+\midrule
+IID & 20.60\% / .1580 & 18.46\% / .1370 & 29.23\% / .2506 & 28.42\% / .2371\\
+Dirichlet $\alpha=1.0$ & 8.85\% / .0408 & 7.39\% / .0276 & 12.74\% / .0761 & 10.81\% / .0637\\
+Dirichlet $\alpha=0.5$ & 5.77\% / .0225 & 4.79\% / .0129 & 11.75\% / .0737 & 8.55\% / .0482\\
+Class-dominant & 5.00\% / .0217 & 3.76\% / .0111 & 8.89\% / .0493 & 9.66\% / .0517\\
+Pooled CNN & \multicolumn{2}{c}{37.48\% / .3452} & \multicolumn{2}{c}{47.52\% / .4525}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Test metrics at 150 training images per class and Dirichlet $\alpha=0.5$. Mean $\pm$ population SD across three seeds.}
+\label{tab:150}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Accuracy (\%) & Macro-F1\\
+\midrule
+Pooled CNN & $51.54\pm2.20$ & $0.4955\pm0.0257$\\
+FedAvg & $14.91\pm3.23$ & $0.0912\pm0.0307$\\
+FedProx & $15.85\pm4.08$ & $0.1021\pm0.0415$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretation.} At 100 images per class, moving from IID to $\alpha=0.5$ reduced FedAvg accuracy by 17.48 percentage points. At 150 images per class, the paired FedProx changes were $+2.05$, $-0.51$, and $+1.28$ points. FedAvg and FedProx had 12 and 9 labels with zero recall in all three seeds, respectively, including apple scab in both cases. Mean validation stability at 150 was 1.26 and 1.24 percentage points, respectively. At 100, the corresponding values were 1.46 and 1.68 at $\alpha=1.0$, and 1.17 and 1.08 at $\alpha=0.5$. Small changes between rounds can accompany low test accuracy. At 150, mean elapsed time was 193.5\,s per pooled run and 698.3\,s per run containing both federated methods, including evaluation and output.
+
+\clearpage
+\section{Common-Holdout Check for the Short LeafCNN and Expanded Recipes}
+\label{app:matched-recipes}
+\TransferMatchedRecipes
+
+This check compares the full training recipes. The expanded recipe changes the number of training images, preprocessing, visual representation and optimization. Experiment~2 evaluates a narrower change on the original full LeafCNN and keeps the assignment, training images and test images fixed.
+
+\clearpage
 \reftitle{References}
 \begin{thebibliography}{17}
 \small
