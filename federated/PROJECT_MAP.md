@@ -2,7 +2,7 @@
 
 This page points to the implementation, reproducible results, and documentation for the final project.
 
-The [beginner's walkthrough in Spanish](../documentacion/guia_tecnica/ENTENDER_EL_PROYECTO.md) follows a photograph through the data, training, communication, and evaluation pipeline. Its [source reference](../documentacion/guia_tecnica/REFERENCIA_PYTHON.md) links to each class, function, and test.
+The [beginner's walkthrough in Spanish](../PDFs/Guias/guia_tecnica/ENTENDER_EL_PROYECTO.md) follows a photograph through the data, training, communication, and evaluation pipeline. Its [source reference](../PDFs/Guias/guia_tecnica/REFERENCIA_PYTHON.md) links to each class, function, and test.
 
 ## Main folders
 
@@ -29,8 +29,8 @@ The [beginner's walkthrough in Spanish](../documentacion/guia_tecnica/ENTENDER_E
 | `federated/analysis/summarize_architecture_diagnostics.py` | Derives stability, per-farm test summaries, and per-class recall from saved architecture runs | Rebuilds the diagnostics JSON/CSV and report section without retraining |
 | `federated/results/dropout-comparison-20261121/` | Paired worker-dropout records | Process-level failure behavior on one workstation |
 | `federated/results/README.md` | Catalog of run families and evidence boundaries | Find results and avoid mixing pilots |
-| [Final results report](../documentacion/informe_final/README.md) | MDPI course manuscript, PDF and template files | Read the results and reproducibility protocol |
-| [Bilingual defense guide](../documentacion/guia_defensa_bilingue/guia_defensa_bilingue.pdf) | Walkthrough, questions, and source map | Prepare to present from the paper |
+| [Final results report](../PDFs/Informes/informe_final/README.md) | MDPI course manuscript, PDF and template files | Read the results and reproducibility protocol |
+| [Bilingual defense guide](../PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.pdf) | Walkthrough, questions, and source map | Prepare to present from the paper |
 | [Live demo](../servidor/operacion/README.md) | RabbitMQ setup, configs, guide, and run records | Reproduce the one-workstation demonstration |
 
 ## Source of truth by topic

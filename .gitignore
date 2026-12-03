@@ -14,13 +14,14 @@ __pycache__/
 *.fdb_latexmk
 *.fls
 *.log
-!documentacion/informe_final/evidence/S1/records/**/*.log
+!PDFs/Informes/informe_final/evidence/S1/records/**/*.log
 *.out
 *.toc
 *.synctex.gz
 *.xdv
 *.nav
 *.snm
+*.vrb
 
 # Archivos del sistema
 .DS_Store
@@ -35,7 +36,7 @@ federated/results/**/*.pt
 # Runtime heartbeats are local process state, not reusable result artifacts.
 federated/results/live/
 servidor/results/
-/outputs/quickstart/
+/outputs/
 
 # Downloaded third-party validation images; manifest, scripts, and aggregate metrics remain trackable.
 federated/external_validation/plantdoc_test_data/

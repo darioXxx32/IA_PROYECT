@@ -2,7 +2,7 @@
 
 Each directory below is a separate run family. Do not combine files from different run IDs or treat the smoke runs as final model comparisons. The detailed interpretation and limitations are in [`../REPORT.md`](../REPORT.md).
 
-The [S1 supplement](../../documentacion/informe_final/evidence/S1/README.md) contains the final ten-local-epoch validation. It preserves the settings, run logs, measured metrics and checksums for the separate validation campaign.
+The [S1 supplement](../../PDFs/Informes/informe_final/evidence/S1/README.md) contains the final ten-local-epoch validation. It preserves the settings, run logs, measured metrics and checksums for the separate validation campaign.
 
 | Directory | Purpose | Interpretation |
 |---|---|---|

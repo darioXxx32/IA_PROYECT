@@ -35,7 +35,7 @@ Consulta los [comandos desde un clon limpio](../README.md#run-after-cloning) y l
 | Análisis y conclusiones | 2 | Discussion y Conclusions interpretan diferencias por semilla, fallos, versiones confirmadas y límites de transferencia. |
 | Comunicación y preguntas | 2 | La exposición sigue el artículo. La guía bilingüe contiene preguntas de defensa, rutas de código y enlaces a la evidencia. |
 
-[Informe MDPI](informe_final/FINAL_RESULTS_REPORT.pdf) · [ZIP para Overleaf](informe_final/FINAL_RESULTS_REPORT_Overleaf.zip) · [Guion y preguntas](guia_defensa_bilingue/guia_defensa_bilingue.pdf) · [Comandos de clase](guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
+[Informe MDPI](../PDFs/Informes/informe_final/FINAL_RESULTS_REPORT.pdf) · [ZIP para Overleaf](../PDFs/Informes/informe_final/FINAL_RESULTS_REPORT_Overleaf.zip) · [Guion y preguntas](../PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.pdf) · [Comandos de clase](../PDFs/Guias/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
 
 ## Trazabilidad de la propuesta al artículo final
 
@@ -50,7 +50,7 @@ Consulta los [comandos desde un clon limpio](../README.md#run-after-cloning) y l
 
 En la etapa inicial, el barrido μ con LeafCNN quedó parcial. Los experimentos con codificadores congelados completaron su propio barrido de cuatro coeficientes y seleccionaron μ con validación. La prueba emparejada principal de caída usa la ronda 2. La matriz de 150 imágenes informa el reparto α = 0,5, que cuenta con tres pares completos.
 
-[Suplemento técnico S1](informe_final/evidence/S1/README.md) · [Resultados verificables](informe_final/evidence/S1/summary.json)
+[Suplemento técnico S1](../PDFs/Informes/informe_final/evidence/S1/README.md) · [Resultados verificables](../PDFs/Informes/informe_final/evidence/S1/summary.json)
 
 ## Aplicaciones y pruebas de software
 
@@ -88,7 +88,7 @@ En la etapa inicial, el barrido μ con LeafCNN quedó parcial. Los experimentos 
 
 ## Secuencia para la prueba en clase
 
-La opción principal usa el coordinador y el dashboard de la Raspberry Pi, con las tres granjas en Windows. La [guía técnica](guia_tecnica/guia_tecnica.pdf) contiene los comandos. Los pasos siguientes sirven para la alternativa en una PC de la [demo en vivo](../servidor/operacion/README.md).
+La opción principal usa el coordinador y el dashboard de la Raspberry Pi, con las tres granjas en Windows. La [guía técnica](../PDFs/Guias/guia_tecnica/guia_tecnica.pdf) contiene los comandos. Los pasos siguientes sirven para la alternativa en una PC de la [demo en vivo](../servidor/operacion/README.md).
 
 1. Confirma que `docker info` responde. Arranca el broker de la demo y espera a que esté listo.
 2. Inicia el dashboard y tres workers. En **Live status**, comprueba que las tres granjas esperan una ronda.

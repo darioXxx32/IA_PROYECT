@@ -26,4 +26,4 @@ Fecha de ejecucion local: 11 de noviembre de 2026. Estas ejecuciones prueban la 
 ## Evidencia visual
 
 - [Captura del dashboard](../../../../documentacion/final_slides/assets/dashboard-live-demo.png) con la corrida RabbitMQ 61411fd9ecf7 seleccionada. Muestra los resultados y el estado de los procesos al momento de la captura.
-- [Diagrama de arquitectura](../../../../documentacion/guia_tecnica/figures/architecture-slide.png) es el diagrama que acompaña a la guía técnica.
+- [Diagrama de arquitectura](../../../../PDFs/Guias/guia_tecnica/figures/architecture-slide.png) es el diagrama que acompaña a la guía técnica.

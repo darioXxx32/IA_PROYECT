@@ -1,6 +1,6 @@
 # These manifests and records are part of the byte-level reproducibility evidence.
-/documentacion/informe_final/evidence/S1/** -text
-/documentacion/informe_final/evidence/round-traces/*.json -text
+/PDFs/Informes/informe_final/evidence/S1/** -text
+/PDFs/Informes/informe_final/evidence/round-traces/*.json -text
 /federated/results/**/*.json -text
 *.pdf binary
 *.zip binary

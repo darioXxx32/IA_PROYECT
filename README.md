@@ -20,10 +20,11 @@ The expanded learning study uses 500 training images per class, validation-based
 
 The paired DINOv2 experiment on the same images and seeds averaged 98.34% and 98.36% internally for skewed FedAvg and FedProx. On PlantDoc, the means were 32.06% and 33.47%. [Results and reproduction commands](federated/results/dinov2-study-20261129/README.md)
 
-- [MDPI paper](documentacion/informe_final/FINAL_RESULTS_REPORT.pdf) · [LaTeX source and resources](documentacion/informe_final/README.md)
-- [LaTeX project ZIP for Overleaf](documentacion/informe_final/FINAL_RESULTS_REPORT_Overleaf.zip) · [Bilingual defense guide](documentacion/guia_defensa_bilingue/guia_defensa_bilingue.pdf)
-- [Technical guide](documentacion/guia_tecnica/guia_tecnica.pdf) · [Reproduction commands](documentacion/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
-- [Experiment and results catalog](federated/results/README.md) · [Ten-local-epoch validation records](documentacion/informe_final/evidence/S1/README.md)
+- [Project documents by category](PDFs/) · [Distributed Systems slides](PDFs/Presentaciones/presentacion_final/Defensa-FarmFL.pdf)
+- [MDPI paper](PDFs/Informes/informe_final/FINAL_RESULTS_REPORT.pdf) · [LaTeX source and resources](PDFs/Informes/informe_final/README.md)
+- [LaTeX project ZIP for Overleaf](PDFs/Informes/informe_final/FINAL_RESULTS_REPORT_Overleaf.zip) · [Bilingual defense guide](PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.pdf)
+- [Technical guide](PDFs/Guias/guia_tecnica/guia_tecnica.pdf) · [Reproduction commands](PDFs/Guias/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
+- [Experiment and results catalog](federated/results/README.md) · [Ten-local-epoch validation records](PDFs/Informes/informe_final/evidence/S1/README.md)
 
 | Comparison | Observed result |
 |---|---|
@@ -59,18 +60,18 @@ The paired DINOv2 experiment on the same images and seeds averaged 98.34% and 98
 | [Local inference](federated/edge/) | Packages, verifies, and loads the LeafLab model to classify photos locally. |
 | [Analysis](federated/analysis/) and [tests](federated/tests/) | Summarize runs, verify comparisons, and test system behavior. |
 
-The [Python file, class, and function reference](documentacion/guia_tecnica/REFERENCIA_PYTHON.md) provides more detail. The [project map](federated/PROJECT_MAP.md) links to the artifacts behind each result.
+The [Python file, class, and function reference](PDFs/Guias/guia_tecnica/REFERENCIA_PYTHON.md) provides more detail. The [project map](federated/PROJECT_MAP.md) links to the artifacts behind each result.
 
 ## Run after cloning
 
 For the instructor's review, see the [final requirements checklist](documentacion/CHECKLIST_ENTREGA.md).
 
-Clone this repository and run the commands from its root. The CPU setup below was verified on Windows with 64-bit Python 3.14. Install PyTorch and torchvision together so the wheel versions match. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
+Clone this repository and run the commands from its root. The CPU setup below was tested with 64-bit Python 3.14 on Windows. Clone under a short parent path, such as `C:\src`, because some saved runs use long filenames. Install PyTorch and torchvision together so the wheel versions match. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
 
 ```powershell
-git clone https://github.com/darioXxx32/IA_PROYECT.git
+git clone -c core.longpaths=true https://github.com/darioXxx32/IA_PROYECT.git
 Set-Location IA_PROYECT
-python -m venv venv
+py -3.14 -m venv venv
 $py = '.\venv\Scripts\python.exe'
 & $py -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.8,<3' 'torchvision>=0.23,<1'
 & $py -m pip install -r requirements.txt
@@ -91,6 +92,8 @@ This example needs only the installed Python packages. It generates 108 images w
 ```
 
 Open the [quickstart dashboard](http://127.0.0.1:8769/) and select the fixed or rotating run. The comparison files, logs, and model checkpoints are under `outputs/quickstart/http/`. Stop the dashboard with Ctrl+C before starting another one on port 8769.
+
+The [RabbitMQ quickstart](servidor/README.md#probar-rabbitmq-sin-el-dataset-de-hojas) uses the same generated images and runs the coordinator and three farm workers through a local Docker broker.
 
 ### View the research results and try LeafLab
 

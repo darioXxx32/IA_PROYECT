@@ -134,13 +134,13 @@ The research dashboard started with `--results federated/results` discovers save
 
 ## Live demo guide and final defense
 
-- Present the completed study directly from the [final paper](../../documentacion/informe_final/FINAL_RESULTS_REPORT.pdf). The [bilingual defense guide](../../documentacion/guia_defensa_bilingue/guia_defensa_bilingue.pdf) provides questions and evidence links.
-- [Technical guide and speaker notes](../../documentacion/guia_tecnica/guia_tecnica.tex) and [compiled guide](../../documentacion/guia_tecnica/guia_tecnica.pdf).
+- Present the completed study directly from the [final paper](../../PDFs/Informes/informe_final/FINAL_RESULTS_REPORT.pdf). The [bilingual defense guide](../../PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.pdf) provides questions and evidence links.
+- [Technical guide and speaker notes](../../PDFs/Guias/guia_tecnica/guia_tecnica.tex) and [compiled guide](../../PDFs/Guias/guia_tecnica/guia_tecnica.pdf).
 - [Run evidence and screenshots](results/evidence/run-summary.md).
 - [Current implementation report](../../federated/REPORT.md).
 - [Finalization roadmap](../../federated/FINALIZATION_CHECKLIST.md).
 
-Compile the technical guide from `documentacion/guia_tecnica/` with XeLaTeX:
+Compile the technical guide from `PDFs/Guias/guia_tecnica/` with XeLaTeX:
 
 ```powershell
 latexmk -xelatex -interaction=nonstopmode -halt-on-error guia_tecnica.tex

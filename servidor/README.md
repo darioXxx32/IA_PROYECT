@@ -72,7 +72,7 @@ $py = '.\venv\Scripts\python.exe'
 
 ### Catálogo de ocho experimentos
 
-La [guía de reproducción por terminal](../documentacion/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md) indica cuándo iniciar el coordinador, las tres granjas, el broker y la app, y qué observar en cada ficha.
+La [guía de reproducción por terminal](../PDFs/Guias/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md) indica cuándo iniciar el coordinador, las tres granjas, el broker y la app, y qué observar en cada ficha.
 
 Abre [Experiments](http://127.0.0.1:8769/experiments.html) en el dashboard. Cada ficha muestra el comando, el estado de la última corrida, sus métricas y la referencia del estudio. El lanzador guarda cada corrida en su propia carpeta fechada bajo `servidor/results/experiment-catalog/`. Si cambias `--results`, usa la misma ruta para el dashboard y el lanzador.
 
