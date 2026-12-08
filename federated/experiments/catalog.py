@@ -89,6 +89,16 @@ def report_for(key: str, folder: Path | None = None) -> dict:
         return metric_table(["Partition", "Sample-weighted", "Equal-client"], rows, "Mean test accuracy from 12 paired runs.")
     if key == "topology":
         if folder:
+            mode = read_record(folder / "status.json").get("mode")
+            if mode in ("fixed", "rotating"):
+                pattern = "http-fed*.json" if mode == "fixed" else "rotating-fed*.json"
+                result = read_record(next((folder / mode).glob(pattern), None))
+                test = result.get("global_test", {})
+                leaders = ("Fixed coordinator" if mode == "fixed" else
+                           ", ".join(row["aggregator_id"] for row in result.get("rounds", [])))
+                rows = [[f"{mode.title()} HTTP", percent(test.get("accuracy")), leaders]] if result else []
+                return metric_table(["Architecture", "Accuracy", "Leaders"], rows,
+                                    "Single topology run. Use --mode both for the matched tensor comparison.")
             data = read_record(next(folder.glob("comparison-*.json"), None))
             rows = [["Fixed HTTP", percent(data.get("fixed_accuracy")), "Fixed coordinator"],
                     ["Rotating HTTP", percent(data.get("rotating_accuracy")), ", ".join(data.get("rotating_round_leaders", []))]] if data else []
@@ -137,18 +147,23 @@ def report_for(key: str, folder: Path | None = None) -> dict:
                         "Includes decoding, resize and model inference. Transfer and browser rendering are outside the timer.")
 
 
-def collect_experiments(results_root: Path) -> list[dict]:
-    catalog = results_root / "experiment-catalog"
+def collect_experiments(results_root: Path, also_results: tuple[Path, ...] = ()) -> list[dict]:
+    catalogs = [root / "experiment-catalog" for root in (results_root, *also_results)]
+
+    def catalog_attempts(key: str) -> list[Path]:
+        paths = (path for catalog in catalogs for path in catalog.glob(f"{key}-*/status.json"))
+        return sorted(paths, key=lambda path: path.parent.name, reverse=True)
+
     cards = []
     for key, (title, subtitle, execution) in EXPERIMENTS.items():
-        attempts = sorted(catalog.glob(f"{key}-*/status.json"), reverse=True)
+        attempts = catalog_attempts(key)
         latest = read_record(attempts[0]) if attempts else {}
         folder = attempts[0].parent if attempts else None
         if latest.get("status") == "running":
             if not process_is_fresh(latest):
                 latest.update(status="interrupted", phase="The launcher has stopped reporting progress.")
             elif latest.get("mode") == "manual_farms":
-                coordinator = read_record(results_root / "live/coordinator.json")
+                coordinator = read_record(folder.parent.parent / "live/coordinator.json")
                 if Path(coordinator.get("config", {}).get("output_dir", "")) == folder:
                     latest["detail"] = coordinator.get("event")
             elif key == "rabbitmq" and folder:
@@ -195,7 +210,8 @@ def collect_experiments(results_root: Path) -> list[dict]:
         card = {"key": key, "title": title, "subtitle": subtitle, "execution": execution,
                 "latest": latest, "report": report, "reference": reference, "other": other}
         if key == "training":
-            path = max(catalog.glob("centralized-*/status.json"), default=None)
+            baselines = catalog_attempts("centralized")
+            path = baselines[0] if baselines else None
             state = read_record(path)
             if state.get("status") == "running" and not process_is_fresh(state):
                 state.update(status="interrupted", phase="The launcher has stopped reporting progress.")

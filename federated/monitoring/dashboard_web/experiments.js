@@ -36,8 +36,8 @@ function render(cards) {
     ? [labels[card.latest.status], card.latest.phase, card.latest.parameters, card.latest.detail, card.latest.artifact].filter(Boolean).join(" · ")
     : "Reference results available. Run the command in PowerShell to add a new result.";
   if (status.textContent !== stateText) status.textContent = stateText;
-  const manualOptions = "--manual-farms --dirichlet-alpha 0.5 --rounds 2 --local-epochs 10";
-  const commands = { training: `${manualOptions} --federated-only`, aggregation: manualOptions,
+  const manualOptions = "--manual-farms --dirichlet-alpha 0.5 --local-epochs 10";
+  const commands = { training: `${manualOptions} --rounds 2 --federated-only`, aggregation: `${manualOptions} --rounds 20`,
     topology: "--rounds 3 --local-epochs 10", dropout: "--rounds 3 --local-epochs 10",
     rabbitmq: "--rounds 2 --local-epochs 10", simulation: "--rounds 4 --local-epochs 10" };
   el("experiment-command").textContent = [baseCommand, card.key, commands[card.key]].filter(Boolean).join(" ");

@@ -7,6 +7,7 @@ Los documentos están organizados en [PDFs](../PDFs/). Cada carpeta reúne el PD
 | Documento | Fuente LaTeX | PDF | Compilador |
 |---|---|---|---|
 | Presentación final de Sistemas Distribuidos | [Defensa-FarmFL.tex](../PDFs/Presentaciones/presentacion_final/Defensa-FarmFL.tex) | [Diapositivas](../PDFs/Presentaciones/presentacion_final/Defensa-FarmFL.pdf) | pdfLaTeX |
+| Informe final de Sistemas Distribuidos (IEEE) | [INFORME_FINAL_SISTEMAS.tex](../PDFs/Informes/informe_sistemas_distribuidos/INFORME_FINAL_SISTEMAS.tex) | [Informe IEEE](../PDFs/Informes/informe_sistemas_distribuidos/INFORME_FINAL_SISTEMAS.pdf) | pdfLaTeX |
 | Informe final MDPI | [FINAL_RESULTS_REPORT.tex](../PDFs/Informes/informe_final/FINAL_RESULTS_REPORT.tex) | [Informe final](../PDFs/Informes/informe_final/FINAL_RESULTS_REPORT.pdf) | pdfLaTeX |
 | Guía bilingüe de defensa | [guia_defensa_bilingue.tex](../PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.tex) | [Guía completa en español e inglés](../PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.pdf) | pdfLaTeX |
 | Guía técnica de la demo | [guia_tecnica.tex](../PDFs/Guias/guia_tecnica/guia_tecnica.tex) | [Guía técnica](../PDFs/Guias/guia_tecnica/guia_tecnica.pdf) | XeLaTeX |

@@ -21,6 +21,7 @@ I keep the working implementation here and leave historical runs in place so old
 | Peer-to-peer ring | `gossip_ring.py`, `run_gossip_ring.py`, `results/gossip-ring-20261122/` | Synchronous directed gossip simulation using the matched IID CNN split; in-memory only, no network claim. |
 | Main report and roadmap | `REPORT.md`, `FINALIZATION_CHECKLIST.md`, `FARM_APP_PLAN.md` | Measured results, limits, remaining work, and app deployment gate. |
 | Class demonstration | `../servidor/operacion/` | Reproducible commands, configs, and evidence for the one-workstation and two-host Raspberry Pi demos. |
+| Demonstration videos | [Google Drive folder](https://drive.google.com/drive/folders/1j6hI72FxRhjFumkT9oBf2rmdwaRQbynk?usp=sharing) | Screen recordings demonstrating selected experiments (live execution, coordination, and monitoring). |
 | Final defense | [Bilingual guide](../PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.pdf) | Preparation for presenting the final paper, with walkthrough and questions. |
 
 Use [`results/README.md`](results/README.md) as the catalog for experiment folders. Treat each result folder's config, manifests, logs, metrics, and checkpoint as one run unit; do not mix historical smoke outputs into the final comparison.

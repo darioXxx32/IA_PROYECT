@@ -40,3 +40,6 @@ servidor/results/
 
 # Downloaded third-party validation images; manifest, scripts, and aggregate metrics remain trackable.
 federated/external_validation/plantdoc_test_data/
+
+# Local recordings are shared through Google Drive.
+/videos/

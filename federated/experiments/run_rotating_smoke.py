@@ -22,6 +22,7 @@ from federated.communication.rotating.rotating_node import post_binary
 from federated.communication.rotating.rotating_protocol import select_aggregator
 from federated.learning.run_experiment import evaluate, loader, seed_everything
 from federated.communication.serialization import decode_state, encode_state
+from federated.monitoring.http_status import prepare_http_status
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -98,6 +99,7 @@ def main() -> None:
         config[key] = str(configured if configured.is_absolute() else ROOT / configured)
     output_dir = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
+    status_args = prepare_http_status(config, output_dir)
     log_dir = output_dir / "process-logs" / datetime.now().strftime("%Y%m%d-%H%M%S")
     log_dir.mkdir(parents=True, exist_ok=True)
     data_dir = Path(config["output_dir"]) / "data"
@@ -129,7 +131,7 @@ def main() -> None:
                        "--partition", args.partition,
                        "--host", "127.0.0.1", "--port", peer_urls[farm].rsplit(":", 1)[1],
                        "--output-dir", str(output_dir),
-                       "--timeout", str(args.timeout)]
+                       "--timeout", str(args.timeout), *status_args]
             if farm == args.drop_farm:
                 command.extend(["--simulate-drop-on-round", str(args.drop_on_round)])
             for peer in farms:

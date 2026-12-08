@@ -2,6 +2,8 @@
 
 Estos pasos usan PowerShell desde la raíz del proyecto. Hay nueve pasos de clase porque el entrenamiento centralizado de referencia se ejecuta aparte de FedAvg y FedProx. Ambos se ven en la misma ficha. Las corridas cortas usan el dataset existente y un presupuesto pequeño. Las fichas también incluyen la evidencia de las matrices del informe.
 
+[Grabaciones de reproducibilidad en Google Drive](https://drive.google.com/drive/folders/1j6hI72FxRhjFumkT9oBf2rmdwaRQbynk?usp=sharing)
+
 ## Preparación común
 
 Pega este bloque en cada terminal de Windows que abras. Usa la ruta de tu copia si es distinta.
@@ -11,15 +13,16 @@ Pega este bloque en cada terminal de Windows que abras. Usa la ruta de tu copia 
 $py = '.\venv\Scripts\python.exe'
 ```
 
-Si todavía no existe el entorno, ejecuta una vez `py -m venv venv` y `& $py -m pip install -r requirements.txt`. Las imágenes de entrenamiento deben estar en `dataset/` con sus carpetas de etiquetas. El resultado de la auditoría de duplicados ya está en `federated/results/dataset_audit_full.json`.
+Si todavía no existe el entorno, sigue la [instalación desde un clon](../../../README.md#run-after-cloning). Las imágenes de entrenamiento deben estar en `dataset/` con sus carpetas de etiquetas. El resultado de la auditoría de duplicados ya está en `federated/results/dataset_audit_full.json`.
 
-**Terminal D · Dashboard.** Déjala abierta. Si ya responde el puerto `8769`, abre el navegador directamente.
+**Terminal D · Dashboard.** Déjala abierta. Si ya responde el puerto `8773`, abre el navegador directamente.
 
 ```powershell
-& $py -m federated.monitoring.dashboard_server --results servidor/results --host 127.0.0.1 --port 8769
+New-Item -ItemType Directory -Path 'servidor/results' -Force | Out-Null
+& $py -m federated.monitoring.dashboard_server --results servidor/results --also-results outputs/video-plantvillage --host 127.0.0.1 --port 8773
 ```
 
-Abre [Experiments](http://127.0.0.1:8769/experiments.html). En **Live dashboard** se ven las granjas, el quórum y las curvas de la ronda RabbitMQ. En **Experiments** cada ficha indica la etapa y va incorporando resultados. Las cifras del test aparecen después de evaluar el modelo que se guardó.
+Abre [Experiments](http://127.0.0.1:8773/experiments.html). En **Live dashboard** se ven las granjas, el quórum y las curvas de la ronda RabbitMQ. En **Experiments** cada ficha indica la etapa y va incorporando resultados. Las cifras del test aparecen después de evaluar el modelo que se guardó.
 
 **Broker para los pasos 1, 3 y 6 en Windows.** Abre Docker Desktop y, en cualquier terminal, ejecuta una vez:
 
@@ -63,7 +66,7 @@ $run = $active.config.output_dir
 & $py -m clientes --farm farm-3 --config "$run/config.json" --partition $active.partition --checkpoint-dir "$run" --keep-waiting
 ```
 
-Muestra las granjas en [Live dashboard](http://127.0.0.1:8769/). Al salir `Comparison saved`, detén las tres con `Ctrl+C`. La [ficha de entrenamiento](http://127.0.0.1:8769/experiments.html?id=training) muestra FedAvg, FedProx y la columna **Farm epochs (last round)**.
+Muestra las granjas en [Live dashboard](http://127.0.0.1:8773/). Al salir `Comparison saved`, detén las tres con `Ctrl+C`. La [ficha de entrenamiento](http://127.0.0.1:8773/experiments.html?id=training) muestra FedAvg, FedProx y la columna **Farm epochs (last round)**.
 
 ## 2. CNN centralizada de referencia
 
@@ -73,15 +76,15 @@ Muestra las granjas en [Live dashboard](http://127.0.0.1:8769/). Al salir `Compa
 & $py -m federated.experiments.run_catalog centralized --epochs 20
 ```
 
-En la [ficha de entrenamiento](http://127.0.0.1:8769/experiments.html?id=training), **Standalone centralized CNN** indica el progreso y **Centralized CNN results** muestra accuracy y macro-F1. Para reproducir la matriz científica de 150 imágenes de entrenamiento por clase y tres semillas, usa `& $py -m federated.experiments.run_catalog training --full`. Guarda la ruta que imprime ese comando si necesitas sus checkpoints en el paso de PlantDoc.
+En la [ficha de entrenamiento](http://127.0.0.1:8773/experiments.html?id=training), **Standalone centralized CNN** indica el progreso y **Centralized CNN results** muestra accuracy y macro-F1. Para reproducir la matriz científica de 150 imágenes de entrenamiento por clase y tres semillas, usa `& $py -m federated.experiments.run_catalog training --full`. Guarda la ruta que imprime ese comando si necesitas sus checkpoints en el paso de PlantDoc.
 
 ## 3. Peso por muestra y peso igual por granja
 
-1. Abre la ficha [Sample-weighted vs. equal-client averaging](http://127.0.0.1:8769/experiments.html?id=aggregation).
+1. Abre la ficha [Sample-weighted vs. equal-client averaging](http://127.0.0.1:8773/experiments.html?id=aggregation).
 2. **Terminal C.** Ejecuta el lanzador. Después de preparar los manifiestos imprime tres comandos nuevos para las granjas.
 
 ```powershell
-& $py -m federated.experiments.run_catalog aggregation --manual-farms --dirichlet-alpha 0.5 --rounds 2 --local-epochs 10
+& $py -m federated.experiments.run_catalog aggregation --manual-farms --dirichlet-alpha 0.5 --rounds 20 --local-epochs 10
 ```
 
 **F1, F2 y F3.** Espera `Ready farms: 0/3`, vuelve a cargar `$active` y `$run` como en el paso 1 y pega una línea por terminal. Usa diez épocas en las tres granjas para esta comparación.
@@ -95,7 +98,7 @@ En la [ficha de entrenamiento](http://127.0.0.1:8769/experiments.html?id=trainin
 & $py -m clientes --farm farm-3 --config "$run/config.json" --partition $active.partition --checkpoint-dir "$run" --local-epochs 10 --keep-waiting
 ```
 
-El coordinador ejecuta FedAvg ponderado por muestras y luego FedAvg con igual peso por granja. Ambos usan la misma partición y semilla. Al aparecer `Comparison saved`, detén las tres granjas con `Ctrl+C`.
+El coordinador ejecuta FedAvg ponderado por muestras y luego FedAvg con igual peso por granja. Cada pasada completa 20 rondas con diez épocas locales por granja. Ambas usan la misma partición y semilla. En **Overview → RabbitMQ training by round** se añade un punto después de cada ronda confirmada. Durante la segunda pasada se dibujan juntas sus métricas de validación en vivo y la curva guardada de la primera pasada. Al aparecer `Comparison saved`, detén las tres granjas con `Ctrl+C`.
 
 En la ficha, lee las dos filas de **Latest run**. En **Research reference** observa que la matriz IID balanceada coincide para ambas reglas y que la diferencia cambia según el esquema no IID. Puedes repetir con `--dirichlet-alpha 0.1` en los pasos 1 y 3. Las órdenes de las granjas reciben la misma partición del coordinador.
 
@@ -104,20 +107,20 @@ En la ficha, lee las dos filas de **Latest run**. En **Research reference** obse
 **Terminal C.** Ejecuta el comparador. Este inicia y cierra los tres procesos HTTP de granja de cada arquitectura. El camino fijo usa un coordinador permanente. En el camino rotativo, el lanzador entrega la primera ronda y las granjas se pasan el modelo entre ellas.
 
 ```powershell
-& $py -m federated.experiments.run_catalog topology --rounds 3 --local-epochs 10
+& $py -m federated.experiments.run_catalog topology --rounds 3 --local-epochs 10 --results outputs/video-plantvillage
 ```
 
-En la ficha [Fixed vs. rotating HTTP coordinator](http://127.0.0.1:8769/experiments.html?id=topology), revisa los líderes por ronda y `Final tensors equal: True` al terminar. El lanzador usa su configuración HTTP propia. Puedes mantener abierto el dashboard de Windows durante la ejecución.
+En la ficha [Fixed vs. rotating HTTP coordinator](http://127.0.0.1:8773/experiments.html?id=topology), revisa los líderes por ronda y `Final tensors equal: True` al terminar. El lanzador usa su configuración HTTP propia. Puedes mantener abierto el dashboard de Windows durante la ejecución.
 
 ## 5. Caída de la granja 3 por HTTP
 
 **Terminal C.** El lanzador inicia los procesos HTTP y provoca la respuesta `503` de `farm-3` al recibir la orden de la segunda ronda.
 
 ```powershell
-& $py -m federated.experiments.run_catalog dropout --rounds 3 --local-epochs 10
+& $py -m federated.experiments.run_catalog dropout --rounds 3 --local-epochs 10 --results outputs/video-plantvillage
 ```
 
-En [HTTP farm dropout](http://127.0.0.1:8769/experiments.html?id=dropout), ambas filas deben mostrar `farm-3`, ronda abortada `2` y última versión guardada `1`. El lanzador guarda logs y el JSON comparativo junto a los artefactos de ambos casos.
+En [HTTP farm dropout](http://127.0.0.1:8773/experiments.html?id=dropout), ambas filas deben mostrar `farm-3`, ronda abortada `2` y última versión guardada `1`. El lanzador guarda logs y el JSON comparativo junto a los artefactos de ambos casos.
 
 ## 6. RabbitMQ en Windows y Raspberry Pi
 
@@ -151,7 +154,7 @@ Espera el JSON final en C. Pulsa `Ctrl+C` en **F3**. Ahora el contador refleja d
 & $py -m servidor --algorithm fedavg --dirichlet-alpha 0.5 --rounds 1 --quorum 3 --worker-wait-timeout 25 --local-epochs 10
 ```
 
-Deja que termine cada línea antes de la siguiente. Observa `partial_quorum` y `Startup timeout: 2/3` en C. Detén F1 y F2 al acabar. Las corridas confirmadas aparecen con nombre fechado en el selector principal. Para guardar ambos casos confirmados juntos en la ficha [RabbitMQ on Windows and Raspberry Pi](http://127.0.0.1:8769/experiments.html?id=rabbitmq), ejecuta el lanzador automático en C:
+Deja que termine cada línea antes de la siguiente. Observa `partial_quorum` y `Startup timeout: 2/3` en C. Detén F1 y F2 al acabar. Las corridas confirmadas aparecen con nombre fechado en el selector principal. Para guardar ambos casos confirmados juntos en la ficha [RabbitMQ on Windows and Raspberry Pi](http://127.0.0.1:8773/experiments.html?id=rabbitmq), ejecuta el lanzador automático en C:
 
 ```powershell
 & $py -m federated.experiments.run_catalog rabbitmq --rounds 2 --local-epochs 10
@@ -177,7 +180,7 @@ Esta opción usa la instalación existente en `/home/dario/farmfl-final`, el acc
 & $py -m federated.experiments.run_catalog simulation --rounds 4 --local-epochs 10
 ```
 
-En [Hierarchical averaging and directed ring](http://127.0.0.1:8769/experiments.html?id=simulation) aparecen las métricas de ambos y los `12 in-memory exchanges` del anillo. Se muestran dos evaluaciones distintas, un modelo global en la jerarquía y la media de tres modelos en el anillo.
+En [Hierarchical averaging and directed ring](http://127.0.0.1:8773/experiments.html?id=simulation) aparecen las métricas de ambos y los `12 in-memory exchanges` del anillo. Se muestran dos evaluaciones distintas, un modelo global en la jerarquía y la media de tres modelos en el anillo.
 
 ## 8. Evaluación externa con PlantDoc
 
@@ -196,7 +199,7 @@ $models = 20261108,20261109,20261110 | ForEach-Object { Join-Path $trainingRun "
 & $py -m federated.experiments.run_catalog plantdoc --plantdoc-models @models
 ```
 
-En [PlantDoc external evaluation](http://127.0.0.1:8769/experiments.html?id=plantdoc) revisa accuracy top-1, macro-F1, ECE y la fila **Mean**. La evaluación usa 236 imágenes de 27 etiquetas mapeadas y los pesos guardados.
+En [PlantDoc external evaluation](http://127.0.0.1:8773/experiments.html?id=plantdoc) revisa accuracy top-1, macro-F1, ECE y la fila **Mean**. La evaluación usa 236 imágenes de 27 etiquetas mapeadas y los pesos guardados.
 
 ## 9. LeafLab e inferencia en la Raspberry Pi
 
@@ -213,7 +216,7 @@ En [PlantDoc external evaluation](http://127.0.0.1:8769/experiments.html?id=plan
 & $py -m federated.experiments.run_catalog leaflab --pi-host 192.168.1.25
 ```
 
-En [LeafLab inference](http://127.0.0.1:8769/experiments.html?id=leaflab) verás el dispositivo, número de inferencias, mediana y p95 de la ejecución. La app muestra la predicción y sus tres puntuaciones. El benchmark mide el procesamiento de la imagen y el modelo en el dispositivo. La subida desde el navegador queda fuera del cronómetro.
+En [LeafLab inference](http://127.0.0.1:8773/experiments.html?id=leaflab) verás el dispositivo, número de inferencias, mediana y p95 de la ejecución. La app muestra la predicción y sus tres puntuaciones. El benchmark mide el procesamiento de la imagen y el modelo en el dispositivo. La subida desde el navegador queda fuera del cronómetro.
 
 ## Archivos de salida
 

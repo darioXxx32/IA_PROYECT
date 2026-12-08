@@ -5,6 +5,7 @@ import argparse
 import json
 import threading
 import time
+from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -16,6 +17,7 @@ from federated.experiments.failure_injection import make_dropout_plan, should_dr
 from federated.learning.model import ARCHITECTURES, build_model
 from federated.learning.run_experiment import loader, save_checkpoint, seed_everything, train_local
 from federated.communication.serialization import decode_state, encode_state
+from federated.monitoring.live_status import StatusReporter
 
 
 MAX_MESSAGE_BYTES = 256 * 1024 * 1024
@@ -42,10 +44,29 @@ class FarmRuntime:
         self.lock = threading.Lock()
         self.last_round_by_run: dict[str, int] = {}
         self.optimizer_states: dict[tuple[str, str], dict] = {}
+        self.status: StatusReporter | None = None
 
     @property
     def sample_count(self) -> int:
         return len(self.client["train_indices"])
+
+    def start_status(self, directory: Path | None) -> None:
+        if directory is not None:
+            self.status = StatusReporter(directory / "workers" / f"{self.farm_id}.json",
+                                         farm_id=self.farm_id, samples=self.sample_count,
+                                         status="running", phase="ready", event="Waiting for a round")
+            self.status.start_heartbeat()
+
+    def stop_status(self) -> None:
+        if self.status is not None:
+            self.status.stop_heartbeat()
+            if self.status.snapshot()["phase"] != "dropped":
+                self.status.update(status="stopped", phase="stopped", event="Worker process closed")
+
+    def record_dropout(self, metadata: dict) -> None:
+        if self.status is not None:
+            self.status.update(status="stopped", phase="dropped", run_id=metadata.get("run_id"),
+                               round=metadata["round"], event=f"HTTP 503 · round {metadata['round']}")
 
     def fit(self, message: bytes) -> bytes:
         with self.lock:
@@ -72,13 +93,25 @@ class FarmRuntime:
                                  self.config["image_size"], self.config["batch_size"],
                                  self.client["train_indices"], shuffle=True)
             algorithm = metadata["algorithm"]
+            round_number = int(metadata["round"])
+            epochs = metadata["local_epochs"]
+            status = self.status
+            steps_per_epoch = len(farm_loader)
+            if status is not None:
+                status.update(phase="training", run_id=run_id, round=round_number,
+                              epoch=0, local_epochs=epochs, event="Training on local images")
+
+            def on_batch(completed: int, _total: int) -> None:
+                if status is not None and completed % steps_per_epoch == 0:
+                    status.update(epoch=completed // steps_per_epoch)
+
             started = time.perf_counter()
             local_loss = train_local(
                 model, farm_loader, torch.device("cpu"), metadata["local_epochs"],
                 metadata["learning_rate"],
                 global_state if algorithm == "fedprox" else None,
                 metadata["mu"] if algorithm == "fedprox" else 0.0,
-                optimizer=optimizer)
+                optimizer=optimizer, progress_callback=on_batch if status is not None else None)
             training_seconds = time.perf_counter() - started
             optimizer_state = optimizer.state_dict()
             self.optimizer_states[optimizer_key] = optimizer_state
@@ -103,10 +136,13 @@ class FarmRuntime:
                 "training_loss": local_loss,
                 "training_seconds": training_seconds,
             }
-            return encode_state(response, model.state_dict())
+            body = encode_state(response, model.state_dict())
+            if status is not None:
+                status.update(phase="reported", event="Local update ready", training_loss=local_loss)
+            return body
 
 
-def make_handler(runtime: FarmRuntime):
+def make_handler(runtime: FarmRuntime, on_dropout: Callable[[dict], None] | None = None):
     class WorkerHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         server_version = "FederatedFarmHTTP/1.0"
@@ -155,6 +191,8 @@ def make_handler(runtime: FarmRuntime):
                 if dropout_plan is not None:
                     metadata, _state = decode_state(body)
                     if should_drop_fit(runtime.farm_id, metadata.get("round"), dropout_plan):
+                        if on_dropout is not None:
+                            on_dropout(metadata)
                         self._send_json(503, {"error": "simulated_worker_dropout",
                                               "farm_id": runtime.farm_id,
                                               "round": metadata.get("round")})
@@ -183,7 +221,8 @@ class ReusableThreadingHTTPServer(ThreadingHTTPServer):
 
 def serve_worker(farm_id: str, config_path: Path, partition: str, host: str,
                  port: int, architecture: str | None, data_dir: Path | None,
-                 checkpoint_dir: Path | None, simulate_drop_on_round: int | None = None) -> None:
+                 checkpoint_dir: Path | None, simulate_drop_on_round: int | None = None,
+                 status_dir: Path | None = None) -> None:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     selected_architecture = architecture or config.get("architecture", "leaf_cnn")
     if selected_architecture not in ARCHITECTURES:
@@ -195,7 +234,8 @@ def serve_worker(farm_id: str, config_path: Path, partition: str, host: str,
                           architecture=selected_architecture)
     runtime.dropout_plan = make_dropout_plan(
         farm_id if simulate_drop_on_round is not None else None, simulate_drop_on_round)
-    server = ReusableThreadingHTTPServer((host, port), make_handler(runtime))
+    server = ReusableThreadingHTTPServer((host, port), make_handler(runtime, runtime.record_dropout))
+    runtime.start_status(status_dir)
     print(f"HTTP_FARM_READY farm={farm_id} host={host} port={port} "
           f"samples={runtime.sample_count} partition={partition}", flush=True)
     try:
@@ -204,6 +244,7 @@ def serve_worker(farm_id: str, config_path: Path, partition: str, host: str,
         pass
     finally:
         server.server_close()
+        runtime.stop_status()
 
 
 def main() -> None:
@@ -217,6 +258,7 @@ def main() -> None:
     parser.add_argument("--architecture", choices=tuple(ARCHITECTURES))
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--checkpoint-dir", type=Path)
+    parser.add_argument("--status-dir", type=Path, help="optional local dashboard telemetry directory")
     parser.add_argument("--simulate-drop-on-round", type=int,
                         help="test hook: return HTTP 503 and stop this farm on that Fit round")
     args = parser.parse_args()
@@ -226,7 +268,7 @@ def main() -> None:
         parser.error("--simulate-drop-on-round must be positive")
     serve_worker(args.farm, args.config, args.partition, args.host, args.port,
                  args.architecture, args.data_dir, args.checkpoint_dir,
-                 args.simulate_drop_on_round)
+                 args.simulate_drop_on_round, args.status_dir)
 
 
 if __name__ == "__main__":

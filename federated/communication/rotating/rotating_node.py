@@ -9,6 +9,7 @@ import math
 import threading
 import time
 from collections import defaultdict
+from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -28,6 +29,7 @@ from federated.communication.rotating.rotating_protocol import (select_aggregato
 from federated.learning.run_experiment import (aggregate_states, evaluate, loader,
                                       save_checkpoint)
 from federated.communication.serialization import decode_state, encode_state
+from federated.monitoring.http_status import HttpRoundStatus
 
 
 def state_digest(state: dict[str, torch.Tensor]) -> str:
@@ -75,7 +77,7 @@ def post_json(url: str, path: str, payload: dict, timeout: float) -> tuple[dict,
 class RotatingFarmRuntime:
     def __init__(self, *, farm_id: str, farms: list[str], peer_urls: dict[str, str],
                  config: dict, partition_name: str, data_dir: Path,
-                 output_dir: Path, timeout: float = 120.0):
+                 output_dir: Path, timeout: float = 120.0, status_dir: Path | None = None):
         if len(farms) < 2 or farm_id not in farms:
             raise ValueError("rotating aggregation requires this farm and at least one peer")
         if set(peer_urls) != set(farms) or any(not peer_urls[farm] for farm in farms):
@@ -88,6 +90,7 @@ class RotatingFarmRuntime:
         self.data_dir = data_dir
         self.output_dir = output_dir
         self.timeout = timeout
+        self.status_dir = status_dir
         self.architecture = config.get("architecture", "leaf_cnn")
         if self.architecture not in ARCHITECTURES:
             raise ValueError(f"unknown CNN architecture: {self.architecture}")
@@ -195,6 +198,7 @@ class RotatingFarmRuntime:
             verify_model_state(initial_state, reference, self.farm_id)
             round_number = metadata["round"]
             started = time.perf_counter()
+            status = HttpRoundStatus(self.status_dir, run_id, round_number, leader=self.farm_id)
             received = {}
             network_bytes = {"fit_request": 0, "fit_response": 0,
                              "commit_request": 0, "commit_response": 0,
@@ -219,7 +223,7 @@ class RotatingFarmRuntime:
                                                  request_body, self.timeout)
                     futures[future] = farm
 
-                errors = []
+                errors = {}
                 for future in concurrent.futures.as_completed(futures):
                     farm = futures[future]
                     try:
@@ -246,10 +250,14 @@ class RotatingFarmRuntime:
                         verify_model_state(state, initial_state, farm)
                         received[farm] = (fit_metadata, state)
                     except Exception as exc:
-                        errors.append(f"{farm}: {exc}")
+                        errors[farm] = str(exc)
+                    status.update(accepted_farms=sorted(received), failures=errors)
                 if errors:
-                    raise RuntimeError("fit barrier failed: " + "; ".join(errors))
+                    status.update(phase="failed", event=f"Round {round_number} aborted before aggregation")
+                    detail = "; ".join(f"{farm}: {error}" for farm, error in errors.items())
+                    raise RuntimeError("fit barrier failed: " + detail)
 
+            status.update(phase="aggregating", event=f"Round {round_number}: aggregating farm updates")
             states = [received[farm][1] for farm in self.farms]
             counts = [received[farm][0]["sample_count"] for farm in self.farms]
             global_state = aggregate_states(states, counts, metadata["aggregation_rule"])
@@ -308,8 +316,10 @@ class RotatingFarmRuntime:
                             architecture=self.architecture, round_number=round_number,
                             run_config=checkpoint_config)
             self._store_event(event)
+            status.commit(event, {farm: received[farm][0]["training_loss"] for farm in self.farms})
 
             if next_leader is not None:
+                status.update(event=f"Round {round_number} committed · passing model to {next_leader}")
                 next_metadata = dict(metadata, round=round_number + 1,
                                      model_version=round_number,
                                      aggregator_id=next_leader,
@@ -358,7 +368,7 @@ class RotatingFarmRuntime:
         path.write_text(json.dumps(snapshot, indent=2, allow_nan=False), encoding="utf-8")
 
 
-def make_handler(runtime: RotatingFarmRuntime):
+def make_handler(runtime: RotatingFarmRuntime, on_dropout: Callable[[dict], None] | None = None):
     class RotatingNodeHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         server_version = "RotatingFarmHTTP/1.0"
@@ -432,6 +442,8 @@ def make_handler(runtime: RotatingFarmRuntime):
                     if dropout_plan is not None:
                         metadata, _state = decode_state(body)
                         if should_drop_fit(runtime.farm_id, metadata.get("round"), dropout_plan):
+                            if on_dropout is not None:
+                                on_dropout(metadata)
                             self._send_json(503, {"error": "simulated_worker_dropout",
                                                   "farm_id": runtime.farm_id,
                                                   "round": metadata.get("round")})
@@ -474,6 +486,7 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument("--status-dir", type=Path, help="optional local dashboard telemetry directory")
     parser.add_argument("--simulate-drop-on-round", type=int,
                         help="test hook: return HTTP 503 and stop this farm on that round")
     args = parser.parse_args()
@@ -502,11 +515,12 @@ def main() -> None:
     runtime = RotatingFarmRuntime(
         farm_id=args.farm, farms=farms, peer_urls=peer_urls, config=config,
         partition_name=args.partition, data_dir=data_dir,
-        output_dir=artifact_dir, timeout=args.timeout)
+        output_dir=artifact_dir, timeout=args.timeout, status_dir=args.status_dir)
     runtime.dropout_plan = make_dropout_plan(
         args.farm if args.simulate_drop_on_round is not None else None,
         args.simulate_drop_on_round)
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(runtime))
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(runtime, runtime.worker.record_dropout))
+    runtime.worker.start_status(args.status_dir)
     print(f"{args.farm} ready for rotating rounds at http://{args.host}:{args.port}", flush=True)
     try:
         server.serve_forever()
@@ -514,6 +528,7 @@ def main() -> None:
         pass
     finally:
         server.server_close()
+        runtime.worker.stop_status()
 
 
 if __name__ == "__main__":

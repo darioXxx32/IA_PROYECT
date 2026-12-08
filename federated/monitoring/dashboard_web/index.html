@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081426">
   <title>Farm FL · Experiment Monitor</title>
-  <link rel="stylesheet" href="/styles.css?v=round-metrics">
-  <script defer src="/app.js?v=live-overview"></script>
+  <link rel="stylesheet" href="/styles.css?v=round-comparison">
+  <script defer src="/app.js?v=round-comparison"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -43,25 +43,28 @@
       <section class="notice-bar"><span class="notice-icon">i</span><span id="source-notice">Metrics come from saved experiment results. Live status comes from locally recorded process heartbeats.</span><button id="download-button" class="text-button">Download JSON ↗</button></section>
 
       <section class="panel live-panel" id="live-panel" aria-live="polite" aria-label="Live run status">
-        <div class="panel-heading live-heading"><div><p class="section-kicker">PROCESSES AND ROUNDS</p><h3>Live status</h3></div><span class="live-pill" id="live-pill"><i></i><span>Checking farms…</span></span></div>
-        <div class="live-summary"><div><span>Coordinator</span><strong id="live-coordinator">Waiting for status</strong></div><div><span id="live-round-label">Current round</span><strong id="live-round">—</strong></div><div><span id="live-quorum-label">Current quorum</span><strong id="live-quorum">—</strong></div><div><span>Event</span><strong id="live-event">Start the farm workers, then the coordinator.</strong></div></div>
-        <div class="live-workers" id="live-workers"></div>
+        <div class="panel-heading live-heading"><div><p class="section-kicker">PROCESSES AND ROUNDS</p><h3 id="live-title">Live status</h3></div><span class="live-pill" id="live-pill"><i></i><span>Checking farms…</span></span></div>
+        <div class="live-summary"><div><span id="live-coordinator-label">Coordinator</span><strong id="live-coordinator">Waiting for status</strong></div><div><span id="live-round-label">Current round</span><strong id="live-round">—</strong></div><div><span id="live-quorum-label">Current quorum</span><strong id="live-quorum">—</strong></div><div><span>Event</span><strong id="live-event">Waiting for an experiment.</strong></div></div>
+        <div class="live-network" id="live-network">
+          <div class="network-hub hidden" id="network-hub"></div>
+          <div class="live-workers" id="live-workers"></div>
+        </div>
         <p class="live-footnote" id="live-updated">A green dot means the process sent a recent heartbeat. The phase shows its latest recorded event.</p>
       </section>
 
-      <section class="panel live-metrics-panel" aria-labelledby="live-metrics-title">
-        <div class="panel-heading"><div><h3 id="live-metrics-title">RabbitMQ training by round</h3><p class="subtle" id="live-metrics-context">Start a coordinator to collect round metrics.</p></div></div>
+      <section class="panel live-metrics-panel hidden" id="live-metrics-panel" aria-labelledby="live-metrics-title">
+        <div class="panel-heading"><div><h3 id="live-metrics-title">Training by round</h3><p class="subtle" id="live-metrics-context">Start an experiment to collect round metrics.</p></div></div>
         <div class="live-metrics-grid">
-          <article><h4>Global validation accuracy</h4><div id="round-global-accuracy"></div></article>
-          <article><h4>Global validation loss</h4><div id="round-global-loss"></div></article>
-          <article><h4>Farm training accuracy</h4><div id="round-farm-accuracy"></div></article>
+          <article><h4>Global validation accuracy</h4><div id="round-global-accuracy"></div><p class="round-current" id="round-accuracy-current"></p></article>
+          <article><h4>Global validation loss</h4><div id="round-global-loss"></div><p class="round-current" id="round-loss-current"></p></article>
+          <article><h4 id="round-farm-title">Farm training accuracy</h4><div id="round-farm-accuracy"></div></article>
           <article><h4>Round duration</h4><div id="round-duration"></div></article>
         </div>
       </section>
 
       <div id="loading" class="loading-state"><span class="spinner"></span><span>Loading saved experiments…</span></div>
       <div id="error-state" class="empty-state hidden"><div class="empty-icon">!</div><h2>Could not load results</h2><p id="error-message">Check that the local server is running.</p><button class="button-primary" id="retry-button">Retry</button></div>
-      <div id="no-runs" class="empty-state hidden"><h2>No saved runs yet</h2><p>The live panel shows the coordinator and farm workers. Completed runs will appear in the experiment selector.</p></div>
+      <div id="no-runs" class="empty-state hidden"><h2>Ready for the next run</h2><p>Start an experiment to follow it live, or select a saved experiment to review its results.</p></div>
 
       <div id="page-overview" class="page-content hidden">
         <section class="welcome-row"><div><p class="section-kicker">EXPERIMENT TRACKING</p><h2 id="run-heading">Federated learning results</h2><p class="subtle" id="run-subheading">Summary of the selected run.</p></div><div class="run-badge"><span class="badge-dot"></span><span id="run-type-label">SAVED RUN</span></div></section>

@@ -1,4 +1,4 @@
-# Live RabbitMQ run and dashboard
+# Live federated dashboard
 
 ## Dashboard views for fixed and rotating HTTP experiments
 
@@ -6,17 +6,27 @@ The saved-run selector also loads the CNN HTTP result files produced by `run_htt
 
 The selector also includes the matched planned-dropout result at `results/dropout-comparison-20261121/dropout-comparison-latest.json`. Select either architecture's archived entry to see the completed first round, the aborted second round, the farm that stopped, and the last committed model version. This artifact is historical and does not act as a live heartbeat. The reproduction command is documented in [`README.md`](README.md); the pair report and process logs are kept beside the JSON.
 
-When one of these finished HTTP runs is selected, the top status card switches to a historical protocol summary. It shows the round-robin leader sequence and farm roles from the saved JSON and states clearly that it does not represent running processes. The live heartbeat panel remains for RabbitMQ coordinator/worker processes. The dashboard is read-only and does not start either architecture.
-
-Start or restart the dashboard from the repository root after a code update:
+For the recording, start the dashboard from the repository root and leave it open on [Overview](http://127.0.0.1:8773/). This dashboard follows RabbitMQ experiments in `servidor/results` and HTTP experiments in `outputs/video-plantvillage`. Use one of those directories as the experiment's `--results` value. Check the current folder beside **Watching** in the live panel.
 
 ```powershell
-& .\venv\Scripts\python.exe -m federated.monitoring.dashboard_server --results federated/results --host 127.0.0.1 --port 8768
+New-Item -ItemType Directory -Path 'servidor/results' -Force | Out-Null
+& .\venv\Scripts\python.exe -m federated.monitoring.dashboard_server --results servidor/results --also-results outputs/video-plantvillage --host 127.0.0.1 --port 8773
 ```
 
-Then open `http://127.0.0.1:8768` and hard-refresh (`Ctrl+F5`). To verify the API without opening a browser, visit `http://127.0.0.1:8768/api/data`; the JSON should contain entries whose `coordination` is `Fixed HTTP coordinator` and `Rotating HTTP aggregator`. `/api/live` is process-heartbeat status, not the saved architecture comparison.
+In a second terminal, run each command to completion before starting the next:
 
-The dashboard now has two data paths. It polls `/api/live` every two seconds for current coordinator and farm-process heartbeats. It reads `/api/data` for completed runs, metrics, and checkpoints. The coordinator writes its current phase and round to `federated/results/live/coordinator.json`; each farm writes its own state to `federated/results/live/workers/farm-N.json`. Workers also publish status messages through RabbitMQ while connecting, training batches, publishing weights, and waiting for the next round. The coordinator relays these farm states to its status file so a dashboard on the coordinator computer can show clients running as separate processes.
+```powershell
+& .\venv\Scripts\python.exe -m federated.experiments.run_catalog topology --mode fixed --rounds 3 --local-epochs 10 --results outputs/video-plantvillage
+& .\venv\Scripts\python.exe -m federated.experiments.run_catalog topology --mode rotating --rounds 3 --local-epochs 10 --results outputs/video-plantvillage
+```
+
+Each command starts at model `v0` and writes a separate report. For the automatic tensor comparison, run `topology --mode both` with the same round, epoch, and results options. For the planned-fault comparison, use `dropout` with those options. Both comparisons run HTTP fixed and rotating in sequence.
+
+Overview follows the selected architecture. The diagram connects the coordinator to the farm cards and highlights the acting farm in the rotating run. Network labels identify delivered instructions and returned updates. The coordinator card shows the committed model version. Farm cards and terminal messages show completed local epochs. The validation and duration charts update when a round commits. The fault run marks Farm C's HTTP 503 and shows the last committed version. The **Experiments** tab keeps the latest result. For a fresh checkout, create the results directory before starting the dashboard or start the first experiment to create it.
+
+The monitor polls `/api/live` approximately once per second. HTTP workers and round leaders write status files inside the catalog run's `fixed/live/` and `rotating/live/` directories. In a RabbitMQ run the coordinator writes to `live/coordinator.json` and the workers write to `live/workers/farm-N.json` under the configured results directory. RabbitMQ farms also publish status events for cross-machine monitoring. `/api/data` serves saved metrics and checkpoints available to the selector.
+
+When a run ends, the live view clears its round, quorum, and charts. Any farm process still sending heartbeats stays marked online. Choose an entry under **Saved experiments** to review a completed run, or choose **Live** to return to the current process view.
 
 Each process writes only its own JSON file, using a temporary file followed by an atomic rename with short retries for transient Windows file locks. A process is considered active while its heartbeat is newer than 12 seconds. This is a process and recent-message indicator, not a promise that a physical farm or internet link is healthy. When the coordinator saves its final JSON model summary, the dashboard automatically adds that result to the experiment selector.
 

@@ -11,10 +11,12 @@ from pathlib import Path
 import shlex
 import subprocess
 import sys
+from threading import Event, Thread
 import uuid
 
 from federated.experiments.catalog import EXPERIMENTS, ROOT, REFERENCE, read_record
 from federated.data_prep.prepare_data import dirichlet_alpha, dirichlet_partition_name
+from federated.monitoring.http_status import print_http_progress
 from federated.monitoring.live_status import StatusReporter, write_json_atomic
 
 
@@ -183,17 +185,42 @@ def benchmark_pi(run: ExperimentRun) -> None:
 
 def run_http_comparison(run: ExperimentRun) -> None:
     key = run.args.experiment
+    mode = run.args.mode or "both"
     config = read_record(HTTP_CONFIG)
-    config.update(rounds=run.args.rounds, local_epochs=run.args.local_epochs)
+    config.update(output_dir=str(run.folder / "prepared"), rounds=run.args.rounds,
+                  local_epochs=run.args.local_epochs,
+                  http_live_status=True)
     path = run.folder / "config.json"
     write_json_atomic(path, config)
-    run.status.update(parameters=f"{run.args.rounds} rounds · {run.args.local_epochs} epochs per round")
+    run.status.update(parameters=f"{run.args.rounds} rounds · {run.args.local_epochs} epochs per round",
+                      transport="http", experiment=key, mode=mode, total_rounds=run.args.rounds,
+                      local_epochs=run.args.local_epochs, partition=config["partition"],
+                      algorithm="fedavg", architecture=config["architecture"],
+                      num_clients=config["num_clients"])
     options = ("--config", path, "--output-dir", run.folder)
-    if key == "topology":
-        run.module("Comparing fixed and rotating HTTP", "federated.experiments.run_architecture_comparison", *options)
+    if key == "dropout":
+        stage = "Injecting worker dropout in both HTTP architectures"
+        module = "federated.experiments.run_dropout_comparison"
+        options += ("--drop-farm", "farm-3", "--drop-on-round", 2)
+    elif mode == "both":
+        stage = "Comparing fixed and rotating HTTP"
+        module = "federated.experiments.run_architecture_comparison"
     else:
-        run.module("Injecting worker dropout in both HTTP architectures", "federated.experiments.run_dropout_comparison",
-                   *options, "--drop-farm", "farm-3", "--drop-on-round", 2)
+        stage = f"Running {mode} HTTP"
+        module = ("federated.experiments.run_http_smoke" if mode == "fixed"
+                  else "federated.experiments.run_rotating_smoke")
+        options = ("--config", path, "--output-dir", run.folder / mode,
+                   "--partition", config["partition"], "--timeout", "900")
+    print(f"Dashboard results directory: {run.args.results.resolve()}", flush=True)
+    done = Event()
+    first_stage = "rotating" if mode == "rotating" else "fixed"
+    progress = Thread(target=print_http_progress, args=(run.folder, config, done, first_stage), daemon=True)
+    progress.start()
+    try:
+        run.module(stage, module, *options)
+    finally:
+        done.set()
+        progress.join()
 
 
 def execute(run: ExperimentRun) -> None:
@@ -239,6 +266,8 @@ def main() -> None:
                         help="use the same results directory as the dashboard")
     parser.add_argument("--rounds", type=int, default=3, help="round budget for local and HTTP runs (Pi suite uses two per successful trial)")
     parser.add_argument("--local-epochs", type=int, default=1, help="local epochs per round for federated runs")
+    parser.add_argument("--mode", choices=("fixed", "rotating", "both"),
+                        help="run one HTTP topology or compare both (topology default: both)")
     parser.add_argument("--dirichlet-alpha", type=dirichlet_alpha,
                         help="custom farm partition for the short training and aggregation comparisons")
     parser.add_argument("--full", action="store_true", help="run the full three-seed training comparison")
@@ -252,6 +281,8 @@ def main() -> None:
     args = parser.parse_args()
     if min(args.rounds, args.local_epochs) < 1:
         parser.error("rounds and local epochs must be positive")
+    if args.mode is not None and args.experiment != "topology":
+        parser.error("--mode applies only to topology")
     if args.experiment == "dropout" and args.rounds < 2:
         parser.error("dropout requires at least two rounds")
     if args.full and args.experiment != "training":

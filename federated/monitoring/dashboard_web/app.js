@@ -11,7 +11,6 @@ let dashboardData = null;
 let currentRun = null;
 let archivedRun = null;
 let activeRun = null;
-let followActiveRun = true;
 let activeRunSignature = null;
 let currentPage = "overview";
 let lastSyncedLiveRunId = null;
@@ -32,46 +31,20 @@ const shortNumber = (value) => {
   return `${number(n)} B`;
 };
 const farmName = (id) => ({ "farm-1": "Farm A", "farm-2": "Farm B", "farm-3": "Farm C" }[id] || id);
+const ruleName = (rule) => ({ sample_weighted: "Sample-weighted", equal_client: "Equal farm weight" }[rule] || "");
 const methodName = (name) => String(name || "Method").replace("fedprox_mu_", "FedProx μ=").replace("fedavg", "FedAvg").replace("fedprox", "FedProx").replace("hierarchical", "Hierarchical FedAvg").replace("centralized", "Centralized");
 const runMethod = (run) => run.algorithm === "fedprox" && run.config?.fedprox_mu != null
   ? `${methodName(run.algorithm)} μ=${run.config.fedprox_mu}` : methodName(run.algorithm);
 
-function latestRunFirst(runs) {
-  if (new URLSearchParams(window.location.search).get("view") === "live") {
-    const liveRuns = runs.map((run, index) => ({ run, index }))
-      .filter(({ run }) => run.type === "rabbitmq")
-      .sort((a, b) => Number(b.run.source.split(/[\\/]/).includes("live_runs"))
-        - Number(a.run.source.split(/[\\/]/).includes("live_runs"))
-        || Date.parse(b.run.artifactUpdatedAt || "") - Date.parse(a.run.artifactUpdatedAt || ""));
-    if (liveRuns.length) return liveRuns[0].index;
-  }
-  const architectureRuns = runs.map((run, index) => ({ run, index }))
-    .filter(({ run }) => run.type === "architecture")
-    .sort((a, b) => Date.parse(b.run.artifactUpdatedAt || "") - Date.parse(a.run.artifactUpdatedAt || "")
-      || Number(b.run.coordination === "Rotating HTTP aggregator") - Number(a.run.coordination === "Rotating HTTP aggregator"));
-  if (architectureRuns.length) return architectureRuns[0].index;
-  const deduplicatedPilot = runs.findIndex((run) => run.source.includes("dedup-pilot-iid"));
-  if (deduplicatedPilot >= 0) return deduplicatedPilot;
-  const preferred = runs.findIndex((run) => run.source.includes("rabbitmq-worker-validation")
-    && run.type === "rabbitmq" && run.algorithm === "fedavg"
-    && run.rounds.length > 0 && run.rounds.every((round) => round.status === "complete"));
-  if (preferred >= 0) return preferred;
-  const rabbitRuns = runs.map((run, index) => ({ run, index })).filter(({ run }) => run.type === "rabbitmq");
-  rabbitRuns.sort((a, b) => Date.parse(b.run.artifactUpdatedAt || "") - Date.parse(a.run.artifactUpdatedAt || ""));
-  return rabbitRuns[0]?.index ?? 0;
-}
-
-async function loadArtifacts(preferredRunId = null) {
+async function loadArtifacts() {
   setLoading(true);
   try {
     const response = await fetch("/api/data", { cache: "no-store" });
     if (!response.ok) throw new Error(`Server response: ${response.status}`);
     dashboardData = await response.json();
     const runs = dashboardData.runs || [];
-    const selected = preferredRunId
-      ? runs.findIndex((run) => run.runId === preferredRunId)
-      : runs.findIndex((run) => run.id === archivedRun?.id);
-    archivedRun = runs[selected >= 0 ? selected : latestRunFirst(runs)] || null;
+    runs.sort((a, b) => (Date.parse(b.artifactUpdatedAt) || 0) - (Date.parse(a.artifactUpdatedAt) || 0));
+    archivedRun = runs.find((run) => run.id === archivedRun?.id) || null;
     byId("footer-generated").textContent = `Updated ${new Date(dashboardData.generatedAt).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" })} · local data`;
     byId("loading").classList.add("hidden");
     byId("error-state").classList.add("hidden");
@@ -88,17 +61,24 @@ async function loadArtifacts(preferredRunId = null) {
 function renderRunPicker() {
   const select = byId("run-select");
   const runs = dashboardData?.runs || [];
-  const liveOption = activeRun ? `<option value="live">${esc(`Live · ${runMethod(activeRun)} · ${activeRun.partition}`)}</option>` : "";
-  select.innerHTML = liveOption + runs.map((run, i) => `<option value="${i}">${esc(run.label)}</option>`).join("");
-  select.value = activeRun && (followActiveRun || !archivedRun) ? "live" : String(runs.indexOf(archivedRun));
+  const liveLabel = activeRun ? ["Live", activeRun.coordination || runMethod(activeRun),
+    activeRun.type === "rabbitmq" ? ruleName(activeRun.aggregationRule) : "", activeRun.partition].filter(Boolean).join(" · ")
+    : "Live · waiting for an experiment";
+  const archive = runs.length ? `<optgroup label="Saved experiments">${runs.map((run, i) => `<option value="${i}">${esc(run.label)}</option>`).join("")}</optgroup>` : "";
+  select.innerHTML = `<option value="live">${esc(liveLabel)}</option>${archive}`;
+  select.value = archivedRun ? String(runs.indexOf(archivedRun)) : "live";
 }
 
 function showSelectedRun() {
-  currentRun = followActiveRun || !archivedRun ? activeRun || archivedRun : archivedRun;
+  currentRun = archivedRun || activeRun;
   byId("no-runs").classList.toggle("hidden", Boolean(currentRun) || !dashboardData);
   byId("download-button").disabled = !currentRun || currentRun.isLive;
   if (currentRun) renderAll();
-  else document.querySelectorAll(".page-content").forEach((page) => page.classList.add("hidden"));
+  else {
+    byId("source-notice").textContent = "Live view is ready for the next experiment. Choose a saved run under Experiment to review its results.";
+    document.querySelectorAll(".page-content").forEach((page) => page.classList.add("hidden"));
+  }
+  renderRoundMetrics();
 }
 
 function setLoading(isLoading) {
@@ -120,8 +100,8 @@ function renderAll() {
   byId("run-type-label").textContent = gossipRun ? "GOSSIP · SAVED SIMULATION" : currentRun.summaryType === "centralized_federated_matrix"
     ? currentRun.summaryScope === "expanded_budget_pilot" ? "PILOT · 150 IMAGES PER CLASS · 1 SEED"
       : currentRun.summaryScope === "optimizer_comparison" ? "TRAINING COMPARISON · SUMMARY" : "ARCHITECTURE COMPARISON · SUMMARY"
-    : currentRun.type === "rabbitmq" ? (currentRun.isLive ? "RABBITMQ · LIVE RUN" : "RABBITMQ · SAVED RUN") : currentRun.type === "architecture" ? "HTTP · SAVED RUN" : "TRAINING · SAVED RUN";
-  const baseNotice = currentRun.isLive ? "Live run. The final test metrics and model download appear after the coordinator saves the result." : currentRun.type === "rabbitmq"
+    : currentRun.type === "rabbitmq" ? (currentRun.isLive ? "RABBITMQ · LIVE RUN" : "RABBITMQ · SAVED RUN") : currentRun.type === "architecture" ? (currentRun.isLive ? "HTTP · LIVE RUN" : "HTTP · SAVED RUN") : "TRAINING · SAVED RUN";
+  const baseNotice = currentRun.isLive ? "Live run. After completion, select the saved experiment to review its final metrics." : currentRun.type === "rabbitmq"
     ? "Historical view. These farm states and metrics come from the saved run."
     : currentRun.type === "architecture"
       ? currentRun.summaryType === "centralized_federated_matrix"
@@ -567,12 +547,15 @@ function setPage(page) {
 const LIVE_LABELS = {
   starting: "starting", connecting: "connecting to the broker", waiting_for_workers: "waiting for farms",
   waiting_for_round: "ready · waiting for a round", broadcasting: "sending instructions",
-  collecting_updates: "collecting updates", training: "training locally",
+  collecting_updates: "collecting updates", collecting: "collecting updates", training: "training locally",
   publishing: "sending weights", aggregating: "aggregating models", finished: "run finished",
   failed: "error", stopped: "stopped", not_started: "not started", ready: "ready",
+  reported: "update ready", accepted: "update accepted", dropped: "disconnected (HTTP 503)",
+  committed: "round committed",
+  online: "process online",
 };
 
-function drawRoundMetric(id, series, format, bars = false) {
+function drawRoundMetric(id, series, format, bars = false, plannedRounds = 0) {
   const target = byId(id);
   const available = series.flatMap(({ points }) => points);
   if (!available.length) {
@@ -580,8 +563,8 @@ function drawRoundMetric(id, series, format, bars = false) {
     return;
   }
   const width = 490, height = 170, left = 44, right = 473, top = 12, bottom = 137;
-  const firstRound = Math.min(...available.map((point) => point.round));
-  const lastRound = Math.max(...available.map((point) => point.round));
+  const firstRound = plannedRounds > 0 ? 1 : Math.min(...available.map((point) => point.round));
+  const lastRound = Math.max(plannedRounds, ...available.map((point) => point.round));
   const range = lastRound - firstRound + 1;
   const step = (right - left) / range;
   const x = (round) => left + (round - firstRound + .5) * step;
@@ -602,14 +585,14 @@ function drawRoundMetric(id, series, format, bars = false) {
       svg += `<text class="chart-axis" x="${x(round)}" y="152" text-anchor="middle">${round}</text>`;
     }
   }
-  for (const { points, color, name } of series) {
+  for (const { points, color, name, dashed } of series) {
     if (bars) {
       const barWidth = Math.min(30, step * .68);
       svg += points.map(({ round, value }) => `<rect x="${x(round) - barWidth / 2}" y="${y(value)}" width="${barWidth}" height="${bottom - y(value)}" rx="2" fill="${color}"><title>Round ${round}: ${format(value)}</title></rect>`).join("");
       continue;
     }
     const path = points.map(({ round, value }, i) => `${i && points[i - 1].round === round - 1 ? "L" : "M"}${x(round)},${y(value)}`).join(" ");
-    svg += `<path class="chart-line" stroke="${color}" d="${path}"/>`;
+    svg += `<path class="chart-line" stroke="${color}" ${dashed ? 'stroke-dasharray="6 4"' : ""} d="${path}"/>`;
     svg += points.map(({ round, value }) => `<circle class="chart-point" cx="${x(round)}" cy="${y(value)}" r="4" fill="${color}"><title>${esc(name)} · round ${round}: ${format(value)}</title></circle>`).join("");
   }
   svg += `<text class="chart-axis" x="${(left + right) / 2}" y="167" text-anchor="middle">Round</text></svg>`;
@@ -617,26 +600,103 @@ function drawRoundMetric(id, series, format, bars = false) {
   target.innerHTML = svg + legend;
 }
 
-function renderRoundMetrics(coordinator) {
-  const saved = currentRun?.type === "rabbitmq" ? currentRun : null;
-  const fromCoordinator = coordinator.run_active || (!saved && coordinator.round_metrics?.length);
-  const rows = fromCoordinator ? coordinator.round_metrics || [] : saved?.rounds || [];
-  const runId = fromCoordinator ? coordinator.run_id : saved?.runId;
-  const key = JSON.stringify([runId, coordinator.phase, rows.length]);
+function renderRoundMetrics() {
+  const run = currentRun && ["rabbitmq", "architecture"].includes(currentRun.type) && !currentRun.summaryType
+    ? currentRun : null;
+  const rows = run?.rounds || [];
+  const reference = run?.referenceRounds || [];
+  const http = run?.type === "architecture";
+  const key = JSON.stringify([run?.id, Boolean(run?.isLive), rows.length, reference.length]);
   if (key === lastPlotKey) return;
   lastPlotKey = key;
-  const points = (read) => rows.map((row) => ({ round: row.round, value: read(row) }))
+  byId("live-metrics-panel").classList.toggle("hidden", !run);
+  if (!run) {
+    for (const metric of ["global-accuracy", "global-loss", "farm-accuracy", "duration"]) {
+      byId(`round-${metric}`).innerHTML = "";
+    }
+    byId("round-accuracy-current").textContent = "";
+    byId("round-loss-current").textContent = "";
+    return;
+  }
+  const planned = run.plannedRounds || 0;
+  const points = (records, read) => records.map((row) => ({ round: row.round, value: read(row) }))
     .filter(({ round, value }) => Number.isFinite(round) && Number.isFinite(value));
-  const series = (name, color, read) => ({ name, color, points: points(read) });
-  const source = coordinator.run_active ? "Live run" : fromCoordinator && coordinator.phase === "failed" ? "Interrupted run" : "Saved run";
-  byId("live-metrics-context").textContent = runId
-    ? `${source} ${(fromCoordinator ? coordinator.run_name : saved.runName) || runId} · ${rows.length} committed round${rows.length === 1 ? "" : "s"}`
-    : "Start a coordinator to collect round metrics.";
-  drawRoundMetric("round-global-accuracy", [series("Global", COLORS[0], (row) => row.validation?.accuracy)], (value) => percent(value));
-  drawRoundMetric("round-global-loss", [series("Global", COLORS[4], (row) => row.validation?.loss)], (value) => value.toFixed(2));
+  const series = (name, color, read) => ({ name, color, points: points(rows, read) });
+  const rule = http ? "" : ruleName(run.aggregationRule);
+  const globalSeries = (read, color) => [
+    ...(reference.length ? [{ name: "Sample-weighted (completed)", color: "#a996ff", points: points(reference, read), dashed: true }] : []),
+    series(rule || "Global", color, read),
+  ];
+  const accuracy = (row) => row.validation?.accuracy;
+  const loss = (row) => row.validation?.loss;
+  const accuracyPoints = points(rows, accuracy);
+  const lastAccuracy = accuracyPoints.at(-1);
+  const previousAccuracy = accuracyPoints.at(-2);
+  const lastLoss = points(rows, loss).at(-1);
+  const delta = lastAccuracy && previousAccuracy ? (lastAccuracy.value - previousAccuracy.value) * 100 : null;
+  const change = delta == null ? "" : ` · ${delta > 0 ? "+" : ""}${delta.toFixed(2)} pp vs. previous round`;
+  const progress = planned ? `${rows.length}/${planned}` : String(rows.length);
+  byId("live-metrics-title").textContent = http ? "HTTP training by round" : "RabbitMQ training by round";
+  byId("round-farm-title").textContent = http ? "Farm training loss" : "Farm training accuracy";
+  byId("live-metrics-context").textContent = [run.isLive ? "Live run" : "Saved run", rule, `${progress} committed rounds`].filter(Boolean).join(" · ");
+  byId("round-accuracy-current").textContent = lastAccuracy ? `Round ${lastAccuracy.round} · ${percent(lastAccuracy.value, 2)}${change}` : "Waiting for validation";
+  byId("round-loss-current").textContent = lastLoss ? `Round ${lastLoss.round} · ${lastLoss.value.toFixed(4)}` : "Waiting for validation";
+  drawRoundMetric("round-global-accuracy", globalSeries(accuracy, COLORS[0]), (value) => percent(value), false, planned);
+  drawRoundMetric("round-global-loss", globalSeries(loss, COLORS[4]), (value) => value.toFixed(2), false, planned);
   drawRoundMetric("round-farm-accuracy", ["farm-1", "farm-2", "farm-3"].map((farm, i) =>
-    series(farmName(farm), COLORS[i], (row) => row.accepted_client_accuracy?.[farm])), (value) => percent(value));
-  drawRoundMetric("round-duration", [series("Duration", COLORS[3], (row) => row.round_seconds)], (value) => `${value.toFixed(1)} s`, true);
+    series(farmName(farm), COLORS[i], (row) => http ? row.accepted_client_losses?.[farm] : row.accepted_client_accuracy?.[farm])),
+    http ? (value) => value.toFixed(2) : (value) => percent(value), false, planned);
+  drawRoundMetric("round-duration", [series("Duration", COLORS[3], (row) => row.round_seconds)], (value) => `${value.toFixed(1)} s`, true, planned);
+}
+
+function renderLiveNetwork(coordinator, workers) {
+  const http = coordinator.transport === "http";
+  const rotating = coordinator.stage === "rotating";
+  const hub = byId("network-hub");
+  byId("live-network").classList.toggle("http-network", http);
+  hub.classList.toggle("hidden", !http);
+  if (http) {
+    const leader = coordinator.aggregator_id;
+    const version = coordinator.last_committed_version ?? 0;
+    const next = coordinator.round_metrics?.at(-1)?.next_aggregator_id;
+    const handoff = coordinator.run_active && coordinator.phase === "committed" && next;
+    const role = rotating ? (leader ? `${farmName(leader)} leads this round` : "Waiting for the first aggregator")
+      : "Fixed coordinator";
+    const phase = rotating ? (handoff ? `Passing v${version} to ${farmName(next)}` : "Peer-to-peer HTTP")
+      : "Dedicated server process";
+    hub.innerHTML = `<div class="network-controller ${rotating ? "network-peer-role" : ""}">
+      <div class="network-machine" aria-hidden="true"></div><div><strong>${esc(role)}</strong><small>${esc(phase)}</small></div>
+      <span class="network-version" aria-label="Model version">${version ? `Committed v${version}` : "Initial v0"}</span></div>`;
+  }
+
+  const markup = workers.map((worker) => {
+    const online = worker.process_alive && !["finished", "stopped", "failed"].includes(worker.status);
+    const busy = online && ["training", "publishing"].includes(worker.phase);
+    const dropped = worker.phase === "dropped";
+    const failed = dropped || worker.phase === "failed";
+    const accepted = worker.phase === "accepted";
+    const leader = worker.farm_id === coordinator.aggregator_id;
+    const state = (online || failed || (http && accepted)) ? (LIVE_LABELS[worker.phase || worker.status] || worker.status) :
+      { failed: "Connection error", stopped: "Stopped", finished: "Run finished" }[worker.status] || "No active process";
+    const round = worker.round ? ` · round ${number(worker.round)}` :
+      worker.last_completed_round ? ` · last completed round ${number(worker.last_completed_round)}` : "";
+    const text = worker.event || `${state}${round}`;
+    const epoch = http && !failed && Number.isInteger(worker.epoch) && Number.isInteger(worker.local_epochs) && worker.local_epochs > 0;
+    const progress = epoch ? `<span class="network-epoch">Epoch ${worker.epoch}/${worker.local_epochs}</span>
+      <progress aria-label="Completed local epochs for ${esc(farmName(worker.farm_id))}" value="${worker.epoch}" max="${worker.local_epochs}"></progress>` : "";
+    const name = farmName(worker.farm_id);
+    const heading = http ? `${name}${leader ? " · Aggregator" : ""}` : `${name} · ${state}`;
+    const card = `<div class="live-worker ${online ? "online" : failed || worker.status === "stopped" ? "offline" : ""} ${busy ? "busy" : ""} ${leader ? "leader" : ""}"><i></i><div class="live-worker-copy"><strong>${esc(heading)}</strong><span title="${esc(text)}">${esc(http ? state : text)}</span>${progress}</div></div>`;
+    if (!http) return card;
+    const returned = accepted || worker.phase === "reported";
+    const flow = failed ? "interrupted" : returned ? "returned" : busy ? "instructed" : "idle";
+    const message = failed ? (dropped ? "HTTP 503" : "Link failed")
+      : leader ? "Local fit" : accepted ? "↑ FitRes accepted" : returned ? "↑ FitRes ready"
+        : busy ? "↓ FitIns delivered" : "↕ HTTP";
+    return `<div class="network-lane"><div class="network-wire ${flow}"><span>${esc(message)}</span></div>${card}</div>`;
+  }).join("");
+  const list = byId("live-workers");
+  if (list.innerHTML !== markup) list.innerHTML = markup;
 }
 
 async function refreshLiveStatus() {
@@ -646,54 +706,58 @@ async function refreshLiveStatus() {
     const response = await fetch("/api/live", { cache: "no-store", signal: AbortSignal.timeout(4000) });
     if (!response.ok) throw new Error("Live status unavailable");
     const data = await response.json();
-    const coordinator = data.coordinator || {};
-    const workers = data.workers || [];
+    const recordedCoordinator = data.coordinator || {};
+    const coordinator = recordedCoordinator.run_active ? recordedCoordinator : {};
+    const isOnline = (worker) => Boolean(worker.process_alive) && !["finished", "stopped", "failed"].includes(worker.status);
+    const liveWorkers = data.workers || [];
+    const workers = coordinator.run_active ? liveWorkers : liveWorkers.map((worker) => ({
+      farm_id: worker.farm_id,
+      process_alive: isOnline(worker),
+      phase: isOnline(worker) ? "online" : "offline",
+      event: isOnline(worker) ? "Worker heartbeat received" : "Waiting for a farm process",
+    }));
     const nextActiveRun = data.active_run || null;
     const changedRun = nextActiveRun?.runId !== activeRun?.runId;
-    if (changedRun && nextActiveRun) followActiveRun = true;
+    if (changedRun && nextActiveRun) archivedRun = null;
     activeRun = nextActiveRun;
     if (changedRun) renderRunPicker();
     const signature = JSON.stringify(activeRun);
     if (signature !== activeRunSignature) {
       activeRunSignature = signature;
-      if (followActiveRun || !archivedRun) showSelectedRun();
+      if (!archivedRun) showSelectedRun();
     }
     byId("connection-label").textContent = "Local status and results";
-    const isOnline = (worker) => worker.process_alive && !["finished", "stopped", "failed"].includes(worker.status);
     const activeWorkers = workers.filter(isOnline).length;
     const waitingForFarms = coordinator.run_active && coordinator.phase === "waiting_for_workers";
+    const http = coordinator.transport === "http";
+    byId("live-title").textContent = http ? `${coordinator.experiment === "dropout" ? "HTTP farm dropout" : "HTTP topology comparison"} · ${coordinator.coordination}` : "Live status";
+    byId("live-coordinator-label").textContent = http ? "Phase" : "Coordinator";
     const pill = byId("live-pill");
     pill.classList.toggle("full", workers.length > 0 && activeWorkers === workers.length);
     pill.classList.toggle("warning", activeWorkers < workers.length);
     pill.querySelector("span").textContent = `${activeWorkers}/${workers.length || 3} farms online`;
-    byId("live-coordinator").textContent = LIVE_LABELS[coordinator.phase] || "No active coordinator";
-    const historicalRun = Boolean(coordinator.run_id) && !coordinator.run_active;
-    byId("live-round-label").textContent = waitingForFarms ? "Planned rounds" : historicalRun ? "Last saved run" : "Current round";
-    byId("live-quorum-label").textContent = waitingForFarms ? "Ready farms" : historicalRun ? "Last saved quorum" : "Current quorum";
+    const phase = http && coordinator.phase === "failed" ? "round aborted"
+      : LIVE_LABELS[coordinator.phase] || "Waiting for an experiment";
+    byId("live-coordinator").textContent = phase;
+    byId("live-round-label").textContent = waitingForFarms ? "Planned rounds" : "Current round";
+    byId("live-quorum-label").textContent = waitingForFarms ? "Ready farms" : http ? "Updates accepted" : "Current quorum";
     byId("live-round").textContent = waitingForFarms ? number(coordinator.total_rounds) : coordinator.run_id
       ? `${number(coordinator.round || 0)} / ${number(coordinator.total_rounds || 0)}` : "—";
     byId("live-quorum").textContent = waitingForFarms
       ? `${(coordinator.ready_farms || []).length} / ${number(coordinator.quorum)}` : coordinator.run_id
       ? `${(coordinator.accepted_farms || []).length} / ${number(coordinator.quorum || 0)}` : "—";
     const event = byId("live-event");
-    event.textContent = coordinator.event || "Start the coordinator to send round instructions.";
+    event.textContent = (coordinator.event || "Waiting for an experiment.") + (http && coordinator.phase === "failed"
+      ? ` · Last committed version ${coordinator.last_committed_version}` : "");
     event.title = event.textContent;
-    byId("live-workers").innerHTML = workers.map((worker) => {
-      const online = isOnline(worker);
-      const busy = online && ["training", "publishing"].includes(worker.phase);
-      const state = online ? (LIVE_LABELS[worker.phase || worker.status] || worker.status) :
-        { failed: "Connection error", stopped: "Stopped", finished: "Run finished" }[worker.status] || "No active process";
-      const round = worker.round ? ` · round ${number(worker.round)}` :
-        worker.last_completed_round ? ` · last completed round ${number(worker.last_completed_round)}` : "";
-      const text = worker.event || `${state}${round}`;
-      return `<div class="live-worker ${online ? "online" : worker.status === "stopped" ? "offline" : ""} ${busy ? "busy" : ""}"><i></i><div class="live-worker-copy"><strong>${esc(farmName(worker.farm_id))} · ${esc(state)}</strong><span title="${esc(text)}">${esc(text)}</span></div></div>`;
-    }).join("");
-    byId("live-updated").textContent = `Updated ${new Date(data.generated_at).toLocaleTimeString("en-US")} · Online farms and accepted updates are counted independently.`;
-    renderRoundMetrics(coordinator);
-    if (coordinator.process_alive && coordinator.phase === "finished" && coordinator.run_id
-        && coordinator.run_id !== lastSyncedLiveRunId && coordinator.result_file) {
-      lastSyncedLiveRunId = coordinator.run_id;
-      await loadArtifacts(followActiveRun ? coordinator.run_id : null);
+    renderLiveNetwork(coordinator, workers);
+    const directory = data.results_root ? ` · Watching ${data.results_root}` : "";
+    byId("live-updated").textContent = `Checked ${new Date(data.generated_at).toLocaleTimeString("en-US")}${directory}`;
+    const savedNewRun = recordedCoordinator.results_saved
+      || (recordedCoordinator.phase === "finished" && recordedCoordinator.result_file);
+    if (savedNewRun && recordedCoordinator.run_id && recordedCoordinator.run_id !== lastSyncedLiveRunId) {
+      lastSyncedLiveRunId = recordedCoordinator.run_id;
+      await loadArtifacts();
     }
   } catch (_) {
     byId("live-updated").textContent = "Live status unavailable. Reconnecting…";
@@ -709,8 +773,7 @@ function wireInteractions() {
     if (target) setPage(target.dataset.goto);
   });
   byId("run-select").addEventListener("change",(event)=>{
-    followActiveRun = event.target.value === "live";
-    if (!followActiveRun) archivedRun = dashboardData.runs[Number(event.target.value)];
+    archivedRun = event.target.value === "live" ? null : dashboardData?.runs?.[Number(event.target.value)] || null;
     showSelectedRun();
   });
   byId("refresh-button").addEventListener("click", () => loadArtifacts());

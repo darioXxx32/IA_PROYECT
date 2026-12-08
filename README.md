@@ -21,6 +21,7 @@ The expanded learning study uses 500 training images per class, validation-based
 The paired DINOv2 experiment on the same images and seeds averaged 98.34% and 98.36% internally for skewed FedAvg and FedProx. On PlantDoc, the means were 32.06% and 33.47%. [Results and reproduction commands](federated/results/dinov2-study-20261129/README.md)
 
 - [Project documents by category](PDFs/) · [Distributed Systems slides](PDFs/Presentaciones/presentacion_final/Defensa-FarmFL.pdf)
+- [Distributed Systems report (IEEE)](PDFs/Informes/informe_sistemas_distribuidos/INFORME_FINAL_SISTEMAS.pdf)
 - [MDPI paper](PDFs/Informes/informe_final/FINAL_RESULTS_REPORT.pdf) · [LaTeX source and resources](PDFs/Informes/informe_final/README.md)
 - [LaTeX project ZIP for Overleaf](PDFs/Informes/informe_final/FINAL_RESULTS_REPORT_Overleaf.zip) · [Bilingual defense guide](PDFs/Guias/guia_defensa_bilingue/guia_defensa_bilingue.pdf)
 - [Technical guide](PDFs/Guias/guia_tecnica/guia_tecnica.pdf) · [Reproduction commands](PDFs/Guias/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md)
@@ -80,6 +81,17 @@ $py = '.\venv\Scripts\python.exe'
 ```
 
 On Linux, create the environment with `python3 -m venv venv`, activate it with `. venv/bin/activate`, and run the same Python commands with `python` in place of `& $py`. On macOS, install directly from `requirements.txt` in the activated environment.
+
+### Follow the recorded experiments
+
+[Reproducibility videos on Google Drive](https://drive.google.com/drive/folders/1j6hI72FxRhjFumkT9oBf2rmdwaRQbynk?usp=sharing) show how to run the experiments with the dashboard and farm terminals. Use the [experiment commands](PDFs/Guias/guia_tecnica/REPRODUCIR_EXPERIMENTOS.md) alongside the recordings. The recordings use the original leaf-image collection. The quickstart below runs with generated images on a fresh clone.
+
+Start the [live dashboard](http://127.0.0.1:8773/) in its own PowerShell terminal from the repo root. It follows the RabbitMQ and HTTP output directories used in the guide.
+
+```powershell
+New-Item -ItemType Directory -Path 'servidor/results' -Force | Out-Null
+& .\venv\Scripts\python.exe -m federated.monitoring.dashboard_server --results servidor/results --also-results outputs/video-plantvillage --host 127.0.0.1 --port 8773
+```
 
 ### Run federated training with generated images
 

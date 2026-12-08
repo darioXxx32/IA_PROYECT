@@ -3,10 +3,114 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from federated.monitoring.dashboard_server import collect_runs, read_json
+from federated.experiments.catalog import collect_experiments, report_for
+from federated.monitoring.dashboard_server import (build_live_rabbitmq_run, collect_dashboard_live,
+                                                   collect_dashboard_runs, collect_live_status, collect_runs, read_json)
+from federated.monitoring.live_status import StatusReporter, write_json_atomic
 
 
 class ArchitectureRunsDashboardTests(unittest.TestCase):
+    def test_dashboard_follows_http_in_the_additional_results_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            primary, additional = root / "rabbitmq", root / "http"
+            StatusReporter(primary / "live/coordinator.json", run_id="old-rabbit", phase="finished")
+            folder = additional / "experiment-catalog/topology-test"
+            launcher = StatusReporter(folder / "status.json", transport="http", experiment="topology",
+                                      mode="fixed", status="running", num_clients=3, total_rounds=3,
+                                      local_epochs=10, partition="iid", algorithm="fedavg", architecture="leaf_cnn")
+
+            live = collect_dashboard_live(primary, (additional,))
+            self.assertEqual(live["results_root"], str(additional))
+            self.assertEqual(live["active_run"]["coordination"], "Fixed HTTP coordinator")
+
+            write_json_atomic(folder / "fixed/http-fedavg-iid-test.json", {
+                "run_id": "http-fixed", "partition": "iid", "transport": "direct_http",
+                "rounds": [], "global_test": {"accuracy": 0.25},
+            })
+            write_json_atomic(primary / "fedavg-rabbit-test.json", {
+                "run_id": "rabbit-saved", "rounds": [], "global_test": {"accuracy": 0.50},
+            })
+            launcher.update(status="complete", phase="Results saved")
+            saved = collect_dashboard_runs(primary, (additional,))["runs"]
+            self.assertEqual({run["runId"] for run in saved}, {"http-fixed", "rabbit-saved"})
+            topology = next(card for card in collect_experiments(primary, (additional,)) if card["key"] == "topology")
+            self.assertEqual(topology["report"]["rows"], [["Fixed HTTP", "25.00%", "Fixed coordinator"]])
+            self.assertIsNone(collect_dashboard_live(primary, (additional,))["active_run"])
+
+    def test_equal_farm_live_run_can_plot_the_sample_weighted_pair(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "experiment-catalog/aggregation-test"
+            metric = {"round": 1, "validation": {"accuracy": 0.25, "loss": 3.0}}
+            write_json_atomic(folder / "manual-models.json", {"models": {"fedavg": {
+                "aggregation_rule": "sample_weighted", "partition": "iid", "rounds": [metric],
+            }}})
+            coordinator = {"run_id": "equal-test", "partition": "iid", "aggregation_rule": "equal_client",
+                           "config": {"output_dir": str(folder)}}
+            equal = build_live_rabbitmq_run(root, coordinator, [])
+            self.assertEqual(equal["referenceRounds"], [metric])
+            standalone = build_live_rabbitmq_run(root, dict(coordinator, partition="dirichlet_alpha_0.5"), [])
+            self.assertEqual(standalone["referenceRounds"], [])
+
+    def test_manual_rabbitmq_catalog_result_is_available_in_history(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            result = root / "experiment-catalog/training-test/fedprox-sample_weighted/fedprox-test.json"
+            write_json_atomic(result, {"run_id": "manual-fedprox", "algorithm": "fedprox",
+                                       "rounds": [], "global_test": {"accuracy": 0.25}})
+            runs = collect_runs(root)["runs"]
+            self.assertEqual([run["runId"] for run in runs], ["manual-fedprox"])
+            self.assertEqual(runs[0]["type"], "rabbitmq")
+
+    def test_rotating_only_catalog_run_shows_its_stage_and_own_result(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "experiment-catalog" / "topology-test"
+            experiment = StatusReporter(folder / "status.json", transport="http", experiment="topology",
+                                        mode="rotating", status="running", num_clients=3, total_rounds=3,
+                                        local_epochs=10, partition="iid", algorithm="fedavg", architecture="leaf_cnn")
+            self.assertEqual(collect_live_status(root)["coordinator"]["stage"], "rotating")
+
+            write_json_atomic(folder / "rotating/rotating-fedavg-iid-test.json", {
+                "global_test": {"accuracy": 0.25},
+                "rounds": [{"aggregator_id": f"farm-{i}"} for i in range(1, 4)],
+            })
+            experiment.update(status="complete", phase="Results saved")
+            report = report_for("topology", folder)
+            self.assertEqual(report["rows"], [["Rotating HTTP", "25.00%", "farm-1, farm-2, farm-3"]])
+
+    def test_http_catalog_follows_rotating_leader_and_retains_last_commit_on_dropout(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "experiment-catalog" / "dropout-test"
+            experiment = StatusReporter(folder / "status.json", transport="http", experiment="dropout",
+                                        status="running", num_clients=3, total_rounds=3, local_epochs=10,
+                                        partition="iid", algorithm="fedavg", architecture="leaf_cnn")
+            self.assertEqual(collect_live_status(root)["coordinator"]["coordination"], "Fixed HTTP coordinator")
+            live = folder / "rotating/live"
+            write_json_atomic(live / "stage.json", {"phase": "preparing"})
+            StatusReporter(live / "rounds/round-0001.json", run_id="rotating-test", round=1,
+                           phase="committed", metrics={"round": 1, "participants": ["farm-1", "farm-2", "farm-3"],
+                                                        "validation": {"accuracy": 0.25}})
+            round_two = StatusReporter(live / "rounds/round-0002.json", run_id="rotating-test", round=2,
+                                       phase="collecting", aggregator_id="farm-2", accepted_farms=[])
+            farm = StatusReporter(live / "workers/farm-3.json", phase="training", status="running",
+                                  round=2, epoch=4, local_epochs=10)
+            active = collect_live_status(root)
+            self.assertEqual(active["coordinator"]["aggregator_id"], "farm-2")
+            self.assertEqual(active["workers"][2]["epoch"], 4)
+            self.assertEqual(active["active_run"]["roundCount"], 1)
+
+            farm.update(phase="dropped", status="stopped", event="HTTP 503")
+            round_two.update(phase="failed", failures={"farm-3": "HTTP 503"})
+            experiment.update(status="complete", phase="Results saved")
+            saved = collect_live_status(root)
+            self.assertIsNone(saved["active_run"])
+            self.assertFalse(saved["workers"][2]["process_alive"])
+            self.assertEqual(saved["workers"][2]["phase"], "dropped")
+            self.assertEqual(saved["coordinator"]["last_committed_version"], 1)
+
     def test_pi_lan_export_is_visible_and_native_result_takes_precedence(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

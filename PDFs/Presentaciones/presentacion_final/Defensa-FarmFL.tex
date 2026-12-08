@@ -1,10 +1,10 @@
-﻿% Compile from this directory with pdflatex Defensa-FarmFL.tex (twice).
+% Compile from this directory with pdflatex Defensa-FarmFL.tex (twice).
 % The figures needed for this presentation are in figures/.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{booktabs}
+\usepackage{array,booktabs}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \graphicspath{{figures/}{PDFs/Presentaciones/presentacion_final/figures/}}
@@ -35,11 +35,11 @@
 \setbeamertemplate{footline}{%
   \leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=3.0ex,dp=1.7ex,
     leftskip=7mm,rightskip=7mm]{pie}%
-    \usebeamerfont{pie}FarmFL \enspace / \enspace Sistemas Distribuidos
+    \usebeamerfont{pie}FarmFL \enspace / \enspace Distributed Systems
     \hfill \insertframenumber{} / \inserttotalframenumber
   \end{beamercolorbox}}}
 \hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=azul,
-  pdftitle={FarmFL - Coordinación federada entre granjas},
+  pdftitle={FarmFL - Federated coordination across farms},
   pdfauthor={Dario Pomasqui}}
 \setlength{\aboverulesep}{.45ex}
 \setlength{\belowrulesep}{.53ex}
@@ -61,190 +61,193 @@
   errorarrow/.style={request,draw=fallo},
   event/.style={font=\small,align=center,text=tinta}
 }
-\title{Coordinación federada entre granjas}
+\title{Federated coordination across farms}
 \author{Dario Pomasqui}
 \institute{Yachay Tech University}
 
 \begin{document}
 \begin{frame}
-  \topic{DEFENSA FINAL \enspace / \enspace ECMC1019}
+  \topic{FINAL DEFENSE \enspace / \enspace ECMC1019}
   \vspace{4mm}
-  {\fontsize{32}{34}\selectfont\bfseries Coordinación federada\\[.5mm] entre granjas\par}
+  {\fontsize{32}{34}\selectfont\bfseries Federated coordination\\[.5mm] across farms\par}
   \vspace{2.5mm}
-  {\large\color{muted} Quién reúne los modelos, cuándo se confirma una ronda\\
-  y qué versión sobrevive si falla una granja.\par}
-  \vspace{4.5mm}
-  {\small\color{azul}\bfseries HTTP directo \enspace / \enspace RabbitMQ \enspace / \enspace Raspberry Pi\par}
+  {\large\color{muted} Who aggregates the models, when a round commits,\\
+  and which version survives a worker failure.\par}
+  \vspace{3.5mm}
+  {\small\color{azul}\bfseries Direct HTTP \enspace / \enspace RabbitMQ \enspace / \enspace Raspberry Pi\par}
+  \vspace{2mm}
+  {\small Project repository \enspace
+    \href{https://github.com/darioXxx32/IA_PROYECT}{\code{github.com/darioXxx32/IA\_PROYECT}}\par}
   \vfill
   {\small Dario Pomasqui \enspace · \enspace Yachay Tech University\par
-  \color{muted} Sistemas Distribuidos \enspace · \enspace Francisco Javier Hidrobo Torres\par}
+  \color{muted} Distributed Systems \enspace · \enspace Francisco Javier Hidrobo Torres\par}
   \vspace{1mm}
 \end{frame}
 
-\begin{frame}[t]{¿Qué pusimos a prueba?}
-  \topic{13 EXPERIMENTOS}
-  \band{\textbf{\textcolor{azul}{Coordinación y fallos por HTTP}}\\
-  ¿Rotar el agregador cambia los pesos finales? ¿Qué versión se conserva si falla una granja?}
+\begin{frame}[t]{What did we test?}
+  \topic{13 EXPERIMENTS}
+  \band{\textbf{\textcolor{azul}{HTTP coordination and failure handling}}\\
+  Does rotating the aggregator change the final weights? Which version survives when a farm fails?}
   \vspace{1.6mm}
-  \band{\textbf{\textcolor{menta}{Quórum y seguimiento con RabbitMQ}}\\
-  ¿Cuándo se guarda una ronda? Probamos quórum completo, parcial y plazos en Windows y con la Raspberry Pi.}
+  \band{\textbf{\textcolor{menta}{RabbitMQ quorum and monitoring}}\\
+  When does a round commit? We tested full and partial quorums and timeouts on Windows and with the Raspberry Pi.}
   \vspace{1.6mm}
-  \band{\textbf{\textcolor{violeta}{Reglas de promedio, jerarquía y anillo}}\\
-  Comparamos el peso por muestra y por granja. Simulamos el promedio por regiones y el intercambio entre vecinas.}
+  \band{\textbf{\textcolor{violeta}{Weighting rules, hierarchy, and ring}}\\
+  We compared sample weighting with equal farm weights and simulated regional and neighbor-to-neighbor aggregation.}
   \vspace{1.6mm}
-  \band{\textbf{\textcolor{ambar}{Calidad del modelo e inferencia local}}\\
-  Comparamos el entrenamiento centralizado con FedAvg y FedProx, evaluamos en PlantDoc y medimos la inferencia en la Pi.}
+  \band{\textbf{\textcolor{ambar}{Model quality and local inference}}\\
+  We compared pooled training with FedAvg and FedProx, evaluated on PlantDoc, and timed inference on the Pi.}
 \end{frame}
 
-\begin{frame}[t]{Tres granjas entrenan con datos locales}
-  \topic{PROBLEMA Y CONTRIBUCIÓN}
-  \intro{Las granjas pueden observar cultivos y enfermedades distintos. Entrenamos un modelo común sin enviar las imágenes durante las rondas.}
+\begin{frame}[t]{Three farms train on local data}
+  \topic{PROBLEM AND CONTRIBUTION}
+  \intro{Farms may see different crops and diseases. They train a shared model while keeping their images local.}
   {\centering
   \begin{tikzpicture}
-    \node[farmbox,minimum width=31mm] (a) at (0,0) {\textbf{Agregador}\\valida y combina};
-    \node[farmbox,minimum width=36mm] (b) at (9.65,0) {\textbf{Granjas 1, 2 y 3}\\entrenan localmente};
-    \draw[request] ([yshift=2mm]a.east) -- node[above,event]{\code{FitIns} · modelo de partida} ([yshift=2mm]b.west);
-    \draw[reply] ([yshift=-2mm]b.west) -- node[below,event]{\code{FitRes} · pesos y muestras} ([yshift=-2mm]a.east);
+    \node[farmbox,minimum width=31mm] (a) at (0,0) {\textbf{Aggregator}\\validates and combines};
+    \node[farmbox,minimum width=36mm] (b) at (9.65,0) {\textbf{Farms 1, 2, and 3}\\train locally};
+    \draw[request] ([yshift=2mm]a.east) -- node[above,event]{\code{FitIns} · starting model} ([yshift=2mm]b.west);
+    \draw[reply] ([yshift=-2mm]b.west) -- node[below,event]{\code{FitRes} · weights and sample count} ([yshift=-2mm]a.east);
   \end{tikzpicture}\par}
-  \band{\textbf{Pregunta.} ¿La rotación del agregador cambia el modelo final? ¿Qué versión se conserva si una granja no responde?}
+  \band{\textbf{Research question.} Does rotation change the final model? Which version remains available if a farm fails to reply?}
   \vspace{2mm}
-  {\small Implementé coordinación fija y rotativa por HTTP, colas AMQP y pruebas controladas de disponibilidad.\par}
-  \src{Informe final, preguntas de investigación y experimentos 6–9.}
+  {\small I implemented fixed and rotating HTTP coordination and AMQP messaging, then tested how each setup handles worker availability.\par}
+  \src{Final report, research questions and experiments 6–9.}
 \end{frame}
 
-\begin{frame}[t]{Primero se separan los datos, luego las granjas}
-  \topic{METODOLOGÍA COMÚN}
-  \intro{Colección tipo PlantVillage con 61\,486 imágenes legibles y 39 etiquetas. Cada laboratorio usa solo las imágenes seleccionadas para su presupuesto.}
+\begin{frame}[t]{Split the data before assigning it to farms}
+  \topic{EVALUATION METHOD}
+  \intro{The PlantVillage-style collection contains 61\,486 readable images and 39 labels. Each experiment uses the subset specified by its training budget.}
   {\centering
   \begin{tikzpicture}[node distance=5mm]
-    \node[farmbox,text width=27mm] (a) {Auditar\\imágenes};
-    \node[farmbox,text width=31mm,right=of a] (b) {Crear conjuntos\\train / val / test};
-    \node[farmbox,text width=35mm,right=of b] (c) {Asignar solo train\\a tres granjas};
-    \node[okbox,text width=26mm,right=of c] (d) {Evaluar en\\test común};
+    \node[farmbox,text width=27mm] (a) {Audit\\the images};
+    \node[farmbox,text width=31mm,right=of a] (b) {Create train, val,\\and test splits};
+    \node[farmbox,text width=35mm,right=of b] (c) {Assign training data\\to three farms};
+    \node[okbox,text width=26mm,right=of c] (d) {Evaluate on a\\shared test set};
     \draw[request] (a)--(b);
     \draw[request] (b)--(c);
     \draw[reply] (c)--(d);
   \end{tikzpicture}\par}
   \begin{itemize}\small
-    \item \textbf{Duplicados.} SHA-256 detecta archivos idénticos. Evitar que sus copias caigan en conjuntos distintos es lo que previene esa fuga.
-    \item \textbf{Reparto.} IID mantiene proporciones parecidas. Un $\alpha$ menor en Dirichlet favorece que ciertas etiquetas se concentren en pocas granjas.
-    \item \textbf{Medición.} Validación selecciona el modelo. Test reporta exactitud y macro-F1, que da el mismo peso a cada etiqueta evaluada.
+    \item \textbf{Duplicates.} SHA-256 identifies byte-identical files. Keeping those copies in the same split prevents leakage across splits.
+    \item \textbf{Farm assignment.} IID keeps label proportions similar. A smaller Dirichlet $\alpha$ favors more concentrated label distributions.
+    \item \textbf{Evaluation.} Validation selects the model. Test accuracy measures correct predictions, and macro-F1 weights evaluated labels equally.
   \end{itemize}
-  \src{Informe final, Materiales y métodos · \code{audit\_dataset.py} · \code{prepare\_data.py}.}
+  \src{Final report, data and methods · \code{audit\_dataset.py} · \code{prepare\_data.py}.}
 \end{frame}
 
-\begin{frame}[t]{El orquestador verifica que la granja esté lista}
-  \topic{HTTP DIRECTO \enspace / \enspace ARRANQUE}
-  \intro{Los workers escuchan en sockets TCP locales. El lanzador obtiene puertos en \code{127.0.0.1} y comprueba las tres granjas por HTTP.}
+\begin{frame}[t]{The launcher checks that each farm is ready}
+  \topic{DIRECT HTTP \enspace / \enspace STARTUP}
+  \intro{Workers listen on local TCP sockets. The launcher assigns ports on \code{127.0.0.1} and checks each farm over HTTP.}
   {\centering
   \begin{tikzpicture}[y=.78cm]
     \draw[lifeline] (0,0)--(0,-3.4);
     \draw[lifeline] (8,0)--(8,-3.4);
-    \node[farmbox,minimum width=33mm] at (0,0) {\textbf{Orquestador}};
-    \node[farmbox,minimum width=33mm] at (8,0) {\textbf{Granja 1}};
+    \node[farmbox,minimum width=33mm] at (0,0) {\textbf{Launcher}};
+    \node[farmbox,minimum width=33mm] at (8,0) {\textbf{Farm 1}};
     \draw[request] (0,-1.15)--node[above,event,text=azul]{\code{GET /health}}(8,-1.15);
     \draw[reply] (8,-2.14)--node[above,event,text=menta]{\code{HTTP 200} \enspace \code{status: ready}}(0,-2.14);
-    \node[okbox,minimum width=33mm] at (0,-3.04) {\textbf{Cliente disponible}};
+    \node[okbox,minimum width=33mm] at (0,-3.04) {\textbf{Worker ready}};
   \end{tikzpicture}\par}
-  \band{También se verifica que \code{farm\_id} sea \code{farm-1}. Esta comprobación se repite para cada proceso antes del entrenamiento.}
-  \src{\code{run\_http\_smoke.py}, funciones \code{free\_port} y \code{wait\_ready} · \code{http\_worker.py}.}
+  \band{The launcher also checks that \code{farm\_id} matches \code{farm-1}. It repeats this check for all three processes before training.}
+  \src{\code{run\_http\_smoke.py}, functions \code{free\_port} and \code{wait\_ready} · \code{http\_worker.py}.}
 \end{frame}
 
-\begin{frame}[t]{Una ronda HTTP pide y devuelve tensores}
-  \topic{HTTP DIRECTO \enspace / \enspace ENTRENAMIENTO}
-  \intro{El coordinador fijo contacta a tres granjas en paralelo. El diagrama sigue la conversación con una de ellas.}
+\begin{frame}[t]{An HTTP round sends and returns model weights}
+  \topic{DIRECT HTTP \enspace / \enspace TRAINING}
+  \intro{The fixed coordinator contacts the three farms in parallel. The diagram follows one of those exchanges.}
   {\centering
   \begin{tikzpicture}[y=.78cm]
     \draw[lifeline] (0,0)--(0,-3.48);
     \draw[lifeline] (9.0,0)--(9.0,-3.48);
-    \node[farmbox,minimum width=34mm] at (0,0) {\textbf{Coordinador}};
-    \node[farmbox,minimum width=32mm] at (9,0) {\textbf{Granja \(k\)}};
-    \draw[request] (0,-1.02)--node[above,event,text=azul]{\code{POST /fit} · \code{FitIns} · versión y pesos}(9,-1.02);
-    \node[farmbox,minimum height=6.4mm] at (9,-1.53) {Entrena localmente};
-    \draw[reply] (9,-2.42)--node[above,event,text=menta]{\code{HTTP 200} · \code{FitRes} · pesos y \(n_k\)}(0,-2.42);
-    \node[okbox,minimum height=7.3mm] at (0,-3.16) {Valida la respuesta};
+    \node[farmbox,minimum width=34mm] at (0,0) {\textbf{Coordinator}};
+    \node[farmbox,minimum width=32mm] at (9,0) {\textbf{Farm \(k\)}};
+    \draw[request] (0,-1.02)--node[above,event,text=azul]{\code{POST /fit} · \code{FitIns} · version and weights}(9,-1.02);
+    \node[farmbox,minimum height=6.4mm] at (9,-1.53) {Trains locally};
+    \draw[reply] (9,-2.42)--node[above,event,text=menta]{\code{HTTP 200} · \code{FitRes} · weights and \(n_k\)}(0,-2.42);
+    \node[okbox,minimum height=7.3mm] at (0,-3.16) {Validates the reply};
   \end{tikzpicture}\par}
-  \band{\textbf{Cuerpo del mensaje.} 4 bytes de longitud $\to$ metadatos JSON $\to$ tensores NPZ comprimidos. Se cotejan ejecución, ronda, versión, identidad, muestras y estado del modelo.}
+  \band{\textbf{Message body.} A 4-byte length field, JSON metadata, and compressed NPZ tensors. Validation checks the run, round, version, farm ID, sample count, and model state.}
   \src{\code{http\_coordinator.py} · \code{http\_worker.py} · \code{http\_protocol.py} · \code{serialization.py}.}
 \end{frame}
 
-\begin{frame}[t]{El agregador fijo y el rotativo comparten la regla}
-  \topic{EXPERIMENTO 6 \enspace / \enspace DISEÑO HTTP}
-  \intro{Ambos modos usan FedAvg ponderado por muestras y esperan tres respuestas. En modo rotativo, la granja de turno entrena y agrega.}
+\begin{frame}[t]{Fixed and rotating HTTP use the same averaging rule}
+  \topic{EXPERIMENT 6 \enspace / \enspace HTTP DESIGN}
+  \intro{Both modes use sample-weighted FedAvg and require three updates. The rotating leader also trains on its own data.}
   {\centering
   \begin{tikzpicture}
-    \node[anchor=east,font=\small\bfseries] at (-.54,0) {Fijo};
-    \node[anchor=east,font=\small\bfseries] at (-.54,-1.07) {Rotativo};
+    \node[anchor=east,font=\small\bfseries] at (-.54,0) {Fixed};
+    \node[anchor=east,font=\small\bfseries] at (-.54,-1.07) {Rotating};
     \foreach \i/\g in {1/1,2/2,3/3,4/1} {
       \pgfmathsetmacro{\x}{2.92*(\i-1)+.85}
-      \node[font=\scriptsize,text=muted] at (\x,.75) {Ronda \i};
-      \node[farmbox,minimum width=24.5mm,minimum height=7.4mm] at (\x,0) {Coordinador};
-      \node[okbox,minimum width=24.5mm,minimum height=7.4mm] (r\i) at (\x,-1.07) {Granja \g};
+      \node[font=\scriptsize,text=muted] at (\x,.75) {Round \i};
+      \node[farmbox,minimum width=24.5mm,minimum height=7.4mm] at (\x,0) {Coordinator};
+      \node[okbox,minimum width=24.5mm,minimum height=7.4mm] (r\i) at (\x,-1.07) {Farm \g};
     }
     \foreach \i/\j in {1/2,2/3,3/4} \draw[reply] (r\i)--(r\j);
   \end{tikzpicture}\par}
   \begin{itemize}\small
-    \item \code{POST /commit} comunica a las otras granjas la versión y la huella del estado agregado.
-    \item \code{POST /aggregate-round} entrega los pesos a la siguiente granja, que toma el rol según el orden programado.
+    \item \code{POST /commit} sends the new version and its model-state digest to the peers.
+    \item \code{POST /aggregate-round} transfers the weights to the next farm in the round-robin schedule.
   \end{itemize}
-  \src{Informe final, experimento 6 · \code{rotating\_node.py} · \code{http\_coordinator.py}.}
+  \src{Final report, experiment 6 · \code{rotating\_node.py} · \code{http\_coordinator.py}.}
 \end{frame}
 
-\begin{frame}[t]{Los nueve pares HTTP terminaron con pesos idénticos}
-  \topic{EXPERIMENTO 6 \enspace / \enspace RESULTADOS}
-  \intro{Cuatro rondas, dos épocas locales por ronda y 975 imágenes de entrenamiento. Cada par compartió datos, pesos iniciales y regla de agregación.}
+\begin{frame}[t]{All nine HTTP pairs produced identical weights}
+  \topic{EXPERIMENT 6 \enspace / \enspace RESULTS}
+  \intro{Four rounds, two local epochs per round, and 975 training images. Each pair used the same data, initial weights, and averaging rule.}
   \begin{columns}[T,onlytextwidth]
     \column{.39\textwidth}
     \vspace{4mm}
-    \metric{9 de 9}{pares con igualdad exacta}
+    \metric{9 of 9}{pairs matched exactly}
     \vspace{3mm}
-    {\small\color{muted} La máxima diferencia absoluta entre tensores finales fue cero.\par}
+    {\small\color{muted} The maximum absolute difference between final tensors was zero.\par}
     \column{.58\textwidth}
     \vspace{1mm}
     \small
     \begin{tabular}{@{}lrr@{}}
     \toprule
-    \textbf{Reparto} & \textbf{Pares iguales} & \textbf{Test en ambos}\\
+    \textbf{Partition} & \textbf{Matched pairs} & \textbf{Test accuracy}\\
     \midrule
     IID & 3/3 & 4.59\%\\
     Dirichlet \(\alpha=1.0\) & 3/3 & 3.63\%\\
     Dirichlet \(\alpha=0.5\) & 3/3 & 3.31\%\\
     \bottomrule
     \end{tabular}
-    \par\vspace{1mm}{\scriptsize\color{muted}Exactitud media de tres semillas por reparto.}
+    \par\vspace{1mm}{\scriptsize\color{muted}Mean over three seeds per partition, identical in both modes.}
   \end{columns}
   \vspace{4mm}
-  \band{Con disponibilidad completa, cambiar el agregador preservó los pesos. Los bytes registrados solo cubren los cuerpos HTTP.}
-  \src{Informe final, experimento 6 · \code{run\_architecture\_matrix.py} · \code{architecture\_comparison.py}.}
+  \band{Rotation preserved the weights when all farms participated. The traffic counters cover the recorded HTTP message bodies.}
+  \src{Final report, experiment 6 · \code{run\_architecture\_matrix.py} · \code{architecture\_comparison.py}.}
 \end{frame}
 
-\begin{frame}[t]{Una respuesta HTTP 503 deja vigente la versión 1}
-  \topic{EXPERIMENTO 7 \enspace / \enspace FALLO DE UNA GRANJA}
-  \intro{Con 390 imágenes de entrenamiento y tres rondas planificadas, se inyectó un HTTP 503 en la granja 3 durante la segunda ronda.}
+\begin{frame}[t]{An HTTP 503 leaves version 1 as the last saved model}
+  \topic{EXPERIMENT 7 \enspace / \enspace WORKER FAILURE}
+  \intro{The test used 390 training images and scheduled three rounds. Farm 3 was configured to return HTTP 503 in round 2.}
   {\centering
   \begin{tikzpicture}[node distance=9mm]
-    \node[farmbox,text width=32mm] (a) {\textbf{Ronda 1}\\3 respuestas válidas\\se guarda \code{v1}};
+    \node[farmbox,text width=32mm] (a) {\textbf{Round 1}\\3 valid replies\\save \code{v1}};
     \node[farmbox,text width=34mm,draw=fallo!55!fondo,right=of a] (b)
-      {\textbf{\textcolor{fallo}{Ronda 2}}\\Granja 3 responde 503\\falta una actualización};
-    \node[okbox,text width=35mm,right=of b] (c) {\textbf{Ronda abortada}\\última versión\\guardada \code{v1}};
+      {\textbf{\textcolor{fallo}{Round 2}}\\Farm 3 returns 503\\one update missing};
+    \node[okbox,text width=35mm,right=of b] (c) {\textbf{Round aborted}\\last saved\\version is \code{v1}};
     \draw[request] (a)--(b);
     \draw[errorarrow] (b)--(c);
   \end{tikzpicture}\par}
   \begin{itemize}\small
-    \item El coordinador fijo y el líder rotativo exigen las tres respuestas. Con el fallo, ambos conservan el checkpoint previo.
-    \item El mismo desenlace se observó con 1 época local en la prueba original y 10 en la validación S1.
+    \item Both coordinators require all three replies and retain the previous checkpoint when the test fails.
+    \item The outcome held with one local epoch in the original run and ten in the S1 validation.
   \end{itemize}
-  \src{Informe final, experimento 7 · \code{run\_dropout\_comparison.py}.}
+  \src{Final report, experiment 7 · \code{run\_dropout\_comparison.py}.}
 \end{frame}
 
-\begin{frame}[t]{RabbitMQ enruta mensajes y el coordinador decide}
-  \topic{AMQP 0-9-1 \enspace / \enspace ARQUITECTURA}
-  \intro{El broker desacopla el envío de órdenes y la llegada de actualizaciones. Cada worker consume de su propia cola.}
+\begin{frame}[t]{RabbitMQ routes messages and the coordinator commits}
+  \topic{AMQP 0-9-1 \enspace / \enspace ARCHITECTURE}
+  \intro{The broker decouples instruction delivery from update collection. Each farm worker consumes instructions from its own queue.}
   {\centering
   \begin{tikzpicture}[node distance=16mm]
-    \node[farmbox,text width=28mm] (a) {\textbf{Coordinador}\\valida y agrega};
-    \node[farmbox,text width=35mm,right=of a] (b) {\textbf{RabbitMQ}\\enruta por exchange};
-    \node[farmbox,text width=29mm,right=of b] (c) {\textbf{Granjas 1–3}\\entrenan};
+    \node[farmbox,text width=28mm] (a) {\textbf{Coordinator}\\checks and averages};
+    \node[farmbox,text width=35mm,right=of a] (b) {\textbf{RabbitMQ}\\routes via exchanges};
+    \node[farmbox,text width=29mm,right=of b] (c) {\textbf{Farms 1–3}\\train locally};
     \foreach \x/\y in {a/b,b/c}{
       \draw[request] ([yshift=1.5mm]\x.east)--([yshift=1.5mm]\y.west);
       \draw[reply] ([yshift=-1.5mm]\y.west)--([yshift=-1.5mm]\x.east);
@@ -253,264 +256,285 @@
   {\small
   \begin{tabular}{@{}lll@{}}
   \toprule
-  \textbf{Mensaje} & \textbf{Exchange} & \textbf{Clave de enrutamiento}\\
+  \textbf{Message} & \textbf{Exchange} & \textbf{Routing key}\\
   \midrule
   \code{FitIns} & \code{fl.final.control} (direct) & \code{farm-1}, \code{farm-2}, \code{farm-3}\\
-  \code{FitRes} & \code{fl.final.updates} (topic) & \code{fit.<ronda>.<granja>}\\
+  \code{FitRes} & \code{fl.final.updates} (topic) & \code{fit.<round>.<farm>}\\
   \bottomrule
   \end{tabular}}
   \vspace{2mm}
-  \band{El \code{ACK} confirma el consumo de un mensaje. El \textit{commit} guarda una nueva versión tras aplicar la barrera de la ronda.}
-  \src{Informe final, experimentos 8–9 · \code{rabbitmq\_coordinator.py} · \code{rabbitmq\_worker.py}.}
+  \band{An \code{ACK} acknowledges consumption of a message. A round commit saves a new model version once enough valid farm updates arrive.}
+  \src{Final report, experiments 8–9 · \code{rabbitmq\_coordinator.py} · \code{rabbitmq\_worker.py}.}
 \end{frame}
 
-\begin{frame}[t]{El quórum condiciona qué rondas se guardan}
-  \topic{EXPERIMENTO 8 \enspace / \enspace RABBITMQ LOCAL EN WINDOWS}
-  \intro{Procesos separados en una computadora. Quórum = mínimo de respuestas válidas exigidas. Validación S1 con dos rondas y diez épocas locales en cada corrida exitosa.}
+\begin{frame}[t]{Quorum determines whether a round commits}
+  \topic{EXPERIMENT 8 \enspace / \enspace LOCAL RABBITMQ ON WINDOWS}
+  \intro{Separate worker processes ran on one machine. The S1 validation used two rounds and ten local epochs per round in each successful run.}
   \begin{center}\small
   \begin{tabular}{@{}lrrr@{}}
   \toprule
-  \textbf{Caso} & \textbf{Quórum} & \textbf{Rondas guardadas} & \textbf{Muestras/ronda}\\
+  \textbf{Case} & \textbf{Quorum} & \textbf{Committed rounds} & \textbf{Samples per round}\\
   \midrule
-  Completo, tres invitadas & 3 & 2 & 468\\
-  Parcial, dos invitadas & 2 & 2 & 316\\
-  Plazo de inicio, dos listas & 3 & 0 & ---\\
+  Full, three farms invited & 3 & 2 & 468\\
+  Partial, two farms invited & 2 & 2 & 316\\
+  Startup timeout, two ready & 3 & 0 & ---\\
   \bottomrule
   \end{tabular}
   \end{center}
-  \band{\textbf{Resultado.} Con dos granjas listas y tres exigidas, la espera de 25 s expiró antes de enviar \code{FitIns}. Con quórum 2 configurado desde el inicio, las dos invitadas completaron sus rondas.}
-  \src{Informe final, experimento 8 · registros de la validación S1 de Windows.}
+  \band{With two farms ready and three required, the 25-second wait expired before \code{FitIns} was sent. With quorum set to two, both invited farms completed the rounds.}
+  \src{Final report, experiment 8 · S1 Windows validation records.}
 \end{frame}
 
-\begin{frame}[t]{La Raspberry Pi coordinó rondas por Wi-Fi}
-  \topic{EXPERIMENTO 9 \enspace / \enspace DOS EQUIPOS FÍSICOS}
-  \intro{La Pi alojó broker, coordinador y dashboard. Windows ejecutó las tres granjas. Una conexión TCP al puerto del broker verificó alcance antes de la prueba.}
+\begin{frame}[t]{The Raspberry Pi coordinated rounds over Wi-Fi}
+  \topic{EXPERIMENT 9 \enspace / \enspace TWO PHYSICAL HOSTS}
+  \intro{The Pi hosted the broker, coordinator, and dashboard. Windows ran the three farm workers. A TCP connection verified broker reachability before the trial.}
   \begin{columns}[T,onlytextwidth]
     \column{.47\textwidth}
-    \metric{8 rondas}{confirmadas por campaña}
+    \metric{8 rounds}{committed in each campaign}
     \vspace{2mm}
-    {\small 4 con quórum completo y 4 con quórum parcial en cada campaña (original y S1).\par}
+    {\small Four full-quorum and four partial-quorum rounds in both the original trial and S1.\par}
     \vspace{2mm}
-    {\small\color{muted} Los plazos de inicio y de recepción produjeron cero rondas confirmadas en sus respectivos casos.\par}
+    {\small\color{muted} The startup and update collection timeout cases each ended with zero committed rounds.\par}
     \column{.50\textwidth}
     \centering
     \includegraphics[width=\linewidth]{pi-full-quorum-light.png}\par\vspace{1.4mm}
-    {\scriptsize\color{muted}Dashboard del ensayo original \code{2fe03f91747c}.}
+    {\scriptsize\color{muted}Archived run \code{2fe03f91747c}.}
   \end{columns}
-  \src{Informe final, experimento 9 · \code{servidor/operacion/run\_pi\_lan\_experiment.py}.}
+  \src{Final report, experiment 9 · \code{servidor/operacion/run\_pi\_lan\_experiment.py}.}
 \end{frame}
 
-\begin{frame}[t]{El dashboard registra métricas por ronda}
-  \topic{EXPERIMENTO 4 \enspace / \enspace OBSERVABILIDAD AMQP}
-  \intro{Dos corridas con 15 rondas y 10 épocas locales por ronda, sobre 468 imágenes de entrenamiento.}
+\begin{frame}[t]{When should we use rotating HTTP or RabbitMQ?}
+  \topic{ARCHITECTURE COMPARISON \enspace / \enspace EXPERIMENTS 6--9}
+  {\small
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}
+    >{\raggedright\arraybackslash}p{.17\textwidth}
+    >{\raggedright\arraybackslash}p{.38\textwidth}
+    >{\raggedright\arraybackslash}p{.39\textwidth}@{}}
+  \toprule
+  & \textbf{\textcolor{azul}{Rotating HTTP}} & \textbf{\textcolor{menta}{RabbitMQ (fixed coordinator)}}\\
+  \midrule
+  \textbf{Who aggregates} & A different farm leads each round over direct HTTP. & A fixed coordinator aggregates. RabbitMQ routes messages via queues.\\
+  \textbf{Observed results} & Final weights matched fixed HTTP in all nine paired trials. & The Pi committed 8 rounds per campaign, 4 per quorum policy.\\
+  \textbf{Missing worker} & Round 2 aborted under the three-reply policy, preserving version 1. & Two invited farms met quorum 2. With quorum 3, two replies led to a timeout.\\
+  \bottomrule
+  \end{tabular}\par}
+  \band{Choose \textbf{rotating HTTP} to share coordination with all farms available. Choose \textbf{RabbitMQ} for queues and configurable quorum.}
+  \src{E6--E9. Comparing speed or accuracy directly would require the same workload, training budget, and measurement scope.}
+\end{frame}
+
+
+\begin{frame}[t]{The dashboard records metrics for each round}
+  \topic{EXPERIMENT 4 \enspace / \enspace AMQP MONITORING}
+  \intro{Two runs used 468 training images, 15 rounds, and 10 local epochs per round.}
   \begin{columns}[T,onlytextwidth]
     \column{.60\textwidth}
     \centering
     \includegraphics[width=\linewidth,height=46mm,keepaspectratio]{training-curves-15-rounds.pdf}
     \column{.37\textwidth}
     \small
-    \textbf{\textcolor{azul}{Exactitud de validación}}\par\vspace{1mm}
-    FedAvg: 2.56\% a 13.85\%.\par
-    FedProx: 2.56\% a 12.82\%.\par\vspace{2.5mm}
-    \textbf{\textcolor{menta}{Qué se observa}}\par\vspace{1mm}
-    Las curvas globales usan validación. Las curvas por granja usan el entrenamiento local. Los latidos muestran el estado de cada proceso.
+    \textbf{\textcolor{azul}{Validation accuracy}}\par\vspace{1mm}
+    FedAvg went from 2.56\% to 13.85\%.\par
+    FedProx went from 2.56\% to 12.82\%.\par\vspace{2.5mm}
+    \textbf{\textcolor{menta}{What the metrics track}}\par\vspace{1mm}
+    Global curves use validation data. Farm curves use local training data. Heartbeats show worker status.
   \end{columns}
-  \src{Informe final, experimento 4 · corridas \code{536861323767} y \code{bafd63f10c54} · \code{dashboard\_server.py}.}
+  \src{Final report, experiment 4 · runs \code{536861323767} and \code{bafd63f10c54} · \code{dashboard\_server.py}.}
 \end{frame}
 
-\begin{frame}[t]{La regla de promedio importa cuando cambia el reparto}
-  \topic{EXPERIMENTO 5 \enspace / \enspace PESO POR MUESTRA O POR GRANJA}
-  \intro{Doce pares simulados con la misma receta local por par. 20 rondas, una época local por ronda y 60 imágenes por clase.}
+\begin{frame}[t]{The effect of weighting depends on the farm partition}
+  \topic{EXPERIMENT 5 \enspace / \enspace SAMPLE WEIGHTING AND EQUAL FARM WEIGHTS}
+  \intro{Twelve simulated pairs used the same training recipe within each pair. Each run used 20 rounds, one local epoch per round, and 60 images per class.}
   \begin{columns}[T,onlytextwidth]
     \column{.43\textwidth}
     \small
-    \textbf{\textcolor{azul}{Por número de muestras}}\par
+    \textbf{\textcolor{azul}{Sample weighting}}\par
     \(\displaystyle \omega_k = n_k/\sum_{j\in S_t} n_j\)\par\vspace{3mm}
-    \textbf{\textcolor{menta}{Por granja}}\par
+    \textbf{\textcolor{menta}{Equal farm weights}}\par
     \(\displaystyle \omega_k = 1/|S_t|\)\par\vspace{2mm}
-    {\color{muted}\(S_t\) contiene las granjas aceptadas.}
+    {\color{muted}\(S_t\) is the set of farms whose updates were accepted.}
     \column{.54\textwidth}
     \small
     \begin{tabular}{@{}lrr@{}}
     \toprule
-    \textbf{Reparto} & \textbf{Muestras} & \textbf{Granjas}\\
+    \textbf{Partition} & \textbf{By samples} & \textbf{By farm}\\
     \midrule
     IID & 20.60\% & 20.60\%\\
     Dirichlet \(1.0\) & 8.85\% & 8.42\%\\
     Dirichlet \(0.5\) & 5.77\% & 6.54\%\\
-    Clase dominante & 5.00\% & 5.60\%\\
+    Class-dominant & 5.00\% & 5.60\%\\
     \bottomrule
     \end{tabular}
-    \par\vspace{1mm}{\scriptsize\color{muted}Exactitud media en test, tres semillas.}
+    \par\vspace{1mm}{\scriptsize\color{muted}Mean test accuracy over three seeds.}
   \end{columns}
-  
-  \band{Las reglas coinciden con igual número de muestras. En datos sesgados, la mejor regla dependió del reparto.}
-  \src{Informe final, experimento 5 · \code{run\_aggregation\_matrix.py} · \code{aggregation.py}.}
+  \band{The rules agree when farms have equal sample counts. With label skew, the rule that scored higher depended on the partition.}
+  \src{Final report, experiment 5 · \code{run\_aggregation\_matrix.py} · \code{aggregation.py}.}
 \end{frame}
 
-\begin{frame}[t]{La jerarquía lleva el tamaño de cada región al promedio}
-  \topic{EXPERIMENTO 10 \enspace / \enspace SIMULACIÓN EN MEMORIA}
-  \intro{Cuatro rondas con diez épocas locales e IID. Un proceso entrenó las granjas y aplicó dos niveles de agregación.}
+\begin{frame}[t]{Hierarchical aggregation weights each region by sample count}
+  \topic{EXPERIMENT 10 \enspace / \enspace IN-MEMORY SIMULATION}
+  \intro{One process simulated the farms and both aggregation levels. The run used IID data, four rounds, and ten local epochs per round.}
   {\centering
   \begin{tikzpicture}
-    \node[farmbox,minimum width=29mm] (a) at (0,.66) {Granjas 1 y 2};
-    \node[farmbox,minimum width=29mm] (b) at (0,-.66) {Granja 3};
-    \node[farmbox,minimum width=29mm] (n) at (4.45,.66) {Región norte};
-    \node[farmbox,minimum width=29mm] (s) at (4.45,-.66) {Región sur};
-    \node[okbox,minimum width=32mm] (g) at (9.0,0) {Modelo global};
+    \node[farmbox,minimum width=29mm] (a) at (0,.66) {Farms 1 and 2};
+    \node[farmbox,minimum width=29mm] (b) at (0,-.66) {Farm 3};
+    \node[farmbox,minimum width=29mm] (n) at (4.45,.66) {North region};
+    \node[farmbox,minimum width=29mm] (s) at (4.45,-.66) {South region};
+    \node[okbox,minimum width=32mm] (g) at (9.0,0) {Global model};
     \draw[request] (a)--(n);
     \draw[request] (b)--(s);
     \draw[reply] (n)--(g);
     \draw[reply] (s)--(g);
   \end{tikzpicture}\par}
-  \band{Con los mismos updates, ponderar por muestras en ambos niveles conserva el peso de cada granja en aritmética exacta. Resultado S1 tras la ronda 4: \textbf{10.26\%} en test y \textbf{0.0571} macro-F1.}
-  \src{Informe final, experimento 10 · \code{run\_experiment.py} · \code{aggregation.py}.}
+  \band{With the same updates, sample weighting at both levels preserves each farm's influence in exact arithmetic. S1 finished at \textbf{10.26\%} test accuracy and \textbf{0.0571} macro-F1.}
+  \src{Final report, experiment 10 · \code{run\_experiment.py} · \code{aggregation.py}.}
 \end{frame}
 
-\begin{frame}[t]{En el anillo cada granja conserva su propio modelo}
-  \topic{EXPERIMENTO 11 \enspace / \enspace GOSSIP EN MEMORIA}
-  \intro{Tras entrenar, cada granja mezcla 50\% de su estado con 50\% del estado de la granja anterior. Las tres capturas se toman antes de mezclar.}
+\begin{frame}[t]{In the ring, each farm keeps its own model}
+  \topic{EXPERIMENT 11 \enspace / \enspace IN-MEMORY GOSSIP}
+  \intro{After training, each farm mixes 50\% of its model with 50\% of its predecessor's. All three models are captured before mixing.}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
     \centering
     \begin{tikzpicture}
-      \node[farmbox] (a) at (0,0) {Granja 1};
-      \node[farmbox] (b) at (4.2,0) {Granja 2};
-      \node[farmbox] (c) at (2.1,-1.75) {Granja 3};
+      \node[farmbox] (a) at (0,0) {Farm 1};
+      \node[farmbox] (b) at (4.2,0) {Farm 2};
+      \node[farmbox] (c) at (2.1,-1.75) {Farm 3};
       \draw[request] (a)--(b);
       \draw[request] (b)--(c);
       \draw[reply] (c)--(a);
     \end{tikzpicture}
     \column{.49\textwidth}
-    \metric{12}{intercambios por corrida}
+    \metric{12}{model exchanges per run}
     \vspace{1.5mm}
-    {\small 3 estados por ronda durante 4 rondas. S1 promedió \textbf{8.38\%} de exactitud de test entre los tres modelos finales.\par}
+    {\small Three exchanges per round over four rounds. In S1, the three final models averaged \textbf{8.38\%} test accuracy.\par}
   \end{columns}
   \vspace{3mm}
-  \band{La simulación comprobó la mezcla sin agregador común. La prueba se ejecutó en un solo proceso y permaneció fuera de una red TCP.}
-  \src{Informe final, experimento 11 · \code{run\_gossip\_ring.py} · \code{gossip\_ring.py}.}
+  \band{The ring mixed models without a shared aggregator. The exchanges took place in memory within one process.}
+  \src{Final report, experiment 11 · \code{run\_gossip\_ring.py} · \code{gossip\_ring.py}.}
 \end{frame}
 
-\begin{frame}[t]{FedAvg llegó a 96.46\% con MobileNetV3}
-  \topic{EXPERIMENTO 1 \enspace / \enspace COMPARACIÓN PRINCIPAL DE APRENDIZAJE}
-  \intro{19\,500 imágenes de entrenamiento, 500 por etiqueta. MobileNetV3 congelado extrae características y se entrena el clasificador. Tres semillas y un test común de 2\,496 imágenes.}
+\begin{frame}[t]{FedAvg reached 96.46\% with MobileNetV3}
+  \topic{EXPERIMENT 1 \enspace / \enspace MAIN LEARNING COMPARISON}
+  \intro{19\,500 training images, with 500 per label. A frozen MobileNetV3 supplied features for training the classifier. Three seeds shared a 2\,496-image test set.}
   \begin{center}\small
   \begin{tabular}{@{}llrr@{}}
   \toprule
-  \textbf{Método} & \textbf{Entrenamiento del clasificador} & \textbf{Exactitud} & \textbf{Macro-F1}\\
+  \textbf{Method} & \textbf{Classifier training} & \textbf{Accuracy} & \textbf{Macro-F1}\\
   \midrule
-  Centralizado & Unión de las imágenes & 96.67\% & .967\\
-  FedAvg & Datos locales, promedio por muestras & 96.46\% & .964\\
-  FedProx & Igual promedio, pérdida proximal local & 96.47\% & .965\\
+  Pooled & All training images & 96.67\% & .967\\
+  FedAvg & Local data with sample-weighted averaging & 96.46\% & .964\\
+  FedProx & Same averaging with a local proximal term & 96.47\% & .965\\
   \bottomrule
   \end{tabular}
   \end{center}
-  {\small Dirichlet \(\alpha=0.5\) en los federados. Ajuste y parada temprana por macro-F1 de validación. Con cuota compartida, la divergencia de etiquetas bajó de 0.386 a 0.169 bits.\par}
+  {\small Federated runs used Dirichlet \(\alpha=0.5\). Validation macro-F1 guided tuning and early stopping. The shared class quota reduced label divergence from 0.386 to 0.169 bits.\par}
   \vspace{2mm}
-  \band{Entrenamiento federado simulado. Las pruebas de transporte usan LeafCNN.}
-  \src{Informe final, experimento 1 y tabla MobileNetV3 · \code{transfer-study-results.tex}.}
+  \band{The learning study simulated federated training. The network experiments used LeafCNN.}
+  \src{Final report, experiment 1 and MobileNetV3 table · \code{transfer-study-results.tex}.}
 \end{frame}
 
-\begin{frame}[t]{Entrenar toda LeafCNN por más tiempo mejoró el test}
-  \topic{EXPERIMENTO 2 \enspace / \enspace EXTENSIÓN DE ENTRENAMIENTO}
-  \intro{Mismas 5\,850 imágenes de entrenamiento y mismo test. Una semilla. Federado con \(\alpha=0.5\) y una época local por ronda.}
+\begin{frame}[t]{Extended full LeafCNN training improved test accuracy}
+  \topic{EXPERIMENT 2 \enspace / \enspace EXTENDED TRAINING}
+  \intro{The runs shared the same 5\,850 training images, test set, and seed. Federated training used \(\alpha=0.5\) and one local epoch per round.}
   \begin{center}\small
   \begin{tabular}{@{}lrr@{}}
   \toprule
-  \textbf{Método} & \textbf{Base de 20 pasos} & \textbf{Receta extendida}\\
+  \textbf{Method} & \textbf{20-step baseline} & \textbf{Extended recipe}\\
   \midrule
-  Centralizado & 52.44\% & 84.54\%\\
+  Pooled & 52.44\% & 84.54\%\\
   FedAvg & 15.63\% & \textbf{\textcolor{menta}{69.19\%}}\\
   FedProx & 13.22\% & \textbf{\textcolor{menta}{70.19\%}}\\
   \bottomrule
   \end{tabular}\par
-  \vspace{1mm}{\scriptsize\color{muted}Exactitud de test. Un paso es una época centralizada o una ronda federada.}
+  \vspace{1mm}{\scriptsize\color{muted}Test accuracy. A step is a pooled epoch or a federated round.}
   \end{center}
-  \band{La receta combinó aumento de datos, reescalado y ajuste de la tasa de aprendizaje. El mejor checkpoint por macro-F1 de validación fue el paso 92 de 96 en las tres corridas.}
-  \src{Informe final, experimento 2 · \code{learning-improvements.tex}.}
+  \band{The recipe combined augmentation, input rescaling, and learning-rate decay. Validation macro-F1 selected step 92 of 96 in all three runs.}
+  \src{Final report, experiment 2 · \code{learning-improvements.tex}.}
 \end{frame}
 
-\begin{frame}[t]{DINOv2 mejoró la transferencia a PlantDoc}
-  \topic{EXPERIMENTO 3 \enspace / \enspace GENERALIZACIÓN}
-  \intro{Comparación de encoders congelados con el mismo conjunto interno y las mismas 236 fotos de PlantDoc. Tres semillas, sin ajuste en PlantDoc.}
+\begin{frame}[t]{DINOv2 improved transfer to PlantDoc}
+  \topic{EXPERIMENT 3 \enspace / \enspace GENERALIZATION}
+  \intro{Two frozen encoders shared the same internal split and the same 236 PlantDoc photos. Three seeds were used, with tuning on internal validation data.}
   \begin{center}\small
   \begin{tabular}{@{}lrrr@{}}
   \toprule
-  & \textbf{Test interno} & \multicolumn{2}{c}{\textbf{Test externo PlantDoc}}\\
+  & \textbf{Internal test} & \multicolumn{2}{c}{\textbf{External PlantDoc test}}\\
   \cmidrule(lr){3-4}
-  \textbf{Método} & \textbf{DINOv2} & \textbf{MobileNetV3} & \textbf{DINOv2}\\
+  \textbf{Method} & \textbf{DINOv2} & \textbf{MobileNetV3} & \textbf{DINOv2}\\
   \midrule
-  Centralizado & 98.70\% & 15.82\% & 33.62\%\\
+  Pooled & 98.70\% & 15.82\% & 33.62\%\\
   FedAvg \(\alpha=0.5\) & 98.34\% & 16.10\% & 32.06\%\\
   FedProx \(\alpha=0.5\) & 98.36\% & 15.11\% & 33.47\%\\
   \bottomrule
   \end{tabular}
   \end{center}
-  \band{El cambio de representación y receta elevó la exactitud externa. El resultado en PlantDoc quedó cerca de un tercio, incluso con más del 98\% en el test interno.}
-  \src{Informe final, experimento 3 · \code{learning-improvements.tex}.}
+  \band{Changing the representation and training recipe improved external accuracy. PlantDoc accuracy still hovered around one third even when internal accuracy exceeded 98\%.}
+  \src{Final report, experiment 3 · \code{learning-improvements.tex}.}
 \end{frame}
 
-\begin{frame}[t]{Los primeros modelos dieron 4.10\% en PlantDoc}
-  \topic{EXPERIMENTO 12 \enspace / \enspace REFERENCIA EXTERNA HISTÓRICA}
-  \intro{Tres checkpoints centralizados LeafCNN, entrenados con 150 imágenes por etiqueta durante 20 épocas. Los tres se evaluaron sin actualizar pesos.}
+\begin{frame}[t]{Early LeafCNN models averaged 4.10\% on PlantDoc}
+  \topic{EXPERIMENT 12 \enspace / \enspace EXTERNAL BASELINE}
+  \intro{Three pooled LeafCNN checkpoints were trained for 20 epochs with 150 images per label. Evaluation on PlantDoc used their saved weights.}
   \begin{columns}[T,onlytextwidth]
     \column{.47\textwidth}
-    \metric{4.10\%}{exactitud media de los tres checkpoints}
+    \metric{4.10\%}{mean accuracy across three checkpoints}
     \vspace{2mm}
-    {\small Macro-F1 de \textbf{0.0272} sobre las 27 etiquetas mapeadas.\par}
+    {\small Macro-F1 of \textbf{0.0272} across 27 mapped labels.\par}
     \column{.48\textwidth}
     \small
-    \textbf{\textcolor{azul}{Evaluación externa}}\par\vspace{1.5mm}
-    Se conservaron las 39 salidas de la red. Se asignaron las 27 etiquetas presentes en las 236 fotos de PlantDoc y se usó la misma entrada para los tres modelos.
+    \textbf{\textcolor{azul}{External evaluation}}\par\vspace{1.5mm}
+    All 39 network outputs stayed available. We mapped the 27 labels present in the 236 PlantDoc photos and used the same images for all three models.
   \end{columns}
   \vspace{4mm}
-  \band{Esta prueba documenta la transferencia débil de LeafCNN. La comparación de representaciones del experimento 3 emplea otro entrenamiento.}
-  \src{Informe final, experimento 12 · \code{evaluate\_plantdoc.py}.}
+  \band{These early checkpoints transferred poorly to PlantDoc. Experiment 3 evaluates a separate training recipe with frozen encoders.}
+  \src{Final report, experiment 12 · \code{evaluate\_plantdoc.py}.}
 \end{frame}
 
-\begin{frame}[t]{LeafLab ejecutó inferencia local en la Raspberry Pi}
-  \topic{EXPERIMENTO 13 \enspace / \enspace INFERENCIA EN EL BORDE}
-  \intro{Mismo paquete LeafCNN verificado por checksum, 100 llamadas por dispositivo después de calentamiento y dos hilos CPU.}
+\begin{frame}[t]{LeafLab ran local inference on the Raspberry Pi}
+  \topic{EXPERIMENT 13 \enspace / \enspace EDGE INFERENCE}
+  \intro{Both devices used the same checksum-verified LeafCNN package, 100 calls after warm-up, and two CPU threads.}
   \begin{columns}[T,onlytextwidth]
     \column{.46\textwidth}
     \small
     \begin{tabular}{@{}lrr@{}}
     \toprule
-    \textbf{Dispositivo} & \textbf{Mediana} & \textbf{p95}\\
+    \textbf{Device} & \textbf{Median} & \textbf{p95}\\
     \midrule
     Windows (AMD64) & 1.14 ms & 1.63 ms\\
     Raspberry Pi 4 & 7.20 ms & 8.11 ms\\
     \bottomrule
     \end{tabular}
     \par\vspace{3mm}
-    {\color{muted} El cronómetro cubre decodificar, redimensionar, inferir y puntuar.}
+    {\color{muted} Timing covers decoding, resizing, inference, and scoring.}
     \column{.51\textwidth}
     \centering
     \includegraphics[width=\linewidth,height=34mm,keepaspectratio]{leaflab-light.png}\par
-    {\scriptsize\color{muted}Captura del benchmark registrado en el informe.}
+    {\scriptsize\color{muted}Screenshot of the recorded device benchmark.}
   \end{columns}
   \vspace{3mm}
-  \band{El cronómetro mide el procesamiento local. Excluye la red y el renderizado del navegador.}
-  \src{Informe final, experimento 13 · \code{benchmark\_farm\_device.py}.}
+  \band{The measurements cover local processing and exclude network transfer and browser rendering.}
+  \src{Final report, experiment 13 · \code{benchmark\_farm\_device.py}.}
 \end{frame}
 
-\begin{frame}[t]{Qué podemos defender con las pruebas}
-  \topic{CONCLUSIONES Y ALCANCE}
+\begin{frame}[t]{What did the experiments establish?}
+  \topic{CONCLUSIONS AND SCOPE}
   \begin{itemize}
-    \item \textbf{Rotación HTTP.} Los pesos finales coincidieron en los nueve pares con disponibilidad completa y sucesión programada.
-    \item \textbf{Fallo HTTP.} Cuando faltó la granja 3, la barrera de tres respuestas conservó la versión \code{v1} en ambas arquitecturas.
-    \item \textbf{RabbitMQ por Wi-Fi.} La Pi confirmó ocho rondas en cada campaña con sus políticas de quórum y plazos.
+    \item \textbf{HTTP rotation.} Final weights matched in all nine paired trials with full participation and scheduled handoffs.
+    \item \textbf{HTTP worker failure.} When Farm 3 failed, the three-reply requirement preserved version \code{v1} in both architectures.
+    \item \textbf{RabbitMQ over Wi-Fi.} The Pi committed eight rounds per campaign under the configured quorum and deadline policies.
   \end{itemize}
   \vspace{2mm}
-  \band{\textbf{Alcance.} HTTP se probó en \textit{localhost}. La LAN tuvo dos equipos físicos y las granjas compartieron uno. La caída del líder y la recuperación de su estado quedan fuera de estas pruebas.}
+  \band{\textbf{Scope.} HTTP ran on localhost. The LAN trial used two physical hosts, with the farms sharing one host. Leader failure and state recovery remain open tests.}
   \vspace{2mm}
-  {\small La métrica de clasificación depende del entrenamiento y de las imágenes evaluadas. El test externo sigue siendo la principal limitación del diagnóstico.\par}
-  \src{Informe final, discusión y conclusiones.}
+  {\small Classification depends on the training recipe and the images evaluated. External accuracy remains the main limitation for diagnostic use.\par}
+  \src{Final report, discussion and conclusions.}
 \end{frame}
 
-\begin{frame}[t,fragile]{Cómo reproducir el flujo HTTP}
-  \topic{DEMOSTRACIÓN \enspace / \enspace DESDE LA RAÍZ DEL REPOSITORIO}
-  \intro{Con las dependencias instaladas, el quickstart usa datos sintéticos para comprobar el flujo.}
+\begin{frame}[t,fragile]{Reproducing the HTTP workflow}
+  \topic{DEMONSTRATION \enspace / \enspace RUN FROM THE REPOSITORY ROOT}
+  \intro{After installing the dependencies, use the quickstart to exercise the protocol with synthetic data.}
   {\small\begin{verbatim}
 python -m federated.experiments.prepare_quickstart
 python -m federated.experiments.run_architecture_comparison
@@ -519,16 +543,11 @@ python -m federated.monitoring.dashboard_server
   --results outputs/quickstart/http --port 8769
 \end{verbatim}}
   \vspace{-2mm}
-  {\small Ejecuta cada línea indentada junto con su comando anterior. Abre
-  \href{http://127.0.0.1:8769}{\code{http://127.0.0.1:8769}} para ver el resultado.\par}
+  {\small Join each indented line to the command above it. Open
+  \href{http://127.0.0.1:8769}{\code{http://127.0.0.1:8769}} to view the results.\par}
   \vspace{2mm}
-  \band{\href{https://github.com/darioXxx32/IA_PROYECT}{Repositorio FarmFL} · README, configuraciones y evidencia guardada. Reproducir el entrenamiento reportado requiere la colección y los manifiestos del estudio.}
-  \src{README, sección Run after cloning · Informe final, disponibilidad de datos.}
+  \band{\href{https://github.com/darioXxx32/IA_PROYECT}{FarmFL on GitHub} · README, configurations, and saved results. Reproducing the reported training requires the study's image collection and manifests.}
+  \src{README, Run after cloning · Final report, data availability.}
 \end{frame}
 
 \end{document}
-
-
-
-
-

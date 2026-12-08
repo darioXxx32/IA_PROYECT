@@ -15,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 from federated.experiments.dropout_evidence import artifact_reference, build_dropout_artifact
+from federated.monitoring.http_status import prepare_http_status
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -80,6 +81,7 @@ def main() -> None:
     log_dir = output_dir / "process-logs" / datetime.now().strftime("%Y%m%d-%H%M%S")
     log_dir.mkdir(parents=True, exist_ok=True)
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    status_args = prepare_http_status(config, output_dir)
     data_dir = Path(config["output_dir"]) / "data"
     if not data_dir.is_absolute():
         data_dir = ROOT / data_dir
@@ -106,7 +108,7 @@ def main() -> None:
             worker_command = [sys.executable, "-m", "federated.communication.http.http_worker", "--farm", farm_id,
                  "--config", str(config_path), "--partition", args.partition,
                  "--host", "127.0.0.1", "--port", str(port),
-                 "--checkpoint-dir", str(checkpoint_dir)]
+                 "--checkpoint-dir", str(checkpoint_dir), *status_args]
             if farm_id == args.drop_farm:
                 worker_command.extend(["--simulate-drop-on-round", str(args.drop_on_round)])
             process = subprocess.Popen(
@@ -123,7 +125,7 @@ def main() -> None:
         command = [sys.executable, "-u", "-m", "federated.communication.http.http_coordinator",
                    "--config", str(config_path), "--partition", args.partition,
                    "--algorithm", args.algorithm, "--aggregation-rule", args.aggregation_rule,
-                   "--timeout", str(args.timeout), "--output-dir", str(output_dir), *worker_args]
+                   "--timeout", str(args.timeout), "--output-dir", str(output_dir), *worker_args, *status_args]
         if args.rounds is not None:
             command.extend(["--rounds", str(args.rounds)])
         coordinator_log = log_dir / "coordinator.log"

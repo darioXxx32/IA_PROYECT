@@ -19,6 +19,7 @@ from federated.learning.model import ARCHITECTURES, build_model
 from federated.learning.run_experiment import (aggregate_states, evaluate, loader,
                                       save_checkpoint, seed_everything)
 from federated.communication.serialization import decode_state, encode_state
+from federated.monitoring.http_status import HttpRoundStatus
 
 
 def parse_worker(value: str) -> tuple[str, str]:
@@ -83,6 +84,7 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=900.0,
                         help="per-worker health/fit HTTP timeout in seconds")
     parser.add_argument("--rounds", type=int, help="override configured round count")
+    parser.add_argument("--status-dir", type=Path, help="optional local dashboard telemetry directory")
     parser.add_argument("--output-dir", type=Path,
                         default=Path("federated/results/http-validation"))
     args = parser.parse_args()
@@ -143,6 +145,7 @@ def main() -> None:
 
     for round_number in range(1, config["rounds"] + 1):
         round_started = time.perf_counter()
+        status = HttpRoundStatus(args.status_dir, run_id, round_number)
         futures = {}
         with concurrent.futures.ThreadPoolExecutor(max_workers=len(farms)) as executor:
             for client in clients:
@@ -160,7 +163,7 @@ def main() -> None:
                 future = executor.submit(request_fit, worker_map[farm], body, args.timeout)
                 futures[future] = (farm, len(client["train_indices"]))
             received = {}
-            errors = []
+            errors = {}
             for future in concurrent.futures.as_completed(futures):
                 farm, expected_count = futures[future]
                 try:
@@ -175,10 +178,14 @@ def main() -> None:
                     verify_model_state(state, global_state, farm)
                     received[farm] = (metadata, state, request_bytes + len(body))
                 except Exception as exc:
-                    errors.append(f"{farm}: {exc}")
+                    errors[farm] = str(exc)
+                status.update(accepted_farms=sorted(received), failures=errors)
             if errors:
-                raise RuntimeError(f"round {round_number} aborted before aggregation: " + "; ".join(errors))
+                status.update(phase="failed", event=f"Round {round_number} aborted before aggregation")
+                detail = "; ".join(f"{farm}: {error}" for farm, error in errors.items())
+                raise RuntimeError(f"round {round_number} aborted before aggregation: " + detail)
 
+        status.update(phase="aggregating", event=f"Round {round_number}: aggregating farm updates")
         ordered = sorted(received)
         states = [received[farm][1] for farm in ordered]
         sample_counts = [received[farm][0]["sample_count"] for farm in ordered]
@@ -198,6 +205,7 @@ def main() -> None:
         save_checkpoint(checkpoint_dir / f"round-{round_number:04d}.ckpt",
                         model=model, architecture=architecture, round_number=round_number,
                         run_config=run_config)
+        status.commit(row, {farm: received[farm][0]["training_loss"] for farm in ordered})
         print(json.dumps({"round": round_number, "participants": ordered,
                           "payload_bytes": round_payload,
                           "round_seconds": row["round_seconds"],

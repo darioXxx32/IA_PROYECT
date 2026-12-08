@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from federated.monitoring.live_status import process_is_fresh
+from federated.monitoring.http_status import read_http_snapshot
 from federated.experiments.catalog import collect_experiments
 
 
@@ -44,6 +45,12 @@ def read_json(path: Path):
     return _read_json_cached(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
 
 
+def http_catalog_folders(results_root: Path):
+    catalog = results_root / "experiment-catalog"
+    yield from catalog.glob("topology-*")
+    yield from catalog.glob("dropout-*")
+
+
 def discover_run_artifacts(results_root: Path) -> list[Path]:
     """Find dashboard run JSONs with one pruned traversal of the result tree."""
     found = []
@@ -65,6 +72,12 @@ def discover_run_artifacts(results_root: Path) -> list[Path]:
                                                                        "expanded-budget-pilot-",
                                                                        "gossip-ring-results")))):
                 found.append(folder / name)
+    for folder in http_catalog_folders(results_root):
+        found.extend((folder / "fixed").glob("http-fed*.json"))
+        found.extend((folder / "rotating").glob("rotating-fed*.json"))
+        found.extend(folder.glob("dropout-comparison-latest.json"))
+    for experiment in ("training", "aggregation"):
+        found.extend((results_root / "experiment-catalog").glob(f"{experiment}-*/fed*/fed*.json"))
     return sorted(found) + sorted(exported)
 
 
@@ -77,6 +90,20 @@ def find_run_root(path: Path, results_root: Path) -> Path:
             break
         parent = parent.parent
     return path.parent
+
+
+def sample_weighted_reference(results_root: Path, run_root: Path, rule: str | None,
+                              partition: str) -> list[dict]:
+    if rule != "equal_client" or not run_root.name.startswith("aggregation-"):
+        return []
+    if run_root.resolve().parent != (results_root / "experiment-catalog").resolve():
+        return []
+    record = read_json(run_root / "manual-models.json") or {}
+    weighted = record.get("models", {}).get("fedavg", {})
+    if weighted.get("aggregation_rule") != "sample_weighted" or weighted.get("partition") != partition:
+        return []
+    return [{"round": row["round"], "validation": row["validation"]}
+            for row in weighted.get("rounds", []) if isinstance(row.get("validation"), dict)]
 
 
 def read_partition(root: Path, partition_name: str,
@@ -297,6 +324,7 @@ def build_rabbitmq_run(path: Path, data: dict, results_root: Path) -> dict:
                     "samples": data.get("global_test", {}).get("samples")}],
         "series": round_series,
         "rounds": rounds,
+        "referenceRounds": sample_weighted_reference(results_root, run_root, data.get("aggregation_rule"), partition_name),
         "farms": farms,
         "classCounts": dict(global_classes),
         "splitCounts": split_summary.get("split_counts", {}),
@@ -843,10 +871,74 @@ def build_live_rabbitmq_run(results_root: Path, coordinator: dict, workers: list
         "aggregationRule": coordinator.get("aggregation_rule"), "partition": partition,
         "config": config, "plannedRounds": coordinator.get("total_rounds"),
         "rounds": rounds, "roundCount": len(rounds), "farms": farms, "classCounts": dict(class_counts),
+        "referenceRounds": sample_weighted_reference(results_root, Path(config.get("output_dir") or ""),
+                                                     coordinator.get("aggregation_rule"), partition),
         "splitCounts": summary.get("split_counts", {}), "models": [], "series": series, "events": events,
         "payloadBytes": coordinator.get("payload_bytes", 0), "checkpoints": {"count": len(rounds)},
         "source": "live/coordinator.json", "locality": "Coordinator and farm telemetry",
     }
+
+
+def collect_http_status(results_root: Path) -> tuple[dict, list[dict]] | None:
+    candidates = []
+    for folder in http_catalog_folders(results_root):
+        status = read_json(folder / "status.json") or {}
+        if status.get("transport") == "http":
+            active = status.get("status") == "running" and process_is_fresh(status)
+            candidates.append((active, status.get("event_at", ""), folder, status))
+    if not candidates:
+        return None
+
+    active, _, folder, status = max(candidates, key=lambda item: item[:3])
+    first_stage = "rotating" if status.get("mode") == "rotating" else "fixed"
+    stage, rounds, workers = read_http_snapshot(folder, status["num_clients"], first_stage)
+    current = rounds[-1] if rounds else {}
+    run_id = current.get("run_id", f"{folder.name}-{stage}")
+    phase = current.get("phase", "waiting_for_workers")
+    event = current.get("event", "Preparing manifests and starting farm processes")
+    if not active and phase != "failed":
+        phase = {"complete": "finished", "failed": "failed"}.get(status["status"], "stopped")
+        event = status["phase"] if phase != "stopped" else "Experiment stopped"
+    committed = [row["metrics"] for row in rounds if "metrics" in row]
+    accepted = current.get("accepted_farms", [])
+    failures = current.get("failures", {})
+    for worker in workers:
+        farm = worker["farm_id"]
+        worker["process_alive"] = active and process_is_fresh(worker) and worker.get("status") == "running"
+        if farm in failures and worker.get("phase") != "dropped":
+            worker.update(phase="failed", event=failures[farm])
+        elif farm in accepted:
+            worker.update(phase="accepted", event=f"Round {current['round']} update accepted")
+        elif worker.get("phase") not in ("dropped", "stopped") and worker.get("round") != current.get("round"):
+            worker.update(phase="ready", event="Waiting for the current round", epoch=None)
+
+    coordinator = {
+        "transport": "http", "experiment": status["experiment"], "stage": stage, "coordination":
+        "Rotating HTTP aggregator" if stage == "rotating" else "Fixed HTTP coordinator",
+        "aggregator_id": current.get("aggregator_id"), "run_active": active,
+        "process_alive": active, "run_id": run_id,
+        "run_name": folder.name, "event_at": status["event_at"],
+        "event": event, "phase": phase, "partition": status["partition"],
+        "round": current.get("round"), "total_rounds": status["total_rounds"],
+        "round_metrics": committed, "last_committed_version": len(committed),
+        "accepted_farms": accepted, "ready_farms": [w["farm_id"] for w in workers if w["process_alive"]],
+        "quorum": len(workers), "expected_farms": [w["farm_id"] for w in workers],
+        "algorithm": status["algorithm"], "architecture": status["architecture"],
+        "config": {"num_clients": len(workers), "local_epochs": status["local_epochs"]},
+        "data_dir": str(folder / "prepared/data"), "source": str(folder.relative_to(results_root)),
+        "results_saved": status["status"] == "complete",
+    }
+    return coordinator, workers
+
+
+def build_live_http_run(results_root: Path, coordinator: dict, workers: list[dict]) -> dict:
+    # The dashboard's round/farm views share one run schema across transports.
+    run = build_live_rabbitmq_run(results_root, coordinator, workers)
+    series = [{"name": "Global validation", "metric": "validation accuracy", "points": [
+        dict(row["validation"], round=row["round"]) for row in run["rounds"]]}]
+    return dict(run, type="architecture", coordination=coordinator["coordination"], series=series,
+                label=f"{coordinator['coordination']} · {run['partition']}",
+                source=coordinator["source"], locality="Local HTTP farm processes")
 
 
 def collect_live_status(results_root: Path) -> dict:
@@ -857,6 +949,18 @@ def collect_live_status(results_root: Path) -> dict:
     coordinator["process_alive"] = process_is_fresh(coordinator)
     phase = coordinator.get("phase")
     coordinator["run_active"] = coordinator["process_alive"] and phase not in terminal_states
+    http = collect_http_status(results_root)
+    if http and (http[0]["run_active"] or not coordinator["run_active"]
+                 and http[0]["event_at"] >= coordinator.get("event_at", "")):
+        http_coordinator, http_workers = http
+        return {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "coordinator": http_coordinator, "workers": http_workers,
+            "active_run": build_live_http_run(results_root, http_coordinator, http_workers)
+            if http_coordinator["run_active"] else None,
+            "system_active": http_coordinator["run_active"],
+            "status_directory": http_coordinator["source"],
+        }
     # Reconcile worker records only after the coordinator's liveness is known.
     workers_by_id = {}
     if workers_dir.is_dir():
@@ -902,15 +1006,42 @@ def collect_live_status(results_root: Path) -> dict:
     }
 
 
-def make_handler(results_root: Path):
+def collect_dashboard_runs(results_root: Path, also_results: tuple[Path, ...]) -> dict:
+    data = collect_runs(results_root)
+    for index, root in enumerate(also_results, start=1):
+        extra = collect_runs(root)
+        data["runs"].extend(dict(run, id=f"{index}:{run['id']}") for run in extra["runs"])
+    return data
+
+
+def collect_dashboard_live(results_root: Path, also_results: tuple[Path, ...]) -> dict:
+    sources = [(root, collect_live_status(root)) for root in (results_root, *also_results)]
+    root, status = max(sources, key=lambda item: (bool(item[1]["active_run"]),
+                                                item[1]["coordinator"].get("event_at", "")))
+    if not status["active_run"]:
+        # Idle RabbitMQ workers can still be connected while reviewing HTTP results.
+        _, workers_status = max(sources, key=lambda item: sum(w["process_alive"] for w in item[1]["workers"]))
+        status["workers"] = workers_status["workers"]
+        status["system_active"] = workers_status["system_active"]
+    status["results_root"] = (root.relative_to(PROJECT_ROOT).as_posix()
+                              if root.is_relative_to(PROJECT_ROOT) else str(root))
+    return status
+
+
+def make_handler(results_root: Path, also_results: tuple[Path, ...] = ()):
     class DashboardHandler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(WEB_ROOT), **kwargs)
 
+        def end_headers(self):
+            if urlparse(getattr(self, "path", "")).path in ("/", "/index.html", "/experiments.html"):
+                self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
         def do_GET(self):  # noqa: N802 - BaseHTTPRequestHandler API
             route = urlparse(self.path).path
             if route == "/api/experiments":
-                payload = json.dumps(collect_experiments(results_root), ensure_ascii=False).encode("utf-8")
+                payload = json.dumps(collect_experiments(results_root, also_results), ensure_ascii=False).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_header("Content-Length", str(len(payload)))
@@ -922,7 +1053,7 @@ def make_handler(results_root: Path):
                     pass
                 return
             if route == "/api/data":
-                payload = json.dumps(collect_runs(results_root), ensure_ascii=False).encode("utf-8")
+                payload = json.dumps(collect_dashboard_runs(results_root, also_results), ensure_ascii=False).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 if "gzip" in self.headers.get("Accept-Encoding", "").lower():
@@ -938,7 +1069,8 @@ def make_handler(results_root: Path):
                     pass
                 return
             if route == "/api/live":
-                payload = json.dumps(collect_live_status(results_root), ensure_ascii=False).encode("utf-8")
+                status = collect_dashboard_live(results_root, also_results)
+                payload = json.dumps(status, ensure_ascii=False).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_header("Content-Length", str(len(payload)))
@@ -968,13 +1100,20 @@ def make_handler(results_root: Path):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("federated/results"))
+    parser.add_argument("--also-results", type=Path, action="append", default=[],
+                        help="include another local results directory (repeat to add more)")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8768)
     args = parser.parse_args()
     results_root = args.results.resolve()
+    extra_roots = tuple(root for root in dict.fromkeys(path.resolve() for path in args.also_results)
+                        if root != results_root)
     if not results_root.is_dir():
         raise SystemExit(f"results directory does not exist: {results_root}")
-    with ThreadingHTTPServer((args.host, args.port), make_handler(results_root), bind_and_activate=False) as server:
+    for root in extra_roots:
+        if root.exists() and not root.is_dir():
+            parser.error(f"additional results path is not a directory: {root}")
+    with ThreadingHTTPServer((args.host, args.port), make_handler(results_root, extra_roots), bind_and_activate=False) as server:
         if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
             server.allow_reuse_address = False
             server.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
@@ -983,7 +1122,8 @@ def main() -> None:
             server.server_activate()
         except OSError as exc:
             raise SystemExit(f"Cannot start dashboard on {args.host}:{args.port}: {exc}") from None
-        print(f"Dashboard: http://{args.host}:{args.port} (read-only, artifacts: {results_root})", flush=True)
+        folders = ", ".join(map(str, (results_root, *extra_roots)))
+        print(f"Dashboard: http://{args.host}:{args.port} (read-only, artifacts: {folders})", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
